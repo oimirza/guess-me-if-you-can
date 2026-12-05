@@ -189,10 +189,24 @@ label.file img{max-height:220px;max-width:100%;border-radius:10px}
 .win{position:relative;flex:1;overflow:hidden;border-radius:6px;background:#1a1410}
 .win img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:filter .8s ease}
 .stage{gap:clamp(10px,2vw,24px)}
-.side{flex:0 0 clamp(170px,24vw,340px);align-self:center;background:var(--cream);color:#2a1a12;border-radius:18px;padding:clamp(14px,2vw,26px);box-shadow:0 8px 0 #00000055,0 0 0 4px var(--gold2) inset;animation:slide .5s cubic-bezier(.2,.8,.2,1.2)}
+.sidecol{flex:0 0 clamp(170px,22vw,300px);display:flex;flex-direction:column;justify-content:center;gap:clamp(10px,2vh,20px)}
+.side{background:var(--cream);color:#2a1a12;border-radius:18px;padding:clamp(14px,2vw,26px);box-shadow:0 8px 0 #00000055,0 0 0 4px var(--gold2) inset;animation:slide .5s cubic-bezier(.2,.8,.2,1.2)}
 .side .lbl{display:block;font-weight:900;font-size:clamp(14px,1.6vw,20px);color:var(--red);text-transform:uppercase;letter-spacing:.06em}
 .side p{margin:6px 0 0;font-weight:900;font-size:clamp(18px,2.6vw,36px);line-height:1.2;overflow-wrap:anywhere}
 @keyframes slide{from{transform:translateX(30px);opacity:0}}
+.who{background:var(--cream);color:#2a1a12;border-radius:18px;padding:clamp(12px,1.8vw,22px);text-align:center;box-shadow:0 8px 0 #00000055,0 0 0 4px var(--gold2) inset}
+.who.mystery{background:#ffffff10;box-shadow:none;border:3px dashed #ffffff40;color:var(--mute)}
+.face{width:clamp(80px,11vw,150px);aspect-ratio:1;border-radius:50%;margin:0 auto;display:grid;place-items:center;overflow:hidden;background:#ffffff14;border:4px solid var(--gold);font-family:"Lilita One";font-size:clamp(40px,6vw,80px);color:var(--gold)}
+.face img{width:100%;height:100%;object-fit:cover}
+.who.on .face{animation:popin .6s cubic-bezier(.2,.8,.2,1.5)}
+.who .nm{font-family:"Lilita One";font-size:clamp(24px,3.4vw,46px);color:var(--red);line-height:1.05;margin-top:10px;overflow-wrap:anywhere}
+.who .sub{font-weight:900;font-size:clamp(13px,1.5vw,19px);color:#6b5a4a;margin-top:4px;overflow-wrap:anywhere}
+.who.mystery .nm{color:var(--mute);font-size:clamp(18px,2.4vw,30px)}
+@keyframes popin{from{transform:scale(.2) rotate(-20deg);opacity:0}}
+.selfie{display:flex;align-items:center;gap:16px;margin-top:14px}
+.selfie label.file{width:110px;height:110px;min-height:0;border-radius:50%;padding:0;flex:none;font-size:13px;line-height:1.2}
+.selfie label.file img{width:100%;height:100%;max-height:none;object-fit:cover;border-radius:50%;position:absolute;inset:0}
+.selfie.saved label.file{border:4px solid var(--gold)}
 .reveal{position:absolute;left:50%;bottom:5%;transform:translateX(-50%);background:var(--red);color:#fff;padding:10px 28px;border-radius:18px;font-family:"Lilita One";font-size:clamp(30px,5.4vw,70px);box-shadow:0 6px 0 var(--red2);max-width:94%;text-align:center;line-height:1.05;animation:drop .6s cubic-bezier(.2,.8,.2,1.3)}
 .reveal small{display:block;font-family:Nunito;font-weight:900;font-size:.4em;opacity:.9;margin-top:4px}
 @keyframes drop{from{transform:translate(-50%,30px) scale(.7);opacity:0}}
@@ -227,9 +241,13 @@ label.file img{max-height:220px;max-width:100%;border-radius:10px}
 <section id="guest" class="wrap narrow hide">
   <div class="ghero"><div class="biglogo"><img class="mark" src="logo.jpg" alt="Who's This? logo"><h1>Who's This?</h1></div><p id="gintro">Loading your invite…</p></div>
   <div class="panel hide" id="gnamebox">
-    <h3>Your name</h3>
-    <p class="hint">This is what the TV shows when your photo is revealed.</p>
-    <input type="text" id="gname" maxlength="20" placeholder="As your friends know you" aria-label="Your name" autocomplete="given-name">
+    <h3>First, you!</h3>
+    <p class="hint">Your name and a selfie pop up on the TV when one of your photos is revealed.</p>
+    <input type="text" id="gname" maxlength="20" placeholder="Your name, as friends know you" aria-label="Your name" autocomplete="given-name">
+    <div class="selfie" id="gself">
+      <label class="file"><input type="file" id="gselfie" accept="image/*" capture="user"><span id="gselftxt">🤳<br>Take a selfie</span><img id="gselfimg" class="hide" alt="Your selfie"></label>
+      <div style="flex:1"><button class="gold" id="gselfsave" disabled style="width:100%">Save me</button><p class="msg" id="gselfmsg" style="text-align:left"></p></div>
+    </div>
   </div>
   <div id="gcards"></div>
   <p class="hint" style="text-align:center;margin-top:18px">No app or account needed. Your photos are only used for this party game, and the host deletes them afterwards.</p>
@@ -318,6 +336,7 @@ label.file img{max-height:220px;max-width:100%;border-radius:10px}
             <input type="text" id="hname" maxlength="20" placeholder="Your name (or whose photo it is)" aria-label="Name shown at the reveal">
             <label class="file small"><input type="file" id="hfile" accept="image/*"><span id="htxt">📷 Choose the photo</span></label>
             <input type="text" id="hhint" maxlength="80" placeholder="Hint (optional)" aria-label="Hint">
+            <label class="file small"><input type="file" id="hface" accept="image/*" capture="user"><span id="hfacetxt">🤳 Selfie for the reveal (optional)</span></label>
             <input type="text" id="hanswer" class="hide" maxlength="80" placeholder="The secret answer" aria-label="Secret answer">
             <button class="gold" id="hsend" disabled>Add photo</button>
           </div>
@@ -337,8 +356,11 @@ label.file img{max-height:220px;max-width:100%;border-radius:10px}
 <section id="play" class="hide">
   <div class="ptop"><h2 id="pask"></h2><span class="badge" id="pcount"></span></div>
   <div class="stage">
-    <div class="frame" id="pframe"><div class="win"><img id="pimg" alt="Mystery photo"><div class="reveal hide" id="preveal"></div></div></div>
-    <aside class="side hide" id="phintbox"><span class="lbl">💡 Hint</span><p id="phint"></p></aside>
+    <div class="frame" id="pframe"><div class="win"><img id="pimg" alt="Mystery photo"></div></div>
+    <div class="sidecol" id="pside">
+      <aside class="side hide" id="phintbox"><span class="lbl">💡 Hint</span><p id="phint"></p></aside>
+      <div class="who mystery" id="pwho" aria-live="polite"></div>
+    </div>
     <div class="intro hide" id="pintro"><div><div class="e" id="ie"></div><h2 id="ih"></h2><p id="ip"></p></div></div>
   </div>
   <div class="strip">
@@ -457,7 +479,31 @@ async function guestInit(){
   $("#gnamebox").classList.remove("hide");
   $("#gname").value=ls.get("wts-name")||"";
   const cards=rounds.map((r,i)=>guestCard(r,i,rounds.length));
-  $("#gname").addEventListener("input",()=>{ls.set("wts-name",$("#gname").value.trim());cards.forEach(c=>c.ready())});
+  const all=()=>{selfieUI();cards.forEach(c=>c.ready())};
+  $("#gname").addEventListener("input",()=>{ls.set("wts-name",$("#gname").value.trim());all()});
+  $("#gselfie").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;say($("#gselfmsg"),"Getting it ready…");
+    try{selfBlob=await shrink(f,600);$("#gselfimg").src=URL.createObjectURL(selfBlob);selfFresh=true;say($("#gselfmsg"),"")}catch(err){selfBlob=null;say($("#gselfmsg"),err.message,"err")}all()});
+  $("#gselfsave").addEventListener("click",async()=>{const name=clip($("#gname").value,20);if(!name||!selfBlob)return;
+    $("#gselfsave").disabled=true;say($("#gselfmsg"),"Saving…");
+    try{const old=jget(selfKey(),null);const res=await api.add(room,{theme:"selfie",name,blob:selfBlob});
+      if(old&&old.id){try{await api.remove(room,old.id)}catch(e){}}
+      ls.set(selfKey(),JSON.stringify({...res,name,preview:await toData(selfBlob)}));selfFresh=false;tone(880,.2);say($("#gselfmsg"),"")}catch(e){say($("#gselfmsg"),errText(e),"err")}all()});
+  all();
+}
+let selfBlob=null,selfFresh=false;
+const selfKey=()=>`wts-sent-${room}-selfie`;
+const toData=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.onerror=()=>r("");f.readAsDataURL(b)});
+const selfieOk=()=>{const s=jget(selfKey(),null);return !!(s&&s.id&&s.name===clip($("#gname").value,20))};
+function selfieUI(){
+  const s=jget(selfKey(),null),name=clip($("#gname").value,20),ok=selfieOk();
+  const img=$("#gselfimg");if(!selfBlob&&s&&s.preview)img.src=s.preview;
+  const has=!!(selfBlob||(s&&s.preview));img.classList.toggle("hide",!has);$("#gselftxt").classList.toggle("hide",has);
+  $("#gself").classList.toggle("saved",ok&&!selfFresh);
+  const b=$("#gselfsave"),m=$("#gselfmsg");
+  if(ok&&!selfFresh){b.textContent="Saved ✓";b.disabled=true;b.className="ghost";if(!m.textContent||m.className.includes("ok"))say(m,"Tap your selfie to change it.","ok")}
+  else{b.className="gold";b.disabled=!(name&&selfBlob);
+    b.textContent=!name?"Type your name first":!selfBlob?(s&&s.id?"Name changed: retake selfie":"Take your selfie"):(s&&s.id?"Save new selfie":"Save me");
+    if(m.className.includes("ok"))say(m,"")}
 }
 function guestCard(r,i,total){
   const T=roundInfo(r),t=r.id,key=`wts-sent-${room}-${t}`,card=el("div","tcard");
@@ -473,7 +519,7 @@ function guestCard(r,i,total){
   dtxt.append(el("b",null,"Sent ✓"),el("div","hint","Keep it secret!"));done.append(dimg,dtxt,again);again.style.marginLeft="auto";
   card.append(head,p,form,done);$("#gcards").append(card);
   let blob=null;
-  const ready=()=>{send.disabled=!(blob&&$("#gname").value.trim()&&(!ans||ans.value.trim()));send.textContent=!$("#gname").value.trim()?"Type your name above first":ans&&!ans.value.trim()&&blob?"Add the answer first":"Send"};
+  const ready=()=>{const me=selfieOk();send.disabled=!(blob&&me&&(!ans||ans.value.trim()));send.textContent=!$("#gname").value.trim()?"Type your name above first":!me?"Save your selfie above first":ans&&!ans.value.trim()&&blob?"Add the answer first":"Send"};
   const setSent=r=>{const on=!!r;form.classList.toggle("hide",on);done.classList.toggle("hide",!on);card.classList.toggle("sent",on);if(on&&r.preview)dimg.src=r.preview;dimg.classList.toggle("hide",!(r&&r.preview))};
   if(ans)ans.addEventListener("input",ready);
   inp.addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;say(m,"Getting your photo ready…");
@@ -612,14 +658,15 @@ function renderLobby(){
   $("#lstart").disabled=n<1;$("#lstart").textContent=n<1?"Waiting for photos…":`▶ Start the game · ${n} photo${n===1?"":"s"}`;
   if(demo)say($("#lmsg"),"Demo mode: sample pictures, no real guests.","ok");
 }
-let hblob=null;
+let hblob=null,hface=null;
+$("#hface").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{hface=await shrink(f,600);$("#hfacetxt").textContent="Selfie ready ✓"}catch(err){hface=null;$("#hfacetxt").textContent=err.message}});
 $("#hfile").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{hblob=await shrink(f);$("#htxt").textContent="Photo ready ✓"}catch(err){hblob=null;$("#htxt").textContent=err.message}$("#hsend").disabled=!hblob});
 $("#hsend").addEventListener("click",async()=>{
   const t=($("#hpick [aria-checked=true]")||{}).dataset?.t||sel[0],T=info(t),n=clip($("#hname").value,20),a=clip($("#hanswer").value,80);
   if(!n||!hblob||(T.answer&&!a)){say($("#lmsg"),T.answer?"Add a name, a photo and the secret answer first.":"Add a name and a photo first.","err");return}
   if(demo){say($("#lmsg"),"Adding photos is off in demo mode.","err");return}
   $("#hsend").disabled=true;
-  try{await api.add(code,{theme:t,name:n,blob:hblob,hint:clip($("#hhint").value,80),answer:a});hblob=null;["#hname","#hhint","#hanswer"].forEach(s=>$(s).value="");$("#htxt").textContent="📷 Choose the photo";await refresh();say($("#lmsg"),`${n}'s photo added.`,"ok")}
+  try{await api.add(code,{theme:t,name:n,blob:hblob,hint:clip($("#hhint").value,80),answer:a});if(hface){await api.add(code,{theme:"selfie",name:n,blob:hface});hface=null;$("#hfacetxt").textContent="🤳 Selfie for the reveal (optional)"}hblob=null;["#hname","#hhint","#hanswer"].forEach(s=>$(s).value="");$("#htxt").textContent="📷 Choose the photo";await refresh();say($("#lmsg"),`${n}'s photo added.`,"ok")}
   catch(e){say($("#lmsg"),errText(e),"err");$("#hsend").disabled=false}});
 $("#copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(guestLink(code));$("#copy").textContent="Copied ✓"}catch(e){$("#copy").textContent="Copy failed: select the link"}setTimeout(()=>$("#copy").textContent="Copy link",2500)});
 let newArm=false;
@@ -640,6 +687,7 @@ function demoSet(){
     {theme:"occasion",name:"Grandpa Joe",hint:"Very loud",answer:"Taylor Swift concert",url:pic("#c9f2d1","🎤")},
     {theme:"item",name:"Mike",hint:"I've had this since college",url:pic("#fde2e4","🔑")},
     {theme:"item",name:"Sarah",hint:"",url:pic("#d8f3dc","🧸")}
+    ,...[["Sarah","#f7c6d0","😄"],["Mike","#bde0fe","😎"],["Lena","#ffd6b0","😜"],["Amir","#e2cdfb","🤓"],["Tia","#ffe5a3","🥳"],["Grandpa Joe","#c9f2d1","👴"]].map(([name,bg,emo])=>({theme:"selfie",name,hint:"",url:pic(bg,emo)}))
   ].map((e,i)=>({...e,id:"demo"+i,answer:e.answer||""}))}
 let realSel=null;
 function startDemo(){demo=true;realSel=sel;sel=BUILTIN.slice();entries=demoSet();if(!code)code="DEMO00";go("invite")}
@@ -647,13 +695,15 @@ $("#demo").addEventListener("click",startDemo);$("#cfgDemo").addEventListener("c
 
 // ================= GAME (no scores, no timer: the host steps it) =================
 let Q=[],qi=0,S={};
+const norm=s=>String(s||"").trim().toLowerCase();
+const faceOf=n=>{const m=entries.filter(e=>e.theme==="selfie"&&norm(e.name)===norm(n));return m.length?m[m.length-1].url:""};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const preload=list=>Promise.all(list.map(e=>new Promise(r=>{const im=new Image();im.onload=im.onerror=r;im.src=e.url;setTimeout(r,8000)})));
 async function start(){
   $("#lstart").disabled=true;$("#lstart").textContent="Loading photos…";
   Q=[];let round=0;const used=chosen().map(r=>r.id).filter(t=>entries.some(e=>e.theme===t));
   used.forEach(t=>{round++;const list=shuffle(entries.filter(e=>e.theme===t));Q.push({intro:true,theme:t,round,rounds:used.length,count:list.length});list.forEach((e,i)=>Q.push({...e,n:i+1,of:list.length}))});
-  await preload(Q.filter(x=>!x.intro));
+  await preload([...Q.filter(x=>!x.intro),...entries.filter(e=>e.theme==="selfie")]);
   try{navigator.wakeLock&&navigator.wakeLock.request("screen").catch(()=>{})}catch(e){}
   try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}
   qi=0;show("play");step();renderLobby();
@@ -662,7 +712,7 @@ function step(){
   const q=Q[qi],T=info(q.theme);S={blur:T.blur?0:BLUR.length-1,hint:false,revealed:false};
   $("#pask").textContent=q.intro?"":T.ask;
   $("#pcount").textContent=q.intro?"":`${T.e} ${T.name} · ${q.n} of ${q.of}`;
-  $("#pintro").classList.toggle("hide",!q.intro);$("#pframe").classList.toggle("hide",!!q.intro);$("#phintbox").classList.add("hide");
+  $("#pintro").classList.toggle("hide",!q.intro);$("#pframe").classList.toggle("hide",!!q.intro);$("#pside").classList.toggle("hide",!!q.intro);$("#phintbox").classList.add("hide");
   if(q.intro){$("#ie").textContent=T.e;$("#ih").textContent=(q.rounds>1?`Round ${q.round}: `:"")+T.name;
     $("#ip").textContent=T.blur?`${q.count} photo${q.count>1?"s that start":" that starts"} blurry. ${T.ask} Shout it out!`:`${q.count} photo${q.count>1?"s":""}. ${T.ask} Shout it out!`;tone(523,.2)}
   else{const im=$("#pimg");im.style.transition="none";im.src=q.url;paint();void im.offsetWidth;im.style.transition=""}
@@ -671,8 +721,11 @@ function step(){
 function paint(){const q=Q[qi];if(q.intro)return;
   $("#pimg").style.filter=`blur(${S.revealed?0:BLUR[S.blur]}px)`;
   $("#phintbox").classList.toggle("hide",!(S.hint&&q.hint));$("#phint").textContent=q.hint||"";
-  const r=$("#preveal");r.classList.toggle("hide",!S.revealed);r.textContent="";
-  if(S.revealed){if(info(q.theme).answer){r.append(document.createTextNode(q.answer||"Mystery!"),el("small",null,`📸 ${q.name}'s photo`))}else r.textContent=`It's ${q.name}!`}
+  const w=$("#pwho");w.textContent="";w.className="who"+(S.revealed?" on":" mystery");
+  const face=el("div","face");
+  if(S.revealed){const f=faceOf(q.name);if(f){const im=el("img");im.src=f;im.alt=q.name;face.append(im)}else face.textContent=(q.name||"?").slice(0,1).toUpperCase();
+    if(info(q.theme).answer){w.append(face,el("div","nm",q.answer||"Mystery!"),el("div","sub",`📸 ${q.name}'s photo`))}else w.append(face,el("div","nm",`It's ${q.name}!`))}
+  else{face.textContent="?";w.append(face,el("div","nm",info(q.theme).answer?"What is it?":"Who is it?"))}
 }
 function draw(){
   const q=Q[qi],T=info(q.theme),last=qi>=Q.length-1;

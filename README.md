@@ -27,7 +27,7 @@ Every photo can have an optional **hint**, such as "I was 7, at Disneyland".
 There are no points and no timer. The host taps:
 - **🔍 Clearer**: blurry rounds only. Photos start a little blurred; one tap makes them sharp
 - **💡 Show hint**: the hint appears beside the photo
-- **Reveal!**: shows "It's Sarah!", or for rounds with a secret answer, the answer and whose photo it is
+- **Reveal!**: a small card beside the photo shows the guest's selfie and "It's Sarah!", or for rounds with a secret answer, the answer and whose photo it is
 - **Next ▸** and **◂ Back**
 
 ## Files
@@ -47,7 +47,7 @@ Supabase project **whos-that-baby** in the organization **Party Games** (Free pl
 
 **Before the party (host):** open the game link on your phone, follow the 3 steps, and share the invite. Names appear live under each round as photos arrive. Photos stay hidden. The host can add their own photo under **📷 Host: add your own photo too**. Stop AirPlay or screen mirroring first.
 
-**Guests:** open the link, type a name, and send one photo per round. A guest can change a photo any time before the party.
+**Guests:** open the link, type a name, take a selfie, and send one photo per round. The selfie pops up beside the photo at the reveal: "It's Mike!". A guest can change a photo any time before the party.
 
 **At the party:** mirror the phone to the TV (AirPlay, Chromecast or Screen Mirroring), turn it sideways, switch on Do Not Disturb, and tap **Start the game**. On a laptop, the arrow keys and space bar work too.
 
