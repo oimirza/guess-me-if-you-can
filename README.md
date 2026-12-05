@@ -2,9 +2,18 @@
 
 A just-for-fun party game for one phone mirrored to the TV. Before the party, guests send secret photos from their own phones through a link or QR code, with no app and no account. At the party, the host taps through each photo on the big screen while everyone shouts guesses.
 
-## The rounds
+## Host setup: 3 steps
 
-The host picks one or more:
+1. **How it works**: a short explanation of the game.
+2. **Rounds**: tap round cards to add them. A gold ✓ marks the rounds in the game, and you can pick as many as you like. **＋ Create your own round** makes a custom round, with:
+   - an icon and a name
+   - what photo guests should send
+   - what the TV asks
+   - optionally, start blurry
+   - optionally, a secret answer
+3. **Invite & play**: QR code, party code, WhatsApp and copy-link buttons, and a live list of who has sent photos for each round. Then **Start the game**.
+
+## The built-in rounds
 
 | Round | Guests send | On the TV |
 |---|---|---|
@@ -16,40 +25,37 @@ The host picks one or more:
 Every photo can have an optional **hint**, such as "I was 7, at Disneyland".
 
 There are no points and no timer. The host taps:
-- **Clearer**: Occasion only, makes the photo less blurry, up to 3 times
+- **🔍 Clearer**: blurry rounds only, makes the photo sharper, up to 3 times
 - **💡 Show hint**
-- **Reveal!**: shows "It's Sarah!", or for Occasion, the answer and whose photo it is
+- **Reveal!**: shows "It's Sarah!", or for rounds with a secret answer, the answer and whose photo it is
 - **Next ▸** and **◂ Back**
 
 ## Files
 
 | File | What it is |
 |---|---|
-| `index.html` | The whole app: host lobby, guest upload page, TV game |
+| `index.html` | The whole app: host setup, guest upload page, TV game |
+| `logo.jpg`, `icon-180.png`, `favicon.png` | The logo, made with Higgsfield |
 | `config.js` | Your Supabase address and publishable key (already filled in) |
-| `setup.sql` | Creates the photo table and storage in Supabase (already run) |
+| `setup.sql` | Creates the photo table, party rounds and storage in Supabase (already run) |
 
 ## Backend: done
 
-Supabase project **whos-that-baby** in the organization **Party Games** (Free plan) is set up and tested. To start over in a new project, run `setup.sql` in its SQL Editor and update `config.js`.
+Supabase project **whos-that-baby** in the organization **Party Games** (Free plan) is set up and tested. The rounds for each party are saved there too, so the invite link is just `?room=CODE`. If you change the rounds after inviting, guests see the new rounds when they open the same link. To start over in a new project, run `setup.sql` in its SQL Editor and update `config.js`.
 
 ## Playing
 
-**Before the party (host):**
-1. Open the game link on your phone.
-2. Pick the rounds.
-3. Share the invite by QR code, WhatsApp or copied link. If you change the rounds later, send the updated link.
-4. Names appear live under each round as photos arrive. Photos stay hidden.
+**Before the party (host):** open the game link on your phone, follow the 3 steps, and share the invite. Names appear live under each round as photos arrive. Photos stay hidden.
 
 **Guests:** open the link, type a name, and send one photo per round. A guest can change a photo any time before the party.
 
 **At the party:** mirror the phone to the TV (AirPlay, Chromecast or Screen Mirroring), turn it sideways, switch on Do Not Disturb, and tap **Start the game**. On a laptop, the arrow keys and space bar work too.
 
-**After:** the last screen shows a gallery of everyone's photos. Tap **Delete this party's photos** to remove all of that party's photos and names from Supabase.
+**After:** the last screen shows a gallery of everyone's photos. Tap **Delete this party's photos** to remove all of that party's photos, names and rounds from Supabase.
 
 ## Privacy
 
 - Photos are stored in your Supabase project.
 - A photo's web address contains a long random id and is never listed. Without the party code, nobody can browse or see the photos.
-- Anyone with the party code can see the names and could remove photos, so only share it with your guests.
+- Anyone with the party code can see the names and rounds and could remove photos, so only share it with your guests.
 - Delete each party's photos afterwards.

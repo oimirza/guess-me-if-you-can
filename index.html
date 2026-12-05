@@ -4,85 +4,197 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Who's This?</title>
-<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0d3326">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta property="og:image" content="logo.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a holiday party on the big screen; warm, loud, readable from the couch. Just for fun, no scores.
    IDEA: a framed photo on the mantel; the host steps it from mystery to reveal with a tap.
-   PICTURE: the photo frame, as large as the TV allows; in the lobby, a big invite QR code.
    COLOUR and TYPE: pine green ground, cranberry and gold, cream frame; Lilita One titles, Nunito body.
-   LAYOUT: guest page is one calm phone column of theme cards; host lobby is invite + who's in; game is a landscape TV stage. */
-:root{color-scheme:dark;--bg:#0d3326;--bg2:#124434;--ink:#fffaf0;--mute:#b9d2c4;--red:#c8243b;--red2:#8f1428;--gold:#f2c14e;--gold2:#c9932a;--cream:#fff6e4}
+   LAYOUT: host setup is a 3-step wizard (How it works, Rounds, Invite) with a sticky action bar;
+   guest page is one calm phone column; the game is a landscape TV stage. */
+:root{color-scheme:dark;--bg:#0d3326;--bg2:#145040;--card:#0b2c21;--line:#2c5a47;--ink:#fffaf0;--mute:#b9d2c4;--red:#c8243b;--red2:#8f1428;--gold:#f2c14e;--gold2:#c9932a;--cream:#fff6e4}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:radial-gradient(120% 80% at 50% 0%,var(--bg2),var(--bg) 70%);color:var(--ink);font:600 16px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
-h1,h2,h3{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-height:1.05;margin:0}
+html,body{min-height:100%}
+body{margin:0;background:radial-gradient(130% 70% at 50% 0%,var(--bg2),var(--bg) 70%) fixed;color:var(--ink);font:600 16px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+h1,h2,h3{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-height:1.05;margin:0;letter-spacing:.01em}
 a{color:var(--gold)}
-button,.btn{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:10px 18px;color:inherit;font-weight:900;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}
+button,.btn{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:10px 18px;color:inherit;font-weight:900;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;text-align:center}
 button:disabled{opacity:.4;cursor:not-allowed}
-button:focus-visible,.btn:focus-visible,input:focus-visible,label.file:focus-within{outline:3px solid var(--gold);outline-offset:2px}
-input[type=text]{font:inherit;font-size:17px;min-height:50px;border-radius:12px;border:2px solid #3d6b58;background:#0a2a1f;color:var(--ink);padding:8px 14px;width:100%}
-.gold{background:linear-gradient(var(--gold),var(--gold2));color:#2b1a05;box-shadow:0 4px 0 #8a6114}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+input[type=text],textarea{font:inherit;font-size:17px;min-height:50px;border-radius:12px;border:2px solid #3d6b58;background:#08241a;color:var(--ink);padding:10px 14px;width:100%}
+textarea{resize:vertical;min-height:76px}
+input::placeholder,textarea::placeholder{color:#7fa293}
+.gold{background:linear-gradient(#f7cf6a,var(--gold2));color:#2b1a05;box-shadow:0 4px 0 #8a6114}
 .red{background:linear-gradient(#e0384f,var(--red2));color:#fff;box-shadow:0 4px 0 #5e0a19}
-.ghost{background:#ffffff14;border:2px solid #ffffff2a;color:var(--ink)}
+.ghost{background:#ffffff12;border:2px solid #ffffff2a;color:var(--ink)}
 .wa{background:#25d366;color:#05301a;box-shadow:0 4px 0 #128c4a}
+.link-btn{background:none;min-height:44px;padding:6px 8px;color:var(--gold);text-decoration:underline;text-underline-offset:3px}
 button:active:not(:disabled),.btn:active{transform:translateY(2px);box-shadow:none}
 .hide{display:none!important}
-.wrap{max-width:1000px;margin:0 auto;padding:clamp(16px,3vw,32px) max(4vw,16px) 40px}
-.narrow{max-width:540px}
-.hero{text-align:center;padding:3vh 0 1vh}
-.hero h1{font-size:clamp(46px,9vw,84px);color:var(--gold);text-shadow:0 4px 0 var(--red2)}
-.hero p{color:var(--mute);max-width:560px;margin:12px auto 0;font-size:17px}
-.panel{background:#0a2a1fcc;border:2px solid #2c5a47;border-radius:22px;padding:clamp(18px,3vw,28px);margin-top:18px}
-.panel h2{font-size:24px;margin-bottom:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* logo */
+.mark{width:56px;height:56px;flex:none;border-radius:22%;box-shadow:0 4px 0 #0005,0 0 0 2px #f2c14e55;object-fit:cover}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+.brand b{font-family:"Lilita One";font-weight:400;font-size:28px;color:var(--gold);text-shadow:0 3px 0 var(--red2);white-space:nowrap}
+.biglogo{display:grid;justify-items:center;gap:6px;text-align:center}
+.biglogo .mark{width:clamp(130px,32vw,190px);height:auto;aspect-ratio:1;animation:bob 3.2s ease-in-out infinite;box-shadow:0 8px 0 #0006,0 0 0 3px #f2c14e88,0 14px 40px #0008}
+.biglogo h1{font-size:clamp(52px,12vw,92px);color:var(--gold);text-shadow:0 5px 0 var(--red2),0 10px 24px #0006}
+@keyframes bob{50%{transform:translateY(-6px) rotate(2deg)}}
+
+/* host shell */
+.top{position:sticky;top:0;z-index:5;background:#0b2c21f0;backdrop-filter:blur(8px);border-bottom:2px solid var(--line);padding:calc(8px + env(safe-area-inset-top)) max(4vw,14px) 8px}
+.top .in{max-width:1040px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top .mark{width:40px;height:40px}.top .brand b{font-size:24px}
+.steps{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+.steps button{min-height:40px;padding:6px 12px 6px 6px;border-radius:999px;background:none;color:var(--mute);font-size:14px;gap:8px}
+.steps .n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:2px solid #ffffff40;font-size:14px}
+.steps [aria-current=step]{background:#ffffff14;color:var(--ink)}
+.steps [aria-current=step] .n{background:var(--gold);border-color:var(--gold);color:#2b1a05}
+.steps .done .n{background:#2f7a5c;border-color:#2f7a5c;color:#fff}
+@media(max-width:560px){.steps .lbl{display:none}.steps [aria-current=step] .lbl{display:inline}}
+.wrap{max-width:1040px;margin:0 auto;padding:clamp(18px,3vw,34px) max(4vw,16px) 30px}
+.narrow{max-width:560px}
+.lead{text-align:center;margin:0 auto 22px;max-width:640px}
+.lead h2{font-size:clamp(34px,6vw,52px);color:var(--gold);text-shadow:0 4px 0 var(--red2)}
+.lead p{color:var(--mute);font-size:18px;margin:10px 0 0}
+.panel{background:#0b2c21d9;border:2px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,28px);margin-top:18px}
+.panel h3{font-size:24px;margin-bottom:6px}
 .hint{font-size:14px;color:var(--mute);margin:4px 0 12px}
-.stack{display:grid;gap:10px}
-label.file{display:grid;place-items:center;gap:6px;border:3px dashed #3d6b58;border-radius:16px;min-height:150px;padding:14px;text-align:center;cursor:pointer;background:#ffffff08;overflow:hidden;position:relative;font-weight:900}
-label.file.small{min-height:70px}
-label.file input{position:absolute;opacity:0;width:1px;height:1px}
-label.file img{max-height:220px;max-width:100%;border-radius:10px}
-.big{width:100%;font-size:20px;min-height:58px}
+.stack{display:grid;gap:12px}
 .msg{min-height:22px;margin-top:8px;font-weight:800;text-align:center}
 .msg.err{color:#ff9aa8}.msg.ok{color:var(--gold)}
-.tcard{background:#0a2a1fcc;border:2px solid #2c5a47;border-radius:20px;padding:18px;margin-top:16px}
+.bar{position:sticky;bottom:0;z-index:4;margin-top:24px;padding:10px max(4vw,14px) calc(10px + env(safe-area-inset-bottom));background:#0b2c21f5;backdrop-filter:blur(8px);border-top:2px solid var(--line)}
+@media(max-width:560px){.bar .in{gap:6px}.bar .link-btn{flex:1 1 100%;min-height:36px}}
+.bar .in{max-width:1040px;margin:0 auto;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.bar .note{color:var(--mute);font-weight:800}
+.bar .note b{color:var(--gold)}
+.bar .go{flex:0 1 380px;min-height:58px;font-size:20px}
+@media(max-width:560px){.bar .go{flex:1 1 100%}.bar .note{flex:1 1 100%;text-align:center}}
+
+/* step 1: how it works */
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;counter-reset:s}
+.how li{list-style:none;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:20px;position:relative}
+.how li::before{counter-increment:s;content:counter(s);position:absolute;top:14px;right:16px;font-family:"Lilita One";font-size:30px;color:#ffffff22}
+.how .e{font-size:42px;line-height:1}
+.how h3{font-size:23px;margin:10px 0 6px;color:var(--gold)}
+.how p{margin:0;color:var(--mute)}
+.how ol,.how{padding:0;margin:0}
+.tvbtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.tvbtns span{border-radius:10px;padding:6px 12px;font-weight:900;font-size:15px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.facts span{background:#ffffff10;border-radius:999px;padding:6px 14px;font-weight:800;color:var(--mute)}
+
+/* step 2: round picker */
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.rcard{position:relative;display:flex;flex-direction:column;background:var(--card);border:3px solid #ffffff1f;border-radius:20px;transition:border-color .15s,background .15s,transform .15s}
+.rcard .tog{all:unset;box-sizing:border-box;cursor:pointer;display:block;padding:18px 18px 16px;border-radius:17px;flex:1}
+.rcard .tog:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.rcard .tog:hover{background:#ffffff08}
+.rhead{display:flex;align-items:center;gap:12px;padding-right:44px}
+.rhead .e{font-size:40px;line-height:1}
+.rhead h3{font-size:24px}
+.check{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:3px solid #ffffff55;display:grid;place-items:center;font-size:20px;font-weight:900;color:transparent;transition:all .15s}
+.rinfo{margin:12px 0 0;display:grid;gap:6px;font-size:15px}
+.rinfo div{color:var(--mute)}
+.rinfo b{color:var(--ink);font-weight:900;display:block;font-size:12px;text-transform:uppercase;letter-spacing:.08em;opacity:.75}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tags span{font-size:12px;font-weight:900;background:#ffffff14;border-radius:999px;padding:3px 10px}
+.state{display:inline-block;margin-top:12px;font-weight:900;font-size:14px;color:var(--mute)}
+.rcard[data-on=true]{border-color:var(--gold);background:linear-gradient(160deg,#5a1424,#2a1a12 80%);box-shadow:0 0 0 4px #f2c14e33,0 10px 24px #0005;transform:translateY(-2px)}
+.rcard[data-on=true] .check{background:var(--gold);border-color:var(--gold);color:#2b1a05;transform:scale(1.08)}
+.rcard[data-on=true] .state{color:var(--gold)}
+.rcard[data-on=true] .rinfo div{color:#f3dcc8}
+.rfoot{display:flex;gap:4px;padding:0 10px 10px;margin-top:-6px}
+.rfoot button{min-height:40px;padding:4px 12px;font-size:14px;background:#ffffff10;border-radius:10px}
+.addcard{border:3px dashed #ffffff40;background:none;border-radius:20px;min-height:200px;flex-direction:column;color:var(--mute);font-size:18px;gap:4px}
+.addcard .e{font-size:40px;color:var(--gold)}
+.addcard:hover{border-color:var(--gold);color:var(--ink)}
+
+/* custom round builder */
+.builder{border-color:var(--gold)}
+.field label,.field .lab{display:block;font-weight:900;margin-bottom:6px}
+.field small{display:block;color:var(--mute);font-weight:700;margin-top:4px}
+.emojis{display:flex;flex-wrap:wrap;gap:6px}
+.emojis button{width:50px;min-height:50px;padding:0;font-size:26px;background:#ffffff10;border:2px solid #ffffff22;border-radius:12px}
+.emojis button[aria-checked=true]{background:var(--red);border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.ideas{display:flex;flex-wrap:wrap;gap:8px}
+.ideas button{min-height:40px;padding:6px 14px;border-radius:999px;background:#ffffff10;border:2px solid #ffffff26;font-size:15px}
+.switch{display:flex;align-items:center;gap:14px;cursor:pointer;padding:8px 0}
+.switch input{appearance:none;width:54px;height:32px;border-radius:999px;background:#ffffff26;position:relative;flex:none;cursor:pointer;transition:background .15s;margin:0}
+.switch input::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .15s}
+.switch input:checked{background:var(--gold2)}
+.switch input:checked::after{transform:translateX(22px)}
+.switch span b{display:block}.switch span small{color:var(--mute);font-weight:700}
+.preview{background:#08241a;border-radius:14px;padding:14px;border:2px dashed #ffffff26}
+
+/* step 3: invite + who's sent */
+.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:18px;align-items:start}
+.cols>.panel{margin-top:0}
+@media(max-width:820px){.cols{grid-template-columns:1fr}}
+.invite{text-align:center}
+.qr{background:#fff;border-radius:18px;padding:14px;width:min(240px,70%);aspect-ratio:1;display:grid;place-items:center;margin:10px auto 14px;box-shadow:0 0 0 6px var(--gold2)}
+.qr svg{width:100%;height:100%}
+.code{font-family:"Lilita One";font-size:clamp(46px,8vw,62px);letter-spacing:.1em;color:var(--gold);line-height:1}
+.url{font-size:13px;color:var(--mute);overflow-wrap:anywhere;margin:6px 0 14px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1 1 140px}
+.rsum{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 8px}
+.rsum span{background:#ffffff12;border-radius:999px;padding:4px 12px;font-weight:800;font-size:14px}
+.group{padding:12px 0;border-top:2px solid #ffffff12}
+.group:first-of-type{border-top:0}
+.group h4{margin:0;font-size:18px;display:flex;align-items:center;gap:8px;font-weight:900}
+.group h4 .cnt{margin-left:auto;background:#ffffff14;border-radius:999px;padding:2px 12px;font-size:14px}
+.group h4 .cnt.has{background:var(--gold);color:#2b1a05}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
+.chip{display:inline-flex;align-items:center;gap:2px;background:#ffffff16;border-radius:999px;padding:0 4px 0 14px;min-height:40px;font-weight:800;animation:pop .4s ease}
+.chip button{min-height:36px;width:36px;padding:0;border-radius:50%;background:none;color:var(--mute);font-size:20px}
+.empty{color:#ffffff66;font-size:14px}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);font-weight:800}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:#3ddc84;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+details{margin-top:14px;border-top:2px solid #ffffff12;padding-top:6px}
+details summary{cursor:pointer;font-weight:900;padding:10px 0;min-height:44px;color:var(--gold)}
+.pick1{display:flex;flex-wrap:wrap;gap:6px}
+.pick1 button{min-height:44px;padding:6px 12px;background:#ffffff10;border:2px solid #ffffff26;font-size:15px}
+.pick1 button[aria-checked=true]{background:var(--red);border-color:var(--gold)}
+label.file{display:grid;place-items:center;gap:6px;border:3px dashed #3d6b58;border-radius:16px;min-height:150px;padding:14px;text-align:center;cursor:pointer;background:#ffffff08;overflow:hidden;position:relative;font-weight:900}
+label.file.small{min-height:64px}
+label.file:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+label.file input{position:absolute;opacity:0;width:1px;height:1px}
+label.file img{max-height:220px;max-width:100%;border-radius:10px}
+.foot{text-align:center;margin-top:18px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+
+/* guest */
+.ghero{text-align:center;padding:4vh 0 0}
+.ghero .biglogo h1{font-size:clamp(46px,13vw,68px)}
+.ghero p{color:var(--mute);font-size:17px;margin:12px auto 0;max-width:460px}
+.big{width:100%;font-size:20px;min-height:58px}
+.tcard{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px;margin-top:16px}
 .tcard.sent{border-color:var(--gold)}
-.thead{display:flex;align-items:center;gap:12px;margin-bottom:6px}
-.thead .e{font-size:34px;line-height:1}
+.thead{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+.thead .e{font-size:36px;line-height:1}
 .thead h3{font-size:24px}
+.thead .num{margin-left:auto;font-size:13px;color:var(--mute);font-weight:900}
 .sentrow{display:flex;align-items:center;gap:12px}
 .sentrow img{width:64px;height:64px;object-fit:cover;border-radius:10px}
 .sentrow b{color:var(--gold)}
-.invite{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:center}
-.qr{background:#fff;border-radius:16px;padding:12px;width:clamp(170px,24vw,240px);aspect-ratio:1;display:grid;place-items:center}
-.qr svg{width:100%;height:100%}
-.code{font-family:"Lilita One";font-size:clamp(44px,7vw,68px);letter-spacing:.08em;color:var(--gold);line-height:1}
-.link{font-size:14px;color:var(--mute);overflow-wrap:anywhere;margin:6px 0 12px}
-.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1 1 150px}
-.tpick{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0 4px}
-.tpick button{flex-direction:column;gap:2px;min-height:84px;background:#ffffff10;border:2px solid #ffffff26}
-.tpick button .e{font-size:28px}
-.tpick button[aria-pressed=true]{background:var(--red);border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset}
-.tpick.one button{min-height:56px;flex-direction:row;gap:8px}.tpick.one .e{font-size:20px}
-.group{margin:12px 0}
-.group h3{font-size:19px;display:flex;align-items:baseline;gap:8px}
-.group h3 small{font-family:Nunito;font-size:14px;color:var(--mute);font-weight:800}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
-.chip{display:inline-flex;align-items:center;gap:2px;background:#ffffff16;border-radius:999px;padding:0 4px 0 14px;min-height:42px;font-weight:800;animation:in .4s ease}
-.chip button{min-height:38px;width:38px;padding:0;border-radius:50%;background:none;color:var(--mute);font-size:20px}
-.empty{color:#ffffff66;font-size:14px;padding:6px 0}
-@keyframes in{from{transform:scale(.6);opacity:0}}
-details summary{cursor:pointer;font-weight:900;padding:10px 0;min-height:44px}
-.foot{text-align:center;margin-top:18px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+
 /* play: built for a mirrored landscape TV */
 #play{position:fixed;inset:0;display:grid;grid-template-rows:auto 1fr auto;background:radial-gradient(120% 90% at 40% 30%,var(--bg2),var(--bg) 75%)}
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:clamp(8px,2vh,20px) clamp(14px,3vw,40px) 0}
-.top h2{font-size:clamp(28px,5vw,60px);color:var(--gold);text-shadow:0 4px 0 var(--red2)}
+.ptop{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:clamp(8px,2vh,20px) clamp(14px,3vw,40px) 0}
+.ptop h2{font-size:clamp(28px,5vw,60px);color:var(--gold);text-shadow:0 4px 0 var(--red2)}
+.ptop .mark{width:clamp(36px,5vw,60px);height:auto}
 .badge{background:#ffffff14;border-radius:999px;padding:6px 16px;font-weight:900;font-size:clamp(14px,1.8vw,20px);white-space:nowrap}
 .stage{position:relative;padding:clamp(8px,2vh,20px) clamp(14px,3vw,40px);min-height:0;display:flex}
 .frame{position:relative;flex:1;background:var(--cream);border-radius:14px;padding:clamp(8px,1.4vw,18px);box-shadow:0 14px 0 #00000040,0 0 0 6px var(--gold2) inset;display:flex;min-height:0}
 .win{position:relative;flex:1;overflow:hidden;border-radius:6px;background:#1a1410}
 .win img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:filter .8s ease}
 .bubble{position:absolute;left:50%;top:5%;transform:translateX(-50%);background:var(--cream);color:#2a1a12;padding:10px 24px;border-radius:16px;font-weight:900;font-size:clamp(18px,2.8vw,34px);box-shadow:0 6px 0 #00000055;max-width:90%;text-align:center;animation:drop .5s cubic-bezier(.2,.8,.2,1.3)}
-.bubble::before{content:"💡 ";}
+.bubble::before{content:"💡 "}
 .reveal{position:absolute;left:50%;bottom:5%;transform:translateX(-50%);background:var(--red);color:#fff;padding:10px 28px;border-radius:18px;font-family:"Lilita One";font-size:clamp(30px,5.4vw,70px);box-shadow:0 6px 0 var(--red2);max-width:94%;text-align:center;line-height:1.05;animation:drop .6s cubic-bezier(.2,.8,.2,1.3)}
 .reveal small{display:block;font-family:Nunito;font-weight:900;font-size:.4em;opacity:.9;margin-top:4px}
 @keyframes drop{from{transform:translate(-50%,30px) scale(.7);opacity:0}}
@@ -90,92 +202,151 @@ details summary{cursor:pointer;font-weight:900;padding:10px 0;min-height:44px}
 .intro .e{font-size:clamp(80px,14vw,170px);line-height:1}
 .intro h2{font-size:clamp(40px,7vw,90px);color:var(--gold);text-shadow:0 5px 0 var(--red2);margin:10px 0}
 .intro p{font-size:clamp(17px,2.4vw,28px);color:var(--mute);max-width:820px;margin:0 auto}
-.strip{display:flex;gap:8px;padding:8px clamp(10px,2vw,24px) calc(8px + env(safe-area-inset-bottom));background:#071f17ee;border-top:2px solid #2c5a47;justify-content:center;flex-wrap:wrap}
+.strip{display:flex;gap:8px;padding:8px clamp(10px,2vw,24px) calc(8px + env(safe-area-inset-bottom));background:#071f17ee;border-top:2px solid var(--line);justify-content:center;flex-wrap:wrap}
 .strip button{flex:1 1 130px;max-width:240px;min-height:46px;padding:8px 12px}
 .turn{position:fixed;inset:0;z-index:9;background:var(--bg);display:none;place-items:center;text-align:center;padding:24px}
 @media(orientation:portrait) and (max-width:700px){#play .turn{display:grid}}
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
-.gallery figure{margin:0;background:var(--cream);color:#2a1a12;border-radius:10px;padding:8px 8px 8px;text-align:center;font-weight:900}
+.gallery figure{margin:0;background:var(--cream);color:#2a1a12;border-radius:10px;padding:8px;text-align:center;font-weight:900}
 .gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;background:#ddd}
 .gallery figcaption small{display:block;font-weight:700;color:#6b5a4a;font-size:13px}
-@media(max-width:600px){.invite{grid-template-columns:1fr;justify-items:center;text-align:center}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 
+
 <section id="needcfg" class="wrap narrow hide">
-  <div class="hero"><h1>Who's This?</h1></div>
+  <div class="biglogo"><img class="mark" src="logo.jpg" alt="Who's This? logo"><h1>Who's This?</h1></div>
   <div class="panel">
-    <h2>One-time setup needed</h2>
+    <h3>One-time setup needed</h3>
     <p class="hint">This copy of the game isn't connected to a photo store yet. Follow README.md: create a free Supabase project, run <code>setup.sql</code>, and paste its URL and publishable key into <code>config.js</code>.</p>
     <button class="ghost big" id="cfgDemo">Try it with sample pictures</button>
   </div>
 </section>
 
-<!-- Guest -->
+<!-- ================= GUEST ================= -->
 <section id="guest" class="wrap narrow hide">
-  <div class="hero"><h1 style="font-size:clamp(42px,11vw,64px)">Who's This?</h1><p id="gintro">You're invited to a party game! Send a photo for each round below. Keep them secret until the party.</p></div>
-  <div class="panel" id="gnamebox">
-    <h2>Your name</h2>
+  <div class="ghero"><div class="biglogo"><img class="mark" src="logo.jpg" alt="Who's This? logo"><h1>Who's This?</h1></div><p id="gintro">Loading your invite…</p></div>
+  <div class="panel hide" id="gnamebox">
+    <h3>Your name</h3>
+    <p class="hint">This is what the TV shows when your photo is revealed.</p>
     <input type="text" id="gname" maxlength="20" placeholder="As your friends know you" aria-label="Your name" autocomplete="given-name">
   </div>
   <div id="gcards"></div>
   <p class="hint" style="text-align:center;margin-top:18px">No app or account needed. Your photos are only used for this party game, and the host deletes them afterwards.</p>
 </section>
 
-<!-- Host lobby -->
-<section id="lobby" class="wrap hide">
-  <div class="hero" style="padding-bottom:0"><h1 style="font-size:clamp(40px,7vw,64px)">Who's This?</h1></div>
-  <div class="panel">
-    <h2>1. Pick the rounds</h2>
-    <p class="hint">Guests send one photo for each round you pick.</p>
-    <div class="tpick" id="tpick"></div>
-    <p class="msg" id="tmsg"></p>
+<!-- ================= HOST ================= -->
+<header class="top hide" id="hosttop">
+  <div class="in">
+    <a class="brand" href="./" aria-label="Who's This? home"><img class="mark" src="logo.jpg" alt=""><b>Who's This?</b></a>
+    <ol class="steps" aria-label="Setup steps">
+      <li><button data-go="how"><span class="n">1</span><span class="lbl">How it works</span></button></li>
+      <li><button data-go="rounds"><span class="n">2</span><span class="lbl">Rounds</span></button></li>
+      <li><button data-go="invite"><span class="n">3</span><span class="lbl">Invite &amp; play</span></button></li>
+    </ol>
   </div>
-  <div class="panel">
-    <div class="invite">
-      <div class="qr" id="qr" aria-label="QR code for the guest link"></div>
-      <div>
-        <h2>2. Invite your guests</h2>
-        <p class="hint">Guests scan the code or open the link and send their photos. No app or sign-in. Party code:</p>
-        <div class="code" id="code"></div>
-        <div class="link" id="link"></div>
-        <div class="row"><a class="btn wa" id="wa" target="_blank" rel="noopener">Share on WhatsApp</a><button class="ghost" id="copy">Copy link</button></div>
+</header>
+
+<!-- Step 1: how it works -->
+<section id="how" class="hide">
+  <div class="wrap">
+    <div class="biglogo" style="margin:8px 0 18px"><img class="mark" src="logo.jpg" alt="Who's This? logo"><h1>Who's This?</h1></div>
+    <div class="lead" style="margin-top:-6px"><p>The party game where your guests' secret photos go up on the big TV, and everyone shouts out who it is.</p></div>
+    <ol class="how">
+      <li><div class="e">🎯</div><h3>You pick the rounds</h3><p>Throwback baby photos, old Halloween costumes, mystery occasions… or make up your own round.</p></li>
+      <li><div class="e">📲</div><h3>Guests send secret photos</h3><p>They scan your QR code or tap your link, on their own phone. No app, no sign-up. Nobody sees the photos until the game.</p></li>
+      <li><div class="e">📺</div><h3>Mirror your phone to the TV</h3><p>At the party, cast this phone to the TV and turn it sideways. Each photo fills the screen.</p></li>
+      <li><div class="e">🗣️</div><h3>Everyone shouts guesses</h3><p>You tap through each photo with these buttons, then reveal who it is:</p>
+        <div class="tvbtns"><span class="ghost">🔍 Clearer</span><span class="ghost">💡 Hint</span><span class="red">Reveal!</span><span class="gold">Next ▸</span></div></li>
+    </ol>
+    <div class="facts"><span>👥 Any group size</span><span>🎉 Just for fun: no points</span><span>⏱️ No timer: you set the pace</span><span>🔒 Photos deleted after</span></div>
+  </div>
+  <div class="bar"><div class="in">
+    <button class="link-btn" id="demo">Try it with sample pictures</button>
+    <button class="gold go" id="howGo">Pick the rounds ▸</button>
+  </div></div>
+</section>
+
+<!-- Step 2: rounds -->
+<section id="rounds" class="hide">
+  <div class="wrap">
+    <div class="lead"><h2>Pick your rounds</h2><p>Tap a round to add it ✓. Pick as many as you like. Each guest sends one photo per round.</p></div>
+    <div class="rgrid" id="rgrid" role="group" aria-label="Rounds"></div>
+
+    <div class="panel builder hide" id="builder" aria-labelledby="bTitle">
+      <h3 id="bTitle">Create your own round</h3>
+      <p class="hint">Make a round around anything: tell guests what photo to send, and what the TV should ask.</p>
+      <div class="stack">
+        <div class="field"><span class="lab">Need an idea?</span><div class="ideas" id="ideas"></div></div>
+        <div class="field"><span class="lab" id="emLab">Pick an icon</span><div class="emojis" id="emojis" role="radiogroup" aria-labelledby="emLab"></div></div>
+        <div class="field"><label for="bName">Round name</label><input type="text" id="bName" maxlength="24" placeholder="e.g. Ugly Sweater"></div>
+        <div class="field"><label for="bPrompt">What photo should guests send?</label><textarea id="bPrompt" maxlength="160" placeholder="e.g. A photo of you in your ugliest holiday sweater."></textarea><small>Guests see this on their phone.</small></div>
+        <div class="field"><label for="bAsk">What does the TV ask?</label><input type="text" id="bAsk" maxlength="40" placeholder="Who's this?"><small>Shown above every photo in this round.</small></div>
+        <label class="switch"><input type="checkbox" id="bBlur"><span><b>Start blurry</b><small>Photos start blurred. You tap 🔍 Clearer to sharpen them.</small></span></label>
+        <label class="switch"><input type="checkbox" id="bAns"><span><b>Guests add a secret answer</b><small>e.g. a place or event. It's shown on the TV with the reveal.</small></span></label>
+        <div class="preview" id="bPrev" aria-live="polite"></div>
+        <div class="row"><button class="ghost" id="bCancel">Cancel</button><button class="gold" id="bSave">Add this round ✓</button></div>
+        <p class="msg" id="bMsg"></p>
       </div>
     </div>
   </div>
-  <div class="panel">
-    <h2>3. Who's sent photos <span id="ltotal" style="color:var(--gold)"></span></h2>
-    <p class="hint">Names show up here live. The photos stay hidden so nobody gets a head start.</p>
-    <div id="groups"></div>
-    <details><summary>Someone sent you their photo instead? Add it here</summary>
-      <div class="stack">
-        <div class="tpick one" id="hpick"></div>
-        <input type="text" id="hname" maxlength="20" placeholder="Whose photo is it?" aria-label="Name of the person">
-        <label class="file small"><input type="file" id="hfile" accept="image/*"><span id="htxt">Choose the photo</span></label>
-        <input type="text" id="hhint" maxlength="80" placeholder="Hint (optional)" aria-label="Hint">
-        <input type="text" id="hanswer" class="hide" maxlength="80" placeholder="What's the occasion? (the answer)" aria-label="Occasion answer">
-        <button class="gold" id="hsend" disabled>Add photo</button>
-      </div>
-    </details>
-    <button class="gold big" id="lstart" disabled style="margin-top:12px">Waiting for photos</button>
-    <p class="hint" style="text-align:center">When everyone's in: mirror this phone to the TV, turn it sideways, switch on Do Not Disturb, then start.</p>
-    <p class="msg" id="lmsg"></p>
-  </div>
-  <div class="foot"><button class="ghost" id="newgame">Start a new party (new code)</button><button class="ghost" id="demo">Try with sample pictures</button></div>
+  <div class="bar"><div class="in">
+    <span class="note" id="rnote"></span>
+    <button class="gold go" id="roundsGo">Continue to invite ▸</button>
+  </div></div>
 </section>
 
-<!-- Game on the TV -->
+<!-- Step 3: invite + who's sent -->
+<section id="invite" class="hide">
+  <div class="wrap">
+    <div class="lead"><h2>Invite your guests</h2><p>Share the code with everyone. Their names pop up under “Who's sent photos” as photos come in.</p></div>
+    <div class="cols">
+      <div class="panel invite">
+        <h3>Scan to join</h3>
+        <div class="qr" id="qr" role="img" aria-label="QR code for the guest link"></div>
+        <p class="hint" style="margin:0">Party code</p>
+        <div class="code" id="code"></div>
+        <div class="url" id="url"></div>
+        <div class="row"><a class="btn wa" id="wa" target="_blank" rel="noopener">Share on WhatsApp</a><button class="ghost" id="copy">Copy link</button></div>
+      </div>
+      <div class="panel">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h3 style="margin:0">Who's sent photos</h3><span class="live" id="live">Live</span></div>
+        <div class="rsum" id="rsum"></div>
+        <p class="hint">Photos stay hidden here, so nobody gets a head start.</p>
+        <div id="groups"></div>
+        <details><summary>Someone sent you their photo instead? Add it here</summary>
+          <div class="stack">
+            <div class="pick1" id="hpick" role="radiogroup" aria-label="Round"></div>
+            <input type="text" id="hname" maxlength="20" placeholder="Whose photo is it?" aria-label="Name of the person">
+            <label class="file small"><input type="file" id="hfile" accept="image/*"><span id="htxt">📷 Choose the photo</span></label>
+            <input type="text" id="hhint" maxlength="80" placeholder="Hint (optional)" aria-label="Hint">
+            <input type="text" id="hanswer" class="hide" maxlength="80" placeholder="The secret answer" aria-label="Secret answer">
+            <button class="gold" id="hsend" disabled>Add photo</button>
+          </div>
+        </details>
+        <p class="msg" id="lmsg"></p>
+      </div>
+    </div>
+    <div class="foot"><button class="ghost" id="newgame">Start a new party (new code)</button></div>
+  </div>
+  <div class="bar"><div class="in">
+    <span class="note">Mirror to the TV, turn sideways, then start.</span>
+    <button class="gold go" id="lstart" disabled>Waiting for photos</button>
+  </div></div>
+</section>
+
+<!-- ================= GAME on the TV ================= -->
 <section id="play" class="hide">
-  <div class="top"><h2 id="pask"></h2><span class="badge" id="pcount"></span></div>
+  <div class="ptop"><h2 id="pask"></h2><span class="badge" id="pcount"></span></div>
   <div class="stage">
     <div class="frame" id="pframe"><div class="win"><img id="pimg" alt="Mystery photo"><div class="bubble hide" id="phint"></div><div class="reveal hide" id="preveal"></div></div></div>
     <div class="intro hide" id="pintro"><div><div class="e" id="ie"></div><h2 id="ih"></h2><p id="ip"></p></div></div>
   </div>
   <div class="strip">
     <button class="ghost" id="bprev">◂ Back</button>
-    <button class="ghost" id="bclear">Clearer</button>
+    <button class="ghost" id="bclear">🔍 Clearer</button>
     <button class="ghost" id="bhint">💡 Show hint</button>
     <button class="red" id="breveal">Reveal!</button>
     <button class="gold" id="bnext">Next ▸</button>
@@ -184,9 +355,9 @@ details summary{cursor:pointer;font-weight:900;padding:10px 0;min-height:44px}
 </section>
 
 <section id="end" class="wrap hide">
-  <div class="hero" style="padding-bottom:16px"><h1>That's everyone! 🎉</h1><p>Here's every photo from tonight.</p></div>
+  <div class="lead"><h2>That's everyone! 🎉</h2><p>Here's every photo from tonight.</p></div>
   <div id="egal"></div>
-  <div class="foot" style="margin-top:28px"><button class="gold" id="again">Play again</button><button class="ghost" id="back">Back to the lobby</button><button class="red" id="wipe">Delete this party's photos</button></div>
+  <div class="foot" style="margin-top:28px"><button class="gold" id="again">Play again</button><button class="ghost" id="back">Back to the invite</button><button class="red" id="wipe">Delete this party's photos</button></div>
   <p class="msg" id="emsg"></p>
 </section>
 
@@ -197,28 +368,44 @@ details summary{cursor:pointer;font-weight:900;padding:10px 0;min-height:44px}
 {
 const $=s=>document.querySelector(s);
 const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
-const VIEWS=["needcfg","guest","lobby","play","end"];
-const show=id=>{for(const v of VIEWS)$("#"+v).classList.toggle("hide",v!==id);window.scrollTo(0,0);if(id==="lobby")startPoll();else stopPoll()};
+const VIEWS=["needcfg","guest","how","rounds","invite","play","end"],HOST=["how","rounds","invite"];
+let view=null;
+const show=id=>{view=id;for(const v of VIEWS)$("#"+v).classList.toggle("hide",v!==id);$("#hosttop").classList.toggle("hide",!HOST.includes(id));drawSteps();window.scrollTo(0,0);if(id==="invite")startPoll();else stopPoll()};
 const say=(n,t,k="")=>{n.textContent=t;n.className="msg "+k};
 const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+const clip=(s,n)=>String(s||"").trim().slice(0,n);
+const jget=(k,d)=>{try{const v=JSON.parse(ls.get(k));return v==null?d:v}catch(e){return d}};
 
-// ---- the four rounds
+// ---- the built-in rounds
 const THEMES={
-  throwback:{e:"⏳",name:"Throwback",ask:"Who's this?",
+  throwback:{e:"⏳",name:"Throwback",ask:"Who's this?",send:"An old photo of themselves as a baby, kid or teen.",
     prompt:"An old photo of yourself: baby, kid or teenager. The less it looks like you now, the better!",
     hint:'Hint (optional), e.g. "I was 7, at Disneyland"'},
-  costume:{e:"🎃",name:"Costume",ask:"Who's in the costume?",
+  costume:{e:"🎃",name:"Costume",ask:"Who's in the costume?",send:"A photo of themselves in a past Halloween costume.",
     prompt:"A photo of you in a past Halloween costume.",
     hint:'Hint (optional), e.g. "Group costume with my sisters"'},
-  occasion:{e:"🎉",name:"Occasion",ask:"What's the occasion?",
+  occasion:{e:"🎉",name:"Occasion",ask:"What's the occasion?",send:"A photo from an event (wedding, trip, concert) plus what it was.",
     prompt:"A photo from an event you went to: a wedding, trip, concert, graduation… It will start blurry on the TV.",
     hint:'Hint (optional), e.g. "Someone said I do"',answer:'The answer, e.g. "My cousin\'s wedding, 2019"',blur:true},
-  item:{e:"🎒",name:"Whose Item?",ask:"Whose is this?",
+  item:{e:"🎒",name:"Whose Item?",ask:"Whose is this?",send:"A photo of something they have on them at the party.",
     prompt:"Take a photo of something you have with you right now: keys, wallet, phone wallpaper, the most random thing in your bag. Pick something nobody can see on you!",
     hint:'Hint (optional), e.g. "I\'ve had this since college"'}
 };
-const ORDER=["throwback","costume","occasion","item"];
+const BUILTIN=Object.keys(THEMES);
 const BLUR=[34,16,6,0];
+const EMOJIS=["📸","🎄","🦃","🎁","⛄","🍪","🍽️","🏖️","✈️","🎓","💍","🎤","⚽","🎮","👟","❤️"];
+const IDEAS=[
+  {e:"🎄",name:"Ugly Sweater",prompt:"A photo of you in your ugliest holiday sweater (or the ugliest one you own).",ask:"Who's in the sweater?"},
+  {e:"🍽️",name:"Mystery Plate",prompt:"A close-up of a dish you cooked or loved eating this year. Food only, no faces!",ask:"Whose plate is this?"},
+  {e:"🏖️",name:"Where Was I?",prompt:"A vacation photo of the place, not your face. Add where it was as the answer.",ask:"Where was this?",blur:true,answer:true},
+  {e:"🎓",name:"School Days",prompt:"An old school photo: yearbook, class picture or graduation.",ask:"Who's this?"}
+];
+
+// a custom round, cleaned up wherever it comes from (host form, database)
+const asCustom=r=>{if(!r||typeof r!=="object"||!/^c-[a-z0-9]{6}$/.test(r.id||""))return null;const name=clip(r.name,24),prompt=clip(r.prompt,160);if(!name||!prompt)return null;
+  return {id:r.id,e:clip(r.e,8)||"📸",name,prompt,ask:clip(r.ask,40)||"Who's this?",blur:!!r.blur,answer:!!r.answer}};
+const roundInfo=r=>{if(THEMES[r.id])return THEMES[r.id];
+  return {...r,send:r.prompt,hint:"Hint (optional)",answer:r.answer?"The secret answer (shown at the reveal)":undefined,custom:true}};
 
 // ---- backend (Supabase)
 const BUCKET="baby-photos";
@@ -227,24 +414,27 @@ const sb=(cfg.supabaseUrl&&cfg.supabaseAnonKey&&window.supabase)?window.supabase
 const parties={};
 const party=room=>parties[room]||(parties[room]=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey,{auth:{persistSession:false},global:{headers:{"x-party":room}}}));
 const uuid=()=>{if(crypto.randomUUID)return crypto.randomUUID();const b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;const h=[...b].map(x=>x.toString(16).padStart(2,"0")).join("");return `${h.slice(0,8)}-${h.slice(8,12)}-${h.slice(12,16)}-${h.slice(16,20)}-${h.slice(20)}`};
-const clip=(s,n)=>String(s||"").trim().slice(0,n);
 const api={
   async list(room){const {data,error}=await sb.rpc("room_photos",{r:room});if(error)throw error;
-    return (data||[]).filter(p=>THEMES[p.theme]).map(p=>({id:p.id,theme:p.theme,name:clip(p.name,20),hint:clip(p.hint,80),answer:clip(p.answer,80),path:p.path,url:sb.storage.from(BUCKET).getPublicUrl(p.path).data.publicUrl}))},
+    return (data||[]).map(p=>({id:p.id,theme:p.theme,name:clip(p.name,20),hint:clip(p.hint,80),answer:clip(p.answer,80),path:p.path,url:sb.storage.from(BUCKET).getPublicUrl(p.path).data.publicUrl}))},
   async add(room,o){const id=uuid(),path=`${room}/${id}.jpg`;
     const up=await sb.storage.from(BUCKET).upload(path,o.blob,{contentType:"image/jpeg",upsert:false});if(up.error)throw up.error;
     const {error}=await sb.from("photos").insert({id,room,path,theme:o.theme,name:o.name,hint:o.hint||"",answer:o.answer||""});
     if(error){await party(room).storage.from(BUCKET).remove([path]);throw error}
     return {id,path}},
   async remove(room,id){const {data,error}=await sb.rpc("remove_photo",{pid:id,r:room});if(error)throw error;
-    if(data){const r=await party(room).storage.from(BUCKET).remove([data]);if(r.error)throw r.error}}
+    if(data){const r=await party(room).storage.from(BUCKET).remove([data]);if(r.error)throw r.error}},
+  async getRounds(room){const {data,error}=await sb.rpc("get_party",{r:room});if(error)throw error;return Array.isArray(data)?data:null},
+  async setRounds(room,x){const {error}=await sb.rpc("set_party",{r:room,x});if(error)throw error},
+  async clearParty(room){const {error}=await sb.rpc("clear_party",{r:room});if(error)throw error}
 };
 
 // ---- codes and links
 const ALPHA="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 const newCode=()=>{const a=new Uint32Array(6);crypto.getRandomValues(a);return [...a].map(n=>ALPHA[n%ALPHA.length]).join("")};
+const newId=()=>{const a=new Uint32Array(6);crypto.getRandomValues(a);return "c-"+[...a].map(n=>"abcdefghjkmnpqrstuvwxyz23456789"[n%31]).join("")};
 const validCode=c=>/^[A-Z0-9]{6}$/.test(c||"");
-const guestLink=(c,ts)=>location.origin+location.pathname+"?room="+c+"&t="+ts.join(".");
+const guestLink=c=>location.origin+location.pathname+"?room="+c;
 
 function shrink(file,max=1400){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(new Error("encode")),"image/jpeg",.85)};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error("That file isn't a photo we can read. Try a JPG or PNG."))};im.src=u})}
 const errText=e=>{const m=String(e&&(e.message||e.error||e)||"");return /payload too large|exceeded/i.test(m)?"That photo is too big. Try another one.":/fetch|network/i.test(m)?"No connection. Check your internet and try again.":"Something went wrong. Please try again."};
@@ -256,24 +446,30 @@ const fanfare=()=>[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,.35,"s
 // ================= GUEST =================
 const qs=new URLSearchParams(location.search);
 const room=(qs.get("room")||"").toUpperCase();
-const gThemes=(qs.get("t")||"throwback").split(".").filter(t=>THEMES[t]);
-function guestInit(){
+async function guestInit(){
   show("guest");
-  if(!validCode(room)||!gThemes.length){$("#gnamebox").innerHTML='<h2>This link looks broken</h2><p class="hint">Ask the host to send the invite link again.</p>';return}
-  if(!sb){$("#gcards").append(el("p","msg err","This game isn't set up yet. Tell the host."));return}
-  $("#gintro").textContent=gThemes.length>1?`You're invited to a party game! Send one photo for each of the ${gThemes.length} rounds below. Keep them secret until the party.`:"You're invited to a party game! Send your photo below. Keep it secret until the party.";
+  const broken=t=>{$("#gintro").textContent=t};
+  if(!validCode(room)){broken("This link looks broken. Ask the host to send the invite link again.");return}
+  if(!sb){broken("This game isn't set up yet. Tell the host.");return}
+  let rounds=null;
+  try{rounds=await api.getRounds(room)}catch(e){broken("Can't load your invite right now. Check your internet and reload the page.");return}
+  if(!rounds&&qs.get("t"))rounds=qs.get("t").split(".").map(id=>({id}));   // links from the first version
+  rounds=(rounds||[]).map(r=>THEMES[r&&r.id]?{id:r.id}:asCustom(r)).filter(Boolean);
+  if(!rounds.length){broken("The host is still setting up this party. Try this link again in a minute.");return}
+  $("#gintro").textContent=rounds.length>1?`You're invited to a party game! Send one photo for each of the ${rounds.length} rounds below. Keep them secret until the party.`:"You're invited to a party game! Send your photo below. Keep it secret until the party.";
+  $("#gnamebox").classList.remove("hide");
   $("#gname").value=ls.get("wts-name")||"";
+  const cards=rounds.map((r,i)=>guestCard(r,i,rounds.length));
   $("#gname").addEventListener("input",()=>{ls.set("wts-name",$("#gname").value.trim());cards.forEach(c=>c.ready())});
-  const cards=gThemes.map(guestCard);
 }
-function guestCard(t){
-  const T=THEMES[t],key=`wts-sent-${room}-${t}`,card=el("div","tcard");
-  const head=el("div","thead");head.append(el("span","e",T.e),el("h3",null,T.name));
+function guestCard(r,i,total){
+  const T=roundInfo(r),t=r.id,key=`wts-sent-${room}-${t}`,card=el("div","tcard");
+  const head=el("div","thead");head.append(el("span","e",T.e),el("h3",null,T.name));if(total>1)head.append(el("span","num",`Round ${i+1} of ${total}`));
   const p=el("p","hint",T.prompt);
   const form=el("div","stack"),lab=el("label","file"),inp=el("input");inp.type="file";inp.accept="image/*";
   const txt=el("span",null,"📷 Tap to choose a photo"),prev=el("img","hide");prev.alt="Your chosen photo";lab.append(inp,txt,prev);
   const hint=el("input");hint.type="text";hint.maxLength=80;hint.placeholder=T.hint;hint.setAttribute("aria-label","Hint for "+T.name);
-  let ans=null;if(T.answer){ans=el("input");ans.type="text";ans.maxLength=80;ans.placeholder=T.answer;ans.setAttribute("aria-label","The answer: what's the occasion?")}
+  let ans=null;if(T.answer){ans=el("input");ans.type="text";ans.maxLength=80;ans.placeholder=T.answer;ans.setAttribute("aria-label","The secret answer for "+T.name)}
   const send=el("button","gold big","Send");send.disabled=true;const m=el("p","msg");
   form.append(lab,hint);if(ans){form.append(el("p","hint","Secret answer, shown on the TV at the reveal:"),ans)}form.append(send,m);
   const done=el("div","sentrow hide"),dimg=el("img"),dtxt=el("div"),again=el("button","ghost","Change");
@@ -287,72 +483,151 @@ function guestCard(t){
     try{blob=await shrink(f);prev.src=URL.createObjectURL(blob);prev.classList.remove("hide");txt.classList.add("hide");say(m,"")}catch(err){blob=null;say(m,err.message,"err")}ready()});
   send.addEventListener("click",async()=>{const name=clip($("#gname").value,20);if(!name||!blob)return;
     send.disabled=true;say(m,"Sending…");
-    try{const prevSent=JSON.parse(ls.get(key)||"null");
-      const r=await api.add(room,{theme:t,name,blob,hint:clip(hint.value,80),answer:ans?clip(ans.value,80):""});
+    try{const prevSent=jget(key,null);
+      const res=await api.add(room,{theme:t,name,blob,hint:clip(hint.value,80),answer:ans?clip(ans.value,80):""});
       if(prevSent&&prevSent.id){try{await api.remove(room,prevSent.id)}catch(e){}}
-      ls.set(key,JSON.stringify(r));tone(880,.2);say(m,"");setSent({preview:prev.src});
+      ls.set(key,JSON.stringify(res));tone(880,.2);say(m,"");setSent({preview:prev.src});
     }catch(e){say(m,errText(e),"err");send.disabled=false}});
-  again.addEventListener("click",()=>{blob=null;prev.classList.add("hide");txt.classList.remove("hide");send.textContent="Send this one instead";setSent(null);ready()});
+  again.addEventListener("click",()=>{blob=null;prev.classList.add("hide");txt.classList.remove("hide");setSent(null);ready();send.textContent=send.textContent==="Send"?"Send this one instead":send.textContent});
   if(ls.get(key))setSent({});
   ready();return{ready};
 }
 
 // ================= HOST =================
-let code=null,entries=[],themes=[],demo=false,pollT=null;
+let code=null,entries=[],demo=false,pollT=null;
+let custom=(jget("wts-custom",[])||[]).map(asCustom).filter(Boolean);
+let sel=jget("wts-sel",null);
+if(!Array.isArray(sel)){const old=(ls.get("wts-themes")||"throwback.occasion").split(".").filter(t=>THEMES[t]);sel=old.length?old:["throwback","occasion"]}
+const allRounds=()=>[...BUILTIN.map(id=>({id})),...custom];
+const chosen=()=>allRounds().filter(r=>sel.includes(r.id));      // in display order
+const info=id=>roundInfo(THEMES[id]?{id}:(custom.find(c=>c.id===id)||{id,e:"📸",name:"Round",prompt:"",ask:"Who's this?"}));
+const saveLocal=()=>{ls.set("wts-sel",JSON.stringify(sel));ls.set("wts-custom",JSON.stringify(custom))};
+let savedRounds=null;   // what the guests currently see (JSON), to skip needless saves
+
+function drawSteps(){
+  const order=HOST.indexOf(view);
+  document.querySelectorAll(".steps button").forEach((b,i)=>{
+    b.toggleAttribute("aria-current",i===order);if(i===order)b.setAttribute("aria-current","step");
+    b.classList.toggle("done",i<order);b.querySelector(".n").textContent=i<order?"✓":i+1;
+    b.disabled=i===2&&!sel.length});
+}
+document.querySelectorAll(".steps button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
+async function go(step){
+  if(step==="invite"){if(!sel.length){show("rounds");say($("#bMsg"),"");return}
+    if(!demo){const x=JSON.stringify(chosen());if(x!==savedRounds){
+      const btn=$("#roundsGo");btn.disabled=true;btn.textContent="Saving…";
+      try{await api.setRounds(code,JSON.parse(x));savedRounds=x}catch(e){btn.disabled=false;drawRounds();$("#rnote").textContent=errText(e);return}
+      btn.disabled=false}}
+    drawInvite();show("invite");renderLobby();return}
+  if(step==="rounds")drawRounds();
+  show(step);
+}
 function hostInit(){
   if(!sb){show("needcfg");return}
   code=validCode(ls.get("wts-room"))?ls.get("wts-room"):newCode();ls.set("wts-room",code);
-  themes=(ls.get("wts-themes")||"throwback.occasion").split(".").filter(t=>THEMES[t]);if(!themes.length)themes=["throwback"];
-  drawPicker();drawInvite();show("lobby");
+  if(sel.length&&ls.get("wts-sel"))$("#howGo").textContent="Continue setting up ▸";
+  show("how");
 }
-function drawPicker(){
-  const box=$("#tpick");box.textContent="";
-  ORDER.forEach(t=>{const T=THEMES[t],b=el("button");b.setAttribute("aria-pressed",themes.includes(t));b.append(el("span","e",T.e),el("span",null,T.name));
-    b.onclick=()=>{const on=themes.includes(t);if(on&&themes.length===1){say($("#tmsg"),"Keep at least one round.","err");return}
-      themes=on?themes.filter(x=>x!==t):ORDER.filter(x=>x===t||themes.includes(x));ls.set("wts-themes",themes.join("."));
-      say($("#tmsg"),"Rounds changed. Send guests the updated link below.","ok");drawPicker();drawInvite();renderLobby()};box.append(b)});
-  const hb=$("#hpick");hb.textContent="";
-  themes.forEach((t,i)=>{const b=el("button");b.dataset.t=t;b.setAttribute("aria-pressed",i===0);b.append(el("span","e",THEMES[t].e),el("span",null,THEMES[t].name));
-    b.onclick=()=>{hb.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));$("#hanswer").classList.toggle("hide",!THEMES[t].answer)};hb.append(b)});
-  $("#hanswer").classList.toggle("hide",!THEMES[themes[0]].answer);
+$("#howGo").addEventListener("click",()=>{tone(660,.1);go("rounds")});
+
+// ---- step 2: the round cards
+function roundCard(r){
+  const T=info(r.id),on=sel.includes(r.id),wrap=el("div","rcard");wrap.dataset.on=on;
+  const b=el("button","tog");b.setAttribute("role","checkbox");b.setAttribute("aria-checked",on);
+  const head=el("div","rhead");head.append(el("span","e",T.e),el("h3",null,T.name));
+  const ck=el("span","check","✓");ck.setAttribute("aria-hidden","true");
+  const inf=el("div","rinfo"),g=el("div"),a=el("div");g.append(el("b",null,"Guests send"),document.createTextNode(T.send));a.append(el("b",null,"The TV asks"),document.createTextNode(`“${T.ask}”`));inf.append(g,a);
+  const tags=el("div","tags");if(T.blur)tags.append(el("span",null,"🌫️ Starts blurry"));if(T.answer)tags.append(el("span",null,"🔐 Secret answer"));if(T.custom)tags.append(el("span",null,"✏️ Your round"));
+  b.append(head,inf);if(tags.childElementCount)b.append(tags);b.append(el("span","state",on?"✓ In the game":"Tap to add"));
+  b.addEventListener("click",()=>{sel=sel.includes(r.id)?sel.filter(x=>x!==r.id):[...sel,r.id];saveLocal();tone(on?440:780,.09);drawRounds(r.id)});
+  wrap.append(b,ck);
+  if(T.custom){const f=el("div","rfoot"),ed=el("button",null,"✏️ Edit"),del=el("button",null,"🗑️ Delete");
+    ed.addEventListener("click",()=>openBuilder(r));
+    let arm=false;del.addEventListener("click",()=>{if(!arm){arm=true;del.textContent="Tap again to delete";setTimeout(()=>{arm=false;del.textContent="🗑️ Delete"},3500);return}
+      custom=custom.filter(c=>c.id!==r.id);sel=sel.filter(x=>x!==r.id);saveLocal();drawRounds()});
+    f.append(ed,del);wrap.append(f)}
+  return wrap;
 }
+function drawRounds(focusId){
+  const g=$("#rgrid");g.textContent="";
+  allRounds().forEach(r=>g.append(roundCard(r)));
+  const add=el("button","addcard");add.append(el("span","e","＋"),el("span",null,"Create your own round"),el("small","hint","Any theme you like"));
+  add.addEventListener("click",()=>openBuilder(null));g.append(add);
+  if(focusId){const i=allRounds().findIndex(r=>r.id===focusId);const t=g.querySelectorAll(".tog")[i];t&&t.focus()}
+  const n=sel.length;
+  $("#rnote").innerHTML="";
+  if(n){const b=el("b",null,`${n} round${n>1?"s":""}`);$("#rnote").append(b," picked: "+chosen().map(r=>info(r.id).e).join(" "))}else $("#rnote").textContent="Pick at least one round";
+  $("#roundsGo").disabled=!n;$("#roundsGo").textContent=n?`Continue to invite ▸`:"Pick a round first";
+  drawSteps();
+}
+
+// ---- custom round builder
+let editing=null,bEmoji=EMOJIS[0];
+function drawEmojis(){const box=$("#emojis");box.textContent="";
+  EMOJIS.forEach(e=>{const b=el("button",null,e);b.setAttribute("role","radio");b.setAttribute("aria-checked",e===bEmoji);b.setAttribute("aria-label","Icon "+e);b.onclick=()=>{bEmoji=e;drawEmojis();bPreview()};box.append(b)})}
+IDEAS.forEach(x=>{const b=el("button",null,x.e+" "+x.name);b.onclick=()=>fillBuilder(x);$("#ideas").append(b)});
+function fillBuilder(x){bEmoji=EMOJIS.includes(x.e)?x.e:EMOJIS[0];$("#bName").value=x.name||"";$("#bPrompt").value=x.prompt||"";$("#bAsk").value=x.ask||"";$("#bBlur").checked=!!x.blur;$("#bAns").checked=!!x.answer;drawEmojis();bPreview()}
+function openBuilder(r){editing=r?r.id:null;fillBuilder(r||{});$("#bTitle").textContent=r?"Edit your round":"Create your own round";$("#bSave").textContent=r?"Save changes ✓":"Add this round ✓";say($("#bMsg"),"");
+  $("#builder").classList.remove("hide");$("#builder").scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>$("#bName").focus({preventScroll:true}),350)}
+function bPreview(){const p=$("#bPrev");p.textContent="";const name=$("#bName").value.trim()||"Your round",ask=$("#bAsk").value.trim()||"Who's this?";
+  const h=el("div","rhead");h.append(el("span","e",bEmoji),el("h3",null,name));p.append(el("div","hint","Preview"),h,el("p","hint",`On the TV: “${ask}”${$("#bBlur").checked?" · starts blurry":""}${$("#bAns").checked?" · reveals the secret answer":""}`))}
+["#bName","#bPrompt","#bAsk","#bBlur","#bAns"].forEach(s=>$(s).addEventListener("input",bPreview));
+$("#bCancel").addEventListener("click",()=>{$("#builder").classList.add("hide");editing=null});
+$("#bSave").addEventListener("click",()=>{
+  const r=asCustom({id:editing||newId(),e:bEmoji,name:$("#bName").value,prompt:$("#bPrompt").value,ask:$("#bAsk").value,blur:$("#bBlur").checked,answer:$("#bAns").checked});
+  if(!r){say($("#bMsg"),!$("#bName").value.trim()?"Give your round a name.":"Tell guests what photo to send.","err");return}
+  if(editing)custom=custom.map(c=>c.id===editing?r:c);else{custom.push(r);sel.push(r.id)}
+  saveLocal();$("#builder").classList.add("hide");editing=null;tone(880,.15);drawRounds(r.id);
+  $("#rgrid").querySelector(`.rcard:nth-child(${allRounds().findIndex(x=>x.id===r.id)+1})`).scrollIntoView({behavior:"smooth",block:"center"})});
+$("#roundsGo").addEventListener("click",()=>{tone(660,.1);go("invite")});
+
+// ---- step 3: invite + who's sent
 function drawInvite(){
-  const link=guestLink(code,themes);
-  $("#code").textContent=code;$("#link").textContent=link;
+  const link=guestLink(code);
+  $("#code").textContent=code;$("#url").textContent=link;
   $("#wa").href="https://wa.me/?text="+encodeURIComponent("You're invited to play Who's This? 🎉 Send your secret photos here before the party: "+link);
   try{const q=qrcode(0,"M");q.addData(link);q.make();$("#qr").innerHTML=q.createSvgTag({cellSize:6,margin:0,scalable:true})}catch(e){$("#qr").textContent="QR unavailable"}
+  const s=$("#rsum");s.textContent="";chosen().forEach(r=>{const T=info(r.id);s.append(el("span",null,T.e+" "+T.name))});
+  const ed=el("button","link-btn","Edit rounds");ed.onclick=()=>go("rounds");s.append(ed);
+  const hb=$("#hpick");hb.textContent="";
+  chosen().forEach((r,i)=>{const T=info(r.id),b=el("button",null,T.e+" "+T.name);b.dataset.t=r.id;b.setAttribute("role","radio");b.setAttribute("aria-checked",i===0);
+    b.onclick=()=>{hb.querySelectorAll("button").forEach(x=>x.setAttribute("aria-checked",x===b));$("#hanswer").classList.toggle("hide",!T.answer)};hb.append(b)});
+  $("#hanswer").classList.toggle("hide",!(sel.length&&info(chosen()[0].id).answer));
+  $("#live").classList.toggle("hide",demo);
 }
 async function refresh(){if(demo||!sb)return;try{entries=await api.list(code);say($("#lmsg"),"")}catch(e){say($("#lmsg"),"Can't reach the photo list right now. Retrying…","err")}renderLobby()}
-function startPoll(){stopPoll();refresh();pollT=setInterval(()=>{if(!document.hidden)refresh()},4000)}
+function startPoll(){stopPoll();if(demo)return;refresh();pollT=setInterval(()=>{if(!document.hidden)refresh()},4000)}
 function stopPoll(){clearInterval(pollT);pollT=null}
 let rmArm=null;
-const inPlay=()=>entries.filter(e=>themes.includes(e.theme));
+const inPlay=()=>entries.filter(e=>sel.includes(e.theme));
 function renderLobby(){
   const box=$("#groups");box.textContent="";
-  themes.forEach(t=>{const list=entries.filter(e=>e.theme===t),g=el("div","group"),h=el("h3");h.append(el("span",null,THEMES[t].e+" "+THEMES[t].name),el("small",null,`${list.length} photo${list.length===1?"":"s"}`));
-    const chips=el("div","chips");if(!list.length)chips.append(el("span","empty","None yet"));
+  chosen().forEach(r=>{const T=info(r.id),list=entries.filter(e=>e.theme===r.id),g=el("div","group"),h=el("h4");
+    h.append(el("span",null,T.e),el("span",null,T.name),el("span","cnt"+(list.length?" has":""),`${list.length} photo${list.length===1?"":"s"}`));
+    const chips=el("div","chips");if(!list.length)chips.append(el("span","empty","Waiting for the first photo…"));
     list.forEach(e=>{const c=el("span","chip");c.append(el("span",null,e.name));
-      if(!demo){const x=el("button",null,"×");x.setAttribute("aria-label",`Remove ${e.name}'s ${THEMES[t].name} photo`);
+      if(!demo){const x=el("button",null,"×");x.setAttribute("aria-label",`Remove ${e.name}'s ${T.name} photo`);
         x.onclick=async()=>{if(rmArm!==e.id){rmArm=e.id;say($("#lmsg"),`Tap × again to remove ${e.name}'s photo.`,"err");setTimeout(()=>{if(rmArm===e.id)rmArm=null},4000);return}
           rmArm=null;try{await api.remove(code,e.id);await refresh();say($("#lmsg"),`${e.name}'s photo removed.`,"ok")}catch(err){say($("#lmsg"),errText(err),"err")}};c.append(x)}else c.style.paddingRight="14px";
       chips.append(c)});
     g.append(h,chips);box.append(g)});
-  const n=inPlay().length;$("#ltotal").textContent=n?`(${n})`:"";
-  $("#lstart").disabled=n<1;$("#lstart").textContent=n<1?"Waiting for photos":`Start the game · ${n} photo${n===1?"":"s"}`;
+  const n=inPlay().length;
+  $("#lstart").disabled=n<1;$("#lstart").textContent=n<1?"Waiting for photos…":`▶ Start the game · ${n} photo${n===1?"":"s"}`;
   if(demo)say($("#lmsg"),"Demo mode: sample pictures, no real guests.","ok");
 }
 let hblob=null;
 $("#hfile").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{hblob=await shrink(f);$("#htxt").textContent="Photo ready ✓"}catch(err){hblob=null;$("#htxt").textContent=err.message}$("#hsend").disabled=!hblob});
 $("#hsend").addEventListener("click",async()=>{
-  const t=($("#hpick [aria-pressed=true]")||{}).dataset?.t||themes[0],n=clip($("#hname").value,20),a=clip($("#hanswer").value,80);
-  if(!n||!hblob||(THEMES[t].answer&&!a)){say($("#lmsg"),THEMES[t].answer?"Add a name, a photo and the occasion answer first.":"Add a name and a photo first.","err");return}
+  const t=($("#hpick [aria-checked=true]")||{}).dataset?.t||sel[0],T=info(t),n=clip($("#hname").value,20),a=clip($("#hanswer").value,80);
+  if(!n||!hblob||(T.answer&&!a)){say($("#lmsg"),T.answer?"Add a name, a photo and the secret answer first.":"Add a name and a photo first.","err");return}
+  if(demo){say($("#lmsg"),"Adding photos is off in demo mode.","err");return}
   $("#hsend").disabled=true;
-  try{await api.add(code,{theme:t,name:n,blob:hblob,hint:clip($("#hhint").value,80),answer:a});hblob=null;["#hname","#hhint","#hanswer"].forEach(s=>$(s).value="");$("#htxt").textContent="Choose the photo";await refresh();say($("#lmsg"),`${n}'s photo added.`,"ok")}
+  try{await api.add(code,{theme:t,name:n,blob:hblob,hint:clip($("#hhint").value,80),answer:a});hblob=null;["#hname","#hhint","#hanswer"].forEach(s=>$(s).value="");$("#htxt").textContent="📷 Choose the photo";await refresh();say($("#lmsg"),`${n}'s photo added.`,"ok")}
   catch(e){say($("#lmsg"),errText(e),"err");$("#hsend").disabled=false}});
-$("#copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(guestLink(code,themes));$("#copy").textContent="Copied ✓"}catch(e){$("#copy").textContent="Copy failed: select the link"}setTimeout(()=>$("#copy").textContent="Copy link",2500)});
+$("#copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(guestLink(code));$("#copy").textContent="Copied ✓"}catch(e){$("#copy").textContent="Copy failed: select the link"}setTimeout(()=>$("#copy").textContent="Copy link",2500)});
 let newArm=false;
-$("#newgame").addEventListener("click",()=>{if(!newArm){newArm=true;$("#newgame").textContent="Tap again: guests will need the new link";setTimeout(()=>{newArm=false;$("#newgame").textContent="Start a new party (new code)"},4000);return}
-  newArm=false;$("#newgame").textContent="Start a new party (new code)";demo=false;code=newCode();ls.set("wts-room",code);entries=[];drawInvite();renderLobby();refresh()});
+$("#newgame").addEventListener("click",async()=>{if(!newArm){newArm=true;$("#newgame").textContent="Tap again: guests will need the new link";setTimeout(()=>{newArm=false;$("#newgame").textContent="Start a new party (new code)"},4000);return}
+  newArm=false;$("#newgame").textContent="Start a new party (new code)";demo=false;code=newCode();ls.set("wts-room",code);entries=[];savedRounds=null;go("invite")});
 
 // ---- demo pictures, drawn on the spot
 function demoSet(){
@@ -369,7 +644,8 @@ function demoSet(){
     {theme:"item",name:"Mike",hint:"I've had this since college",url:pic("#fde2e4","🔑")},
     {theme:"item",name:"Sarah",hint:"",url:pic("#d8f3dc","🧸")}
   ].map((e,i)=>({...e,id:"demo"+i,answer:e.answer||""}))}
-function startDemo(){demo=true;entries=demoSet();themes=ORDER.slice();if(!code)code="DEMO00";drawPicker();drawInvite();show("lobby");stopPoll();renderLobby()}
+let realSel=null;
+function startDemo(){demo=true;realSel=sel;sel=BUILTIN.slice();entries=demoSet();if(!code)code="DEMO00";go("invite")}
 $("#demo").addEventListener("click",startDemo);$("#cfgDemo").addEventListener("click",startDemo);
 
 // ================= GAME (no scores, no timer: the host steps it) =================
@@ -378,7 +654,7 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 const preload=list=>Promise.all(list.map(e=>new Promise(r=>{const im=new Image();im.onload=im.onerror=r;im.src=e.url;setTimeout(r,8000)})));
 async function start(){
   $("#lstart").disabled=true;$("#lstart").textContent="Loading photos…";
-  Q=[];let round=0;const used=themes.filter(t=>entries.some(e=>e.theme===t));
+  Q=[];let round=0;const used=chosen().map(r=>r.id).filter(t=>entries.some(e=>e.theme===t));
   used.forEach(t=>{round++;const list=shuffle(entries.filter(e=>e.theme===t));Q.push({intro:true,theme:t,round,rounds:used.length,count:list.length});list.forEach((e,i)=>Q.push({...e,n:i+1,of:list.length}))});
   await preload(Q.filter(x=>!x.intro));
   try{navigator.wakeLock&&navigator.wakeLock.request("screen").catch(()=>{})}catch(e){}
@@ -386,12 +662,12 @@ async function start(){
   qi=0;show("play");step();renderLobby();
 }
 function step(){
-  const q=Q[qi],T=THEMES[q.theme];S={blur:T.blur?0:BLUR.length-1,hint:false,revealed:false};
+  const q=Q[qi],T=info(q.theme);S={blur:T.blur?0:BLUR.length-1,hint:false,revealed:false};
   $("#pask").textContent=q.intro?"":T.ask;
   $("#pcount").textContent=q.intro?"":`${T.e} ${T.name} · ${q.n} of ${q.of}`;
   $("#pintro").classList.toggle("hide",!q.intro);$("#pframe").classList.toggle("hide",!!q.intro);
   if(q.intro){$("#ie").textContent=T.e;$("#ih").textContent=(q.rounds>1?`Round ${q.round}: `:"")+T.name;
-    $("#ip").textContent=T.blur?`${q.count} photo${q.count>1?"s":""} that start blurry. Shout out what's happening, and whose photo it is!`:`${q.count} photo${q.count>1?"s":""}. ${T.ask} Shout it out!`;tone(523,.2)}
+    $("#ip").textContent=T.blur?`${q.count} photo${q.count>1?"s that start":" that starts"} blurry. ${T.ask} Shout it out!`:`${q.count} photo${q.count>1?"s":""}. ${T.ask} Shout it out!`;tone(523,.2)}
   else{const im=$("#pimg");im.style.transition="none";im.src=q.url;paint();void im.offsetWidth;im.style.transition=""}
   draw();
 }
@@ -399,10 +675,10 @@ function paint(){const q=Q[qi];if(q.intro)return;
   $("#pimg").style.filter=`blur(${S.revealed?0:BLUR[S.blur]}px)`;
   const h=$("#phint");h.classList.toggle("hide",!(S.hint&&q.hint));h.textContent=q.hint||"";
   const r=$("#preveal");r.classList.toggle("hide",!S.revealed);r.textContent="";
-  if(S.revealed){if(THEMES[q.theme].answer){r.append(document.createTextNode(q.answer||"Mystery event"),el("small",null,`📸 ${q.name}'s photo`))}else r.textContent=`It's ${q.name}!`}
+  if(S.revealed){if(info(q.theme).answer){r.append(document.createTextNode(q.answer||"Mystery!"),el("small",null,`📸 ${q.name}'s photo`))}else r.textContent=`It's ${q.name}!`}
 }
 function draw(){
-  const q=Q[qi],T=THEMES[q.theme],last=qi>=Q.length-1;
+  const q=Q[qi],T=info(q.theme),last=qi>=Q.length-1;
   $("#bprev").disabled=qi===0;
   $("#bclear").classList.toggle("hide",q.intro||!T.blur||S.revealed||S.blur>=BLUR.length-1);
   $("#bhint").classList.toggle("hide",q.intro||!q.hint||S.hint||S.revealed);
@@ -422,9 +698,9 @@ document.addEventListener("keydown",e=>{if($("#play").classList.contains("hide")
 function finish(){
   try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}
   const box=$("#egal");box.textContent="";
-  themes.forEach(t=>{const list=Q.filter(x=>!x.intro&&x.theme===t);if(!list.length)return;
-    box.append(el("h2",null,`${THEMES[t].e} ${THEMES[t].name}`));box.lastChild.style.cssText="margin:26px 0 12px;font-size:28px";
-    const g=el("div","gallery");list.forEach(e=>{const f=el("figure"),im=el("img"),c=el("figcaption",null,e.name);im.src=e.url;im.alt=`${e.name}'s ${THEMES[t].name} photo`;if(e.answer)c.append(el("small",null,e.answer));f.append(im,c);g.append(f)});box.append(g)});
+  chosen().forEach(r=>{const t=r.id,T=info(t),list=Q.filter(x=>!x.intro&&x.theme===t);if(!list.length)return;
+    box.append(el("h2",null,`${T.e} ${T.name}`));box.lastChild.style.cssText="margin:26px 0 12px;font-size:28px";
+    const g=el("div","gallery");list.forEach(e=>{const f=el("figure"),im=el("img"),c=el("figcaption",null,e.name);im.src=e.url;im.alt=`${e.name}'s ${T.name} photo`;if(e.answer)c.append(el("small",null,e.answer));f.append(im,c);g.append(f)});box.append(g)});
   $("#wipe").classList.toggle("hide",demo);say($("#emsg"),"");show("end");fanfare();
 }
 let wipeArm=false;
@@ -432,13 +708,14 @@ $("#wipe").addEventListener("click",async()=>{
   if(!wipeArm){wipeArm=true;$("#wipe").textContent="Tap again: this can't be undone";setTimeout(()=>{wipeArm=false;$("#wipe").textContent="Delete this party's photos"},4000);return}
   wipeArm=false;$("#wipe").disabled=true;say($("#emsg"),"Deleting…");let bad=0;
   for(const e of entries){try{await api.remove(code,e.id)}catch(err){bad++}}
+  if(!bad){try{await api.clearParty(code)}catch(e){}}
   $("#wipe").disabled=false;$("#wipe").textContent="Delete this party's photos";
   say($("#emsg"),bad?`${bad} photo${bad>1?"s":""} couldn't be deleted. Try again.`:"All photos from this party are deleted. Your next party gets a new code.",bad?"err":"ok");
-  if(!bad){entries=[];code=newCode();ls.set("wts-room",code);drawInvite();$("#wipe").classList.add("hide")}
+  if(!bad){entries=[];code=newCode();ls.set("wts-room",code);savedRounds=null;$("#wipe").classList.add("hide")}
 });
 $("#lstart").addEventListener("click",()=>{tone(660,.15);start()});
 $("#again").addEventListener("click",()=>{tone(660,.15);start()});
-$("#back").addEventListener("click",()=>{show("lobby");if(demo){stopPoll();renderLobby()}});
+$("#back").addEventListener("click",()=>{if(demo&&realSel){demo=false;sel=realSel;realSel=null;entries=[];show("how");return}go("invite")});
 
 if(room)guestInit();else hostInit();
 }

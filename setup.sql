@@ -17,7 +17,8 @@ alter table public.photos add column if not exists theme  text not null default 
 alter table public.photos add column if not exists hint   text not null default '';
 alter table public.photos add column if not exists answer text not null default '';
 alter table public.photos drop constraint if exists photos_theme_check;
-alter table public.photos add constraint photos_theme_check check (theme in ('throwback','costume','occasion','item'));
+-- Built-in rounds (throwback, costume, occasion, item) or a host's custom round id (custom-xxxx)
+alter table public.photos add constraint photos_theme_check check (theme ~ '^[a-z0-9-]{1,24}$');
 alter table public.photos drop constraint if exists photos_hint_check;
 alter table public.photos add constraint photos_hint_check check (char_length(hint) <= 80 and char_length(answer) <= 80);
 
@@ -78,3 +79,37 @@ create policy "host removes baby photos" on storage.objects
     bucket_id = 'baby-photos'
     and (storage.foldername(name))[1] = coalesce(current_setting('request.headers', true)::json->>'x-party', '-')
   );
+
+-- Rounds the host picked for a party (built-in ids and custom rounds)
+
+create table if not exists public.parties (
+  room       text primary key check (room ~ '^[A-Z0-9]{6}$'),
+  rounds     jsonb not null default '[]'::jsonb,
+  updated_at timestamptz not null default now()
+);
+alter table public.parties enable row level security;
+revoke all on public.parties from anon, authenticated;
+
+create or replace function public.get_party(r text) returns jsonb
+language sql stable security definer set search_path = public as $$
+  select rounds from public.parties where room = r
+$$;
+
+create or replace function public.set_party(r text, x jsonb) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if r !~ '^[A-Z0-9]{6}$' then raise exception 'bad room'; end if;
+  if jsonb_typeof(x) <> 'array' or jsonb_array_length(x) > 40 or char_length(x::text) > 16000 then
+    raise exception 'bad rounds';
+  end if;
+  insert into public.parties(room, rounds, updated_at) values (r, x, now())
+  on conflict (room) do update set rounds = excluded.rounds, updated_at = now();
+end $$;
+
+create or replace function public.clear_party(r text) returns void
+language sql security definer set search_path = public as $$
+  delete from public.parties where room = r
+$$;
+
+revoke execute on function public.get_party(text), public.set_party(text, jsonb), public.clear_party(text) from public;
+grant execute on function public.get_party(text), public.set_party(text, jsonb), public.clear_party(text) to anon;
