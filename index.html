@@ -30,7 +30,7 @@ input::placeholder,textarea::placeholder{color:#7fa293}
 .gold{background:linear-gradient(#f7cf6a,var(--gold2));color:#2b1a05;box-shadow:0 4px 0 #8a6114}
 .red{background:linear-gradient(#e0384f,var(--red2));color:#fff;box-shadow:0 4px 0 #5e0a19}
 .ghost{background:#ffffff12;border:2px solid #ffffff2a;color:var(--ink)}
-.wa{background:#25d366;color:#05301a;box-shadow:0 4px 0 #128c4a}
+.wa{background:#1d8bff;color:#fff;box-shadow:0 4px 0 #0b5fc0}
 .link-btn{background:none;min-height:44px;padding:6px 8px;color:var(--gold);text-decoration:underline;text-underline-offset:3px}
 button:active:not(:disabled),.btn:active{transform:translateY(2px);box-shadow:none}
 .hide{display:none!important}
@@ -322,7 +322,7 @@ label.file img{max-height:220px;max-width:100%;border-radius:10px}
         <p class="hint" style="margin:0">Party code</p>
         <div class="code" id="code"></div>
         <div class="url" id="url"></div>
-        <div class="row"><a class="btn wa" id="wa" target="_blank" rel="noopener">Share on WhatsApp</a><button class="ghost" id="copy">Copy link</button></div>
+        <div class="row"><a class="btn wa" id="wa">💬 iMessage</a><button class="ghost" id="copy">Copy link</button></div>
       </div>
       <div class="panel">
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h3 style="margin:0">Who's sent photos</h3><span class="live" id="live">Live</span></div>
@@ -628,7 +628,7 @@ $("#roundsGo").addEventListener("click",()=>{tone(660,.1);go("invite")});
 function drawInvite(){
   const link=guestLink(code);
   $("#code").textContent=code;$("#url").textContent=link;
-  $("#wa").href="https://wa.me/?text="+encodeURIComponent("You're invited to play Who's This? 🎉 Send your secret photos here before the party: "+link);
+  $("#wa").href="sms:&body="+encodeURIComponent("You're invited to play Who's This? 🎉 Send your secret photos here before the party: "+link);
   try{const q=qrcode(0,"M");q.addData(link);q.make();$("#qr").innerHTML=q.createSvgTag({cellSize:6,margin:0,scalable:true})}catch(e){$("#qr").textContent="QR unavailable"}
   const s=$("#rsum");s.textContent="";chosen().forEach(r=>{const T=info(r.id);s.append(el("span",null,T.e+" "+T.name))});
   const ed=el("button","link-btn","Edit rounds");ed.onclick=()=>go("rounds");s.append(ed);

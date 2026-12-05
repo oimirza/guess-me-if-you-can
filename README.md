@@ -11,7 +11,7 @@ A just-for-fun party game for one phone mirrored to the TV. Before the party, gu
    - what the TV asks
    - optionally, start blurry
    - optionally, a secret answer
-3. **Invite & play**: QR code, party code, WhatsApp and copy-link buttons, and a live list of who has sent photos for each round. Then **Start the game**.
+3. **Invite & play**: QR code, party code, iMessage and copy-link buttons, and a live list of who has sent photos for each round. Then **Start the game**.
 
 ## The built-in rounds
 
