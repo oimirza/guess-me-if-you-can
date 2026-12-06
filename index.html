@@ -18,7 +18,7 @@
 :root{color-scheme:dark;--bg:#0d3326;--bg2:#145040;--card:#0b2c21;--line:#2c5a47;--ink:#fffaf0;--mute:#b9d2c4;--red:#c8243b;--red2:#8f1428;--gold:#f2c14e;--gold2:#c9932a;--cream:#fff6e4}
 *{box-sizing:border-box;min-width:0}
 html,body{min-height:100%}
-body{--sx:max(env(safe-area-inset-left),env(safe-area-inset-right),3.5vw,16px);--st:max(env(safe-area-inset-top),10px);--sb:max(env(safe-area-inset-bottom),8px);margin:0;background:radial-gradient(130% 70% at 50% 0%,var(--bg2),var(--bg) 70%) fixed;color:var(--ink);font:600 16px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip}
+body{--sx:max(calc(env(safe-area-inset-left) + 10px),calc(env(safe-area-inset-right) + 10px),4vw,16px);--st:max(env(safe-area-inset-top),10px);--sb:max(env(safe-area-inset-bottom),8px);margin:0;background:radial-gradient(130% 70% at 50% 0%,var(--bg2),var(--bg) 70%) fixed;color:var(--ink);font:600 16px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-height:1.05;margin:0;letter-spacing:.01em}
 a{color:var(--gold)}
 button,.btn{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:10px 18px;color:inherit;font-weight:900;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;text-align:center}
@@ -54,7 +54,8 @@ button:active:not(:disabled),.btn:active{transform:translateY(2px);box-shadow:no
 #how .wrap{display:flex;flex-direction:column;justify-content:center}
 .phead{display:flex;align-items:center;gap:12px;margin:0 0 16px}
 .phead h2{flex:1;min-width:0;font-size:clamp(24px,6.4vw,46px);color:var(--gold);text-shadow:0 3px 0 var(--red2)}
-.homeb{flex:none;width:48px;min-height:48px;padding:0;border-radius:50%;font-size:22px}
+.homeb{flex:none;width:48px;min-height:48px;padding:0;border-radius:14px}
+.homeb svg{display:block}
 .wrap{max-width:1040px;margin:0 auto;padding:max(var(--st),clamp(14px,3vw,30px)) var(--sx) 30px}
 .narrow{max-width:560px}
 .lead{text-align:center;margin:0 auto 22px;max-width:640px}
@@ -140,11 +141,12 @@ button:active:not(:disabled),.btn:active{transform:translateY(2px);box-shadow:no
 #invite .bar{margin-top:0}
 .invite{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"qr code" "qr row";gap:6px 14px;align-items:center;text-align:left}
 .invite .qr{grid-area:qr;width:clamp(96px,30vw,150px);margin:0;padding:8px;box-shadow:0 0 0 4px var(--gold2)}
-.invite .ivcode{grid-area:code}.invite .row{grid-area:row}.invite .url{display:none}
+.invite .ivcode{grid-area:code;min-width:0;container-type:inline-size}.invite .row{grid-area:row}.invite .url{display:none}
 .invite .row>*{flex:1 1 100px;min-height:44px;padding:6px 10px;font-size:15px}
-.invite .code{font-size:clamp(34px,9vw,52px)}
+.invite .code{font-size:min(18cqi,60px);white-space:nowrap}
 .sent{display:flex;flex-direction:column}
-.shead{display:flex;align-items:center;gap:10px}.shead h3{margin:0;font-size:20px}
+.shead{display:flex;align-items:center;gap:10px}.shead .cnt{margin-left:auto;background:#ffffff14;border-radius:999px;padding:2px 12px;font-size:14px;font-weight:900;white-space:nowrap}
+.glist .chips{margin:8px 0 0}.chip .of{font-size:12px;font-weight:900;background:#ffffff1f;border-radius:999px;padding:1px 8px;margin-left:6px}.chip.full .of{background:var(--gold);color:#2b1a05}.shead h3{margin:0;font-size:20px}
 .glist{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;margin-top:4px}
 .sent .msg{min-height:0;margin:4px 0 0}
 .sfoot{display:flex;justify-content:space-between;flex-wrap:wrap;border-top:2px solid #ffffff12;padding-top:4px}
@@ -217,6 +219,7 @@ label.file img{max-height:220px;max-width:100%;border-radius:10px}
 .ptop{display:flex;align-items:center;gap:clamp(10px,2vw,20px);padding:max(var(--st),clamp(8px,2vh,20px)) var(--sx) 0}.ptop h2{flex:1;min-width:0}
 .ptop h2{font-size:clamp(28px,5vw,60px);color:var(--gold);text-shadow:0 4px 0 var(--red2)}
 .ptop .mark{width:clamp(36px,5vw,60px);height:auto}
+.badge:empty{display:none}
 .badge{background:#ffffff14;border-radius:999px;padding:6px 16px;font-weight:900;font-size:clamp(14px,1.8vw,20px);white-space:nowrap}
 .stage{position:relative;padding:clamp(8px,2vh,20px) var(--sx);min-height:0;display:flex}
 .frame{position:relative;flex:1;background:var(--cream);border-radius:14px;padding:clamp(8px,1.4vw,18px);box-shadow:0 14px 0 #00000040,0 0 0 6px var(--gold2) inset;display:flex;min-height:0}
@@ -230,11 +233,11 @@ label.file img{max-height:220px;max-width:100%;border-radius:10px}
 .stage{gap:clamp(10px,2vw,24px)}
 .pmain{position:relative;flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:clamp(8px,1.6vh,16px)}
 .sidecol{flex:0 0 clamp(170px,22vw,300px);min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
-.side{flex:none;display:flex;align-items:center;gap:clamp(8px,1.4vw,16px);background:var(--cream);color:#2a1a12;border-radius:14px;padding:clamp(6px,1.4vh,14px) clamp(12px,2vw,24px);box-shadow:0 6px 0 #00000055,0 0 0 4px var(--gold2) inset;animation:slide .45s cubic-bezier(.2,.8,.2,1.2)}
-.side.ans{background:linear-gradient(#f7cf6a,var(--gold2));box-shadow:0 6px 0 #8a6114}
-.side .lbl{flex:none;font-weight:900;font-size:clamp(12px,1.4vw,18px);color:var(--red);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
-.side p{margin:0;min-width:0;font-weight:900;font-size:clamp(17px,2.6vw,34px);line-height:1.15;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-.side[data-len=m] p{font-size:clamp(15px,2.1vw,28px)}.side[data-len=l] p{font-size:clamp(14px,1.7vw,24px)}
+.side{position:absolute;z-index:2;left:0;right:0;bottom:clamp(6px,1.6vh,14px);margin:0 auto;width:fit-content;max-width:90%;display:flex;align-items:baseline;gap:8px;background:#000c;color:#fff;border-radius:12px;padding:5px 14px;box-shadow:0 4px 14px #0007;animation:slide .4s ease}
+.side.ans{background:var(--gold);color:#2b1a05}.side.ans .lbl{color:var(--red2)}
+.side .lbl{flex:none;font-weight:900;font-size:clamp(11px,1.2vw,15px);color:var(--gold);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+.side p{margin:0;min-width:0;font-weight:800;font-size:clamp(13px,1.7vw,22px);line-height:1.2;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+
 @keyframes slide{from{transform:translateY(14px);opacity:0}}
 .who{max-height:100%;overflow:hidden;background:var(--cream);color:#2a1a12;border-radius:18px;padding:clamp(12px,1.8vw,22px);text-align:center;box-shadow:0 8px 0 #00000055,0 0 0 4px var(--gold2) inset}
 .who[data-len=l] .nm{font-size:clamp(18px,2.4vw,32px)}
@@ -253,7 +256,7 @@ label.file img{max-height:220px;max-width:100%;border-radius:10px}
 .reveal{position:absolute;left:50%;bottom:5%;transform:translateX(-50%);background:var(--red);color:#fff;padding:10px 28px;border-radius:18px;font-family:"Lilita One";font-size:clamp(30px,5.4vw,70px);box-shadow:0 6px 0 var(--red2);max-width:94%;text-align:center;line-height:1.05;animation:drop .6s cubic-bezier(.2,.8,.2,1.3)}
 .reveal small{display:block;font-family:Nunito;font-weight:900;font-size:.4em;opacity:.9;margin-top:4px}
 @keyframes drop{from{transform:translate(-50%,30px) scale(.7);opacity:0}}
-.intro{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px}
+.intro{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:12px var(--sx)}
 .intro .e{font-size:clamp(80px,14vw,170px);line-height:1}
 .intro h2{font-size:clamp(40px,7vw,90px);color:var(--gold);text-shadow:0 5px 0 var(--red2);margin:10px 0}
 .intro p{font-size:clamp(17px,2.4vw,28px);color:var(--mute);max-width:820px;margin:0 auto}
@@ -268,15 +271,24 @@ label.file img{max-height:220px;max-width:100%;border-radius:10px}
   .who{display:grid;grid-template-columns:auto 1fr;align-items:center;align-content:center;column-gap:12px;text-align:left;padding:10px 14px}.who .face{grid-row:span 2}
   .who .face{width:56px;margin:0;border-width:3px;font-size:30px;flex:none}
   .who .nm{margin:0;font-size:22px}.who .sub{font-size:13px}
-  .side{flex-direction:column;align-items:flex-start;gap:2px}
-  .side p{font-size:20px}.side[data-len=m] p{font-size:18px}.side[data-len=l] p{font-size:16px;-webkit-line-clamp:3}
+  .side p{font-size:14px}
   .reveal{font-size:28px}
   .strip button{flex:1 1 40%;max-width:none}
 }
-.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
-.gallery figure{margin:0;background:var(--cream);color:#2a1a12;border-radius:10px;padding:8px;text-align:center;font-weight:900}
-.gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;background:#ddd}
-.gallery figcaption small{display:block;font-weight:700;color:#6b5a4a;font-size:13px}
+#end:not(.hide){position:fixed;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto auto;background:radial-gradient(120% 90% at 40% 30%,var(--bg2),var(--bg) 75%)}
+#end .ptop h2{text-align:center}
+.shstage{display:flex;align-items:center;gap:clamp(6px,1.4vw,16px);padding:clamp(6px,1.6vh,16px) var(--sx);min-height:0}
+.sharr{flex:none;width:clamp(40px,5vw,60px);min-height:clamp(40px,5vw,60px);padding:0;border-radius:50%;font-size:clamp(18px,2.4vw,28px)}
+.shgrid{flex:1;align-self:stretch;min-width:0;min-height:0;display:grid;gap:10px;justify-content:center;align-content:center;animation:fade .5s ease}
+@keyframes fade{from{opacity:0;transform:scale(.97)}}
+.shgrid figure{margin:0;background:var(--cream);color:#2a1a12;border-radius:10px;padding:6px;text-align:center;font-weight:900;display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.shgrid img{width:100%;flex:1;min-height:0;object-fit:cover;border-radius:6px;background:#ddd}
+.shgrid figcaption{font-size:clamp(12px,1.5vw,18px);line-height:1.2;padding-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shgrid figcaption small{display:block;font-weight:700;color:#6b5a4a;font-size:.8em;overflow:hidden;text-overflow:ellipsis}
+.shdots{display:flex;justify-content:center;gap:6px;padding:0 var(--sx) 6px}
+.shdots button{min-height:0;width:10px;height:10px;padding:0;border-radius:50%;background:#ffffff40}
+.shdots button[aria-current=true]{background:var(--gold);width:26px;border-radius:6px}
+#emsg{margin:0 0 4px;min-height:0;padding:0 var(--sx)}
 /* phone turned sideways: home and rounds fit on one screen */
 @media(orientation:landscape) and (max-height:520px){
   #how:not(.hide),#rounds:not(.hide){display:flex;flex-direction:column;min-height:100svh}
@@ -293,9 +305,8 @@ label.file img{max-height:220px;max-width:100%;border-radius:10px}
   .how .e{font-size:22px}
   #rounds .lead{display:none}
   .phead{margin-bottom:8px}.phead h2{font-size:24px;text-shadow:0 2px 0 var(--red2)}
-  .homeb{width:40px;min-height:40px;font-size:18px}
+  .homeb{width:42px;min-height:42px}
   .iv .panel{padding:10px}
-  .invite .code{font-size:clamp(28px,4.6vw,40px)}
   .invite .row>*{min-height:40px}
   .rgrid{grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px}
   .rcard{border-width:2px;border-radius:14px}
@@ -369,7 +380,7 @@ label.file img{max-height:220px;max-width:100%;border-radius:10px}
 <!-- Step 2: rounds -->
 <section id="rounds" class="hide">
   <div class="wrap">
-    <div class="phead"><button class="ghost homeb" data-home aria-label="Home">🏠</button><h2>Pick your rounds</h2></div>
+    <div class="phead"><button class="gold homeb" data-home aria-label="Home"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.2 12 3.8l9 7.4"/><path d="M5.6 9.6V20h4.6v-5.6h3.6V20h4.6V9.6"/></svg></button><h2>Pick your rounds</h2></div>
     <div class="lead"><p>Tap a round to add it ✓. Pick as many as you like. Each guest sends one photo per round.</p></div>
     <div class="rgrid" id="rgrid" role="group" aria-label="Rounds"></div>
 
@@ -398,7 +409,7 @@ label.file img{max-height:220px;max-width:100%;border-radius:10px}
 <!-- Step 3: invite + who's sent: one screen, upright or sideways -->
 <section id="invite" class="hide">
   <div class="iv">
-    <div class="phead"><button class="ghost homeb" data-home aria-label="Home">🏠</button><h2>Invite your guests</h2><button class="link-btn" id="edrounds">Rounds</button></div>
+    <div class="phead"><button class="gold homeb" data-home aria-label="Home"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.2 12 3.8l9 7.4"/><path d="M5.6 9.6V20h4.6v-5.6h3.6V20h4.6V9.6"/></svg></button><h2>Invite your guests</h2><button class="link-btn" id="edrounds">Rounds</button></div>
     <div class="ivgrid">
       <div class="panel invite">
         <div class="qr" id="qr" role="img" aria-label="QR code for the guest link"></div>
@@ -407,7 +418,7 @@ label.file img{max-height:220px;max-width:100%;border-radius:10px}
         <div class="row"><a class="btn wa" id="wa">💬 iMessage</a><button class="ghost" id="copy">Copy link</button></div>
       </div>
       <div class="panel sent">
-        <div class="shead"><h3>Who's sent photos</h3><span class="live" id="live">Live</span></div>
+        <div class="shead"><h3>Who's sent photos</h3><span class="live" id="live">Live</span><span class="cnt" id="gcount"></span></div>
         <div id="groups" class="glist"></div>
         <p class="msg" id="lmsg"></p>
         <div class="sfoot"><button class="link-btn" id="hostopen">📷 Add a photo yourself</button><button class="link-btn" id="newgame">New party code</button></div>
@@ -445,8 +456,7 @@ label.file img{max-height:220px;max-width:100%;border-radius:10px}
   <div class="ptop"><button class="ghost homeb" id="pexit" aria-label="Leave the game">✕</button><h2 id="pask"></h2><span class="badge" id="pcount"></span></div>
   <div class="stage">
     <div class="pmain" id="pframe">
-      <div class="frame"><div class="win"><img id="pimg" alt="Mystery photo"></div></div>
-      <aside class="side hide" id="phintbox" aria-live="polite"><span class="lbl" id="phintlbl">💡 Hint</span><p id="phint"></p></aside>
+      <div class="frame"><div class="win"><img id="pimg" alt="Mystery photo"><aside class="side hide" id="phintbox" aria-live="polite"><span class="lbl" id="phintlbl">💡 Hint</span><p id="phint"></p></aside></div></div>
     </div>
     <div class="sidecol" id="pside"><div class="who mystery" id="pwho" aria-live="polite"></div></div>
     <div class="intro hide" id="pintro"><div><div class="e" id="ie"></div><h2 id="ih"></h2><p id="ip"></p></div></div>
@@ -460,11 +470,16 @@ label.file img{max-height:220px;max-width:100%;border-radius:10px}
   </div>
 </section>
 
-<section id="end" class="wrap hide">
-  <div class="lead"><h2>That's everyone! 🎉</h2><p>Here's every photo from tonight.</p></div>
-  <div id="egal"></div>
-  <div class="foot" style="margin-top:28px"><button class="gold" id="again">Play again</button><button class="ghost" id="back">Back to the invite</button><button class="red" id="wipe">Delete this party's photos</button></div>
+<section id="end" class="hide">
+  <div class="ptop"><h2 id="shtitle"></h2><span class="badge" id="shcount"></span></div>
+  <div class="shstage">
+    <button class="ghost sharr" id="shprev" aria-label="Previous round">◂</button>
+    <div class="shgrid" id="egal" aria-live="polite"></div>
+    <button class="ghost sharr" id="shnext" aria-label="Next round">▸</button>
+  </div>
+  <div class="shdots" id="shdots"></div>
   <p class="msg" id="emsg"></p>
+  <div class="strip"><button class="gold" id="again">Play again</button><button class="ghost" id="back">Back to the invite</button><button class="red" id="wipe">Delete this party's photos</button></div>
 </section>
 
 <script src="config.js"></script>
@@ -758,15 +773,18 @@ let rmArm=null;
 const inPlay=()=>entries.filter(e=>sel.includes(e.theme));
 function renderLobby(){
   const box=$("#groups");box.textContent="";
-  chosen().forEach(r=>{const T=info(r.id),list=entries.filter(e=>e.theme===r.id),g=el("div","group"),h=el("h4");
-    h.append(el("span",null,T.e),el("span",null,T.name),el("span","cnt"+(list.length?" has":""),`${list.length} photo${list.length===1?"":"s"}`));
-    const chips=el("div","chips");if(!list.length)chips.append(el("span","empty","Waiting for the first photo…"));
-    list.forEach(e=>{const c=el("span","chip");c.append(el("span",null,e.name));
-      if(!demo){const x=el("button",null,"×");x.setAttribute("aria-label",`Remove ${e.name}'s ${T.name} photo`);
-        x.onclick=async()=>{if(rmArm!==e.id){rmArm=e.id;say($("#lmsg"),`Tap × again to remove ${e.name}'s photo.`,"err");setTimeout(()=>{if(rmArm===e.id)rmArm=null},4000);return}
-          rmArm=null;try{await api.remove(code,e.id);await refresh();say($("#lmsg"),`${e.name}'s photo removed.`,"ok")}catch(err){say($("#lmsg"),errText(err),"err")}};c.append(x)}else c.style.paddingRight="14px";
-      chips.append(c)});
-    g.append(h,chips);box.append(g)});
+  const total=chosen().length,people=new Map();
+  entries.forEach(e=>{const k=norm(e.name);if(!k)return;if(!people.has(k))people.set(k,{name:e.name,ids:[],rounds:new Set()});const p=people.get(k);p.ids.push(e.id);if(sel.includes(e.theme))p.rounds.add(e.theme)});
+  $("#gcount").textContent=people.size+(people.size===1?" guest":" guests");
+  const chips=el("div","chips");
+  if(!people.size)chips.append(el("span","empty","Waiting for the first guest…"));
+  [...people.values()].forEach(p=>{const done=p.rounds.size,c=el("span","chip"+(done>=total?" full":""));
+    c.append(el("span",null,p.name),el("span","of",done>=total?"✓ all":done+"/"+total));
+    if(!demo){const x=el("button",null,"×");x.setAttribute("aria-label",`Remove all of ${p.name}'s photos`);
+      x.onclick=async()=>{const key="p:"+norm(p.name);if(rmArm!==key){rmArm=key;say($("#lmsg"),`Tap × again to remove all of ${p.name}'s photos.`,"err");setTimeout(()=>{if(rmArm===key)rmArm=null},4000);return}
+        rmArm=null;try{for(const id of p.ids)await api.remove(code,id);await refresh();say($("#lmsg"),`${p.name}'s photos removed.`,"ok")}catch(err){say($("#lmsg"),errText(err),"err")}};c.append(x)}else c.style.paddingRight="14px";
+    chips.append(c)});
+  box.append(chips);
   const n=inPlay().length;
   $("#lstart").disabled=n<1;$("#lstart").textContent=n<1?"Waiting for photos…":`▶ Start the game · ${n} photo${n===1?"":"s"}`;
   if(demo)say($("#lmsg"),"Demo mode: sample pictures, no real guests.","ok");
@@ -878,12 +896,26 @@ document.addEventListener("keydown",e=>{if($("#play").classList.contains("hide")
   else if(e.key==="ArrowLeft")$("#bprev").click();});
 function finish(){
   try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}
-  const box=$("#egal");box.textContent="";
-  chosen().forEach(r=>{const t=r.id,T=info(t),list=Q.filter(x=>!x.intro&&x.theme===t);if(!list.length)return;
-    box.append(el("h2",null,`${T.e} ${T.name}`));box.lastChild.style.cssText="margin:26px 0 12px;font-size:28px";
-    const g=el("div","gallery");list.forEach(e=>{const f=el("figure"),im=el("img"),c=el("figcaption",null,e.name);im.src=e.url;im.alt=`${e.name}'s ${T.name} photo`;if(e.answer&&!T.zoom)c.append(el("small",null,e.answer));f.append(im,c);g.append(f)});box.append(g)});
-  $("#wipe").classList.toggle("hide",demo);say($("#emsg"),"");show("end");fanfare();
+  slides=chosen().map(r=>({T:info(r.id),list:Q.filter(x=>!x.intro&&x.theme===r.id)})).filter(x=>x.list.length);
+  shI=0;$("#wipe").classList.toggle("hide",demo);say($("#emsg"),"");show("end");drawSlide();fanfare();
 }
+// end slideshow: each round's photos for 5 seconds, then the next round (loops); arrows step it
+let slides=[],shI=0,shT=null;
+function fitGrid(){const g=$("#egal"),sl=slides[shI];if(!sl||$("#end").classList.contains("hide"))return;
+  const n=sl.list.length,W=g.clientWidth,H=g.clientHeight,gap=10,cap=sl.T.answer?52:34;let best=[1,0];
+  for(let c=1;c<=n;c++){const r=Math.ceil(n/c),w=Math.min((W-gap*(c-1))/c,(H-gap*(r-1))/r-cap);if(w>best[1])best=[c,w]}
+  const w=Math.max(40,Math.floor(best[1]));g.style.gridTemplateColumns=`repeat(${best[0]},${w}px)`;g.style.gridAutoRows=(w+cap)+"px"}
+function drawSlide(){clearInterval(shT);const sl=slides[shI];if(!sl)return;
+  $("#shtitle").textContent=`${sl.T.e} ${sl.T.name}`;$("#shcount").textContent=`Round ${shI+1} of ${slides.length}`;
+  const g=$("#egal");g.textContent="";g.style.animation="none";void g.offsetWidth;g.style.animation="";
+  sl.list.forEach(e=>{const f=el("figure"),im=el("img"),c=el("figcaption",null,e.name);im.src=e.url;im.alt=`${e.name}'s ${sl.T.name} photo`;if(sl.T.answer&&e.answer)c.append(el("small",null,e.answer));f.append(im,c);g.append(f)});
+  const d=$("#shdots");d.textContent="";slides.forEach((x,i)=>{const b=el("button");b.setAttribute("aria-label",x.T.name);b.setAttribute("aria-current",i===shI);b.onclick=()=>{shI=i;drawSlide()};d.append(b)});
+  const one=slides.length<2;$("#shprev").classList.toggle("hide",one);$("#shnext").classList.toggle("hide",one);
+  fitGrid();if(!one)shT=setInterval(()=>{if($("#end").classList.contains("hide")){clearInterval(shT);return}shI=(shI+1)%slides.length;drawSlide()},5000)}
+const shStep=k=>{if(!slides.length)return;shI=(shI+k+slides.length)%slides.length;drawSlide()};
+$("#shprev").addEventListener("click",()=>shStep(-1));$("#shnext").addEventListener("click",()=>shStep(1));
+window.addEventListener("resize",fitGrid);
+document.addEventListener("keydown",e=>{if($("#end").classList.contains("hide"))return;if(e.key==="ArrowRight")shStep(1);else if(e.key==="ArrowLeft")shStep(-1)});
 let wipeArm=false;
 $("#wipe").addEventListener("click",async()=>{
   if(!wipeArm){wipeArm=true;$("#wipe").textContent="Tap again: this can't be undone";setTimeout(()=>{wipeArm=false;$("#wipe").textContent="Delete this party's photos"},4000);return}
