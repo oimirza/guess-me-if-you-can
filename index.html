@@ -341,6 +341,16 @@ label.file img{max-height:220px;max-width:100%;border-radius:10px}
   .ideas{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
   .ideas button{flex:none;min-height:36px;padding:4px 12px;font-size:14px}
 }
+/* settings: a small pop-up menu under the Home / Settings pair */
+#settings{background:#0005;display:block}
+#settings .sheetin{position:absolute;top:calc(var(--st) + 58px);right:var(--sx);width:min(330px,calc(100% - 2*var(--sx)));height:auto;max-height:calc(100svh - var(--st) - 68px);overflow:auto;padding:12px 14px 14px;border:2px solid var(--gold);border-radius:18px;background:var(--card);box-shadow:0 18px 40px #000a;transform-origin:top right;animation:popmenu .18s ease-out}
+#settings .sheetin::before{content:"";position:absolute;top:-9px;right:30px;width:14px;height:14px;background:var(--card);border-left:2px solid var(--gold);border-top:2px solid var(--gold);transform:rotate(45deg)}
+#settings .sheetin{overflow:visible}#settings .setgrid{max-height:calc(100svh - var(--st) - 130px);overflow:auto}
+#settings .bhead{margin-bottom:4px}#settings .bhead h3{font-size:20px}#settings .bx{width:36px;min-height:36px}
+#settings .setgrid{grid-template-columns:1fr;gap:6px}
+#settings .switch{padding:4px 0;gap:12px}#settings .switch small{font-size:13px}
+#settings .themes button{min-height:44px;font-size:14px}
+@keyframes popmenu{from{opacity:0;transform:scale(.9) translateY(-6px)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
