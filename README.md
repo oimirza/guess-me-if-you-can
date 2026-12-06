@@ -20,12 +20,14 @@ A just-for-fun party game for one phone mirrored to the TV. Before the party, gu
 | ⏳ **Throwback** | An old photo of themselves: baby, kid or teen | "Who's this?" |
 | 🎃 **Costume** | A past Halloween costume | "Who's in the costume?" |
 | 🎉 **Occasion** | A photo from an event, plus the secret answer | Starts blurry: "What's the occasion?" |
+| 🔍 **Zoom In** | A photo of themselves, zoomed in on one detail (eyes, hands, smile, a tattoo) by pinching on their phone | Starts on the close-up: "Who's this up close?" |
 | 🎒 **Whose Item?** | Something they have with them right now | "Whose is this?" |
 
 Every photo can have an optional **hint**, such as "I was 7, at Disneyland".
 
 There are no points and no timer. The host taps:
 - **🔍 Clearer**: blurry rounds only. Photos start a little blurred; one tap makes them sharp
+- **🔎 Zoom out**: Zoom In rounds only. Pulls back halfway from the close-up; Reveal! zooms all the way out
 - **💡 Show hint**: the hint appears beside the photo
 - **Reveal!**: a small card beside the photo shows the guest's selfie and "It's Sarah!", or for rounds with a secret answer, the answer and whose photo it is
 - **Next ▸** and **◂ Back**

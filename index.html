@@ -191,6 +191,11 @@ label.file img{max-height:220px;max-width:100%;border-radius:10px}
 .frame{position:relative;flex:1;background:var(--cream);border-radius:14px;padding:clamp(8px,1.4vw,18px);box-shadow:0 14px 0 #00000040,0 0 0 6px var(--gold2) inset;display:flex;min-height:0}
 .win{position:relative;flex:1;overflow:hidden;border-radius:6px;background:#1a1410}
 .win img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:filter .8s ease}
+.win img.zm{inset:auto;object-fit:fill;transform-origin:0 0;transition:transform 1.6s cubic-bezier(.65,0,.25,1),filter .8s ease}
+.zoomer{position:relative;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:#1a1410;touch-action:none;cursor:grab;border:3px solid var(--gold)}
+.zoomer img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;max-height:none;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.zoomer .zh{position:absolute;left:8px;right:8px;bottom:8px;text-align:center;background:#000b;color:#fff;font-size:13px;font-weight:800;padding:5px 10px;border-radius:999px;pointer-events:none}
+.zrange{width:100%;accent-color:var(--gold)}
 .stage{gap:clamp(10px,2vw,24px)}
 .sidecol{flex:0 0 clamp(170px,22vw,300px);display:flex;flex-direction:column;justify-content:center;gap:clamp(10px,2vh,20px)}
 .side{background:var(--cream);color:#2a1a12;border-radius:18px;padding:clamp(14px,2vw,26px);box-shadow:0 8px 0 #00000055,0 0 0 4px var(--gold2) inset;animation:slide .5s cubic-bezier(.2,.8,.2,1.2)}
@@ -409,6 +414,9 @@ const THEMES={
   occasion:{e:"🎉",name:"Occasion",ask:"What's the occasion?",send:"A photo from an event (wedding, trip, concert) plus what it was.",
     prompt:"A photo from an event you went to: a wedding, trip, concert, graduation… It will start blurry on the TV.",
     hint:'Hint (optional), e.g. "Someone said I do"',answer:'The answer, e.g. "My cousin\'s wedding, 2019"',blur:true},
+  zoom:{e:"🔍",name:"Zoom In",ask:"Who's this up close?",send:"A photo of themselves, zoomed in on one detail: eyes, hands, smile, a tattoo…",
+    prompt:"Pick a photo of yourself, then pinch to zoom in on one detail: your eyes, hands, smile, a tattoo… The TV shows only that close-up first, then zooms out to reveal you.",
+    hint:'What is it? (optional), e.g. "My eyes"',zoom:true},
   item:{e:"🎒",name:"Whose Item?",ask:"Whose is this?",send:"A photo of something they have on them at the party.",
     prompt:"Take a photo of something you have with you right now: keys, wallet, phone wallpaper, the most random thing in your bag. Pick something nobody can see on you!",
     hint:'Hint (optional), e.g. "I\'ve had this since college"'}
@@ -508,6 +516,35 @@ function selfieUI(){
     b.textContent=!name?"Type your name first":!selfBlob?(s&&s.id?"Name changed: retake selfie":"Take your selfie"):(s&&s.id?"Save new selfie":"Save me");
     if(m.className.includes("ok"))say(m,"")}
 }
+// ---- Zoom In: the guest frames one detail; saved as "z:cx,cy,fw,fh" (centre + visible fraction of the photo)
+const ZMIN=1.6;
+const zoomOf=q=>{const m=/^z:([\d.]+),([\d.]+),([\d.]+),([\d.]+)$/.exec((q&&q.answer)||"");return m?m.slice(1).map(Number):[.5,.5,.35,.35]};
+function zoomer(onchange){
+  const box=el("div","zoomer hide"),im=el("img"),tip=el("span","zh"),rng=el("input","zrange hide");im.alt="";
+  rng.type="range";rng.min=1;rng.max=8;rng.step=.01;rng.value=1;rng.setAttribute("aria-label","Zoom in");box.append(im,tip);
+  let iw=0,ih=0,s=1,cx=.5,cy=.5;
+  const fit=()=>{const W=box.clientWidth,H=box.clientHeight;return{W,H,b:Math.min(W/iw,H/ih)}};
+  const clampAll=()=>{s=Math.min(8,Math.max(1,s));const {W,H,b}=fit(),hw=W/(2*s*b*iw),hh=H/(2*s*b*ih);
+    cx=hw>=.5?.5:Math.min(1-hw,Math.max(hw,cx));cy=hh>=.5?.5:Math.min(1-hh,Math.max(hh,cy))};
+  function render(){if(!iw||!box.clientWidth)return;clampAll();const {W,H,b}=fit(),k=s*b;
+    im.style.width=iw+"px";im.style.height=ih+"px";im.style.transform=`translate(${W/2-cx*iw*k}px,${H/2-cy*ih*k}px) scale(${k})`;
+    rng.value=s;tip.textContent=s<ZMIN?"Pinch or slide to zoom in on one detail 🔍":"Drag to move. This close-up is what the TV shows first.";onchange()}
+  const pts=new Map(),dist=(a,c)=>Math.hypot(a.x-c.x,a.y-c.y);
+  box.addEventListener("pointerdown",e=>{try{box.setPointerCapture(e.pointerId)}catch(err){}pts.set(e.pointerId,{x:e.clientX,y:e.clientY})});
+  box.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId)||!iw)return;const cur={x:e.clientX,y:e.clientY},prev=pts.get(e.pointerId);
+    if(pts.size===1){const k=s*fit().b;cx-=(cur.x-prev.x)/(k*iw);cy-=(cur.y-prev.y)/(k*ih)}
+    else if(pts.size===2){const before=dist(...pts.values());pts.set(e.pointerId,cur);const after=dist(...pts.values());if(before>0)s*=after/before}
+    pts.set(e.pointerId,cur);render()});
+  const up=e=>pts.delete(e.pointerId);box.addEventListener("pointerup",up);box.addEventListener("pointercancel",up);
+  box.addEventListener("wheel",e=>{if(!iw)return;e.preventDefault();s*=Math.exp(-e.deltaY/300);render()},{passive:false});
+  rng.addEventListener("input",()=>{s=+rng.value;render()});
+  window.addEventListener("resize",render);
+  return{box,rng,
+    set(url){box.classList.remove("hide");rng.classList.remove("hide");s=1;cx=cy=.5;iw=0;im.onload=()=>{iw=im.naturalWidth;ih=im.naturalHeight;render()};im.src=url},
+    clear(){box.classList.add("hide");rng.classList.add("hide");iw=0},
+    zoomed:()=>!!iw&&s>=ZMIN,
+    code(){const {W,H,b}=fit(),f=n=>Math.min(1,n).toFixed(4);return `z:${cx.toFixed(4)},${cy.toFixed(4)},${f(W/(s*b*iw))},${f(H/(s*b*ih))}`}};
+}
 function guestCard(r,i,total){
   const T=roundInfo(r),t=r.id,key=`wts-sent-${room}-${t}`,card=el("div","tcard");
   const head=el("div","thead");head.append(el("span","e",T.e),el("h3",null,T.name));if(total>1)head.append(el("span","num",`Round ${i+1} of ${total}`));
@@ -517,24 +554,27 @@ function guestCard(r,i,total){
   const hint=el("input");hint.type="text";hint.maxLength=80;hint.placeholder=T.hint;hint.setAttribute("aria-label","Hint for "+T.name);
   let ans=null;if(T.answer){ans=el("input");ans.type="text";ans.maxLength=80;ans.placeholder=T.answer;ans.setAttribute("aria-label","The secret answer for "+T.name)}
   const send=el("button","gold big","Send");send.disabled=true;const m=el("p","msg");
-  form.append(lab,hint);if(ans){form.append(el("p","hint","Secret answer, shown on the TV at the reveal:"),ans)}form.append(send,m);
+  const zm=T.zoom?zoomer(()=>ready()):null;
+  form.append(lab);if(zm)form.append(zm.box,zm.rng);form.append(hint);if(ans){form.append(el("p","hint","Secret answer, shown on the TV at the reveal:"),ans)}form.append(send,m);
   const done=el("div","sentrow hide"),dimg=el("img"),dtxt=el("div"),again=el("button","ghost","Change");
   dtxt.append(el("b",null,"Sent ✓"),el("div","hint","Keep it secret!"));done.append(dimg,dtxt,again);again.style.marginLeft="auto";
   card.append(head,p,form,done);$("#gcards").append(card);
   let blob=null;
-  const ready=()=>{const me=selfieOk();send.disabled=!(blob&&me&&(!ans||ans.value.trim()));send.textContent=!$("#gname").value.trim()?"Type your name above first":!me?"Save your selfie above first":ans&&!ans.value.trim()&&blob?"Add the answer first":"Send"};
+  const ready=()=>{const me=selfieOk(),zok=!zm||zm.zoomed();send.disabled=!(blob&&me&&zok&&(!ans||ans.value.trim()));send.textContent=!$("#gname").value.trim()?"Type your name above first":!me?"Save your selfie above first":ans&&!ans.value.trim()&&blob?"Add the answer first":blob&&!zok?"Zoom in on a detail first 🔍":"Send"};
   const setSent=r=>{const on=!!r;form.classList.toggle("hide",on);done.classList.toggle("hide",!on);card.classList.toggle("sent",on);if(on&&r.preview)dimg.src=r.preview;dimg.classList.toggle("hide",!(r&&r.preview))};
   if(ans)ans.addEventListener("input",ready);
   inp.addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;say(m,"Getting your photo ready…");
-    try{blob=await shrink(f);prev.src=URL.createObjectURL(blob);prev.classList.remove("hide");txt.classList.add("hide");say(m,"")}catch(err){blob=null;say(m,err.message,"err")}ready()});
+    try{blob=await shrink(f);prev.src=URL.createObjectURL(blob);
+      if(zm){zm.set(prev.src);txt.textContent="📷 Choose a different photo";lab.classList.add("small")}else{prev.classList.remove("hide");txt.classList.add("hide")}
+      say(m,"")}catch(err){blob=null;zm&&zm.clear();say(m,err.message,"err")}ready()});
   send.addEventListener("click",async()=>{const name=clip($("#gname").value,20);if(!name||!blob)return;
     send.disabled=true;say(m,"Sending…");
     try{const prevSent=jget(key,null);
-      const res=await api.add(room,{theme:t,name,blob,hint:clip(hint.value,80),answer:ans?clip(ans.value,80):""});
+      const res=await api.add(room,{theme:t,name,blob,hint:clip(hint.value,80),answer:zm?zm.code():ans?clip(ans.value,80):""});
       if(prevSent&&prevSent.id){try{await api.remove(room,prevSent.id)}catch(e){}}
       ls.set(key,JSON.stringify(res));tone(880,.2);say(m,"");setSent({preview:prev.src});
     }catch(e){say(m,errText(e),"err");send.disabled=false}});
-  again.addEventListener("click",()=>{blob=null;prev.classList.add("hide");txt.classList.remove("hide");setSent(null);ready();send.textContent=send.textContent==="Send"?"Send this one instead":send.textContent});
+  again.addEventListener("click",()=>{blob=null;prev.classList.add("hide");txt.classList.remove("hide");if(zm){zm.clear();txt.textContent="📷 Tap to choose a photo";lab.classList.remove("small")}setSent(null);ready();send.textContent=send.textContent==="Send"?"Send this one instead":send.textContent});
   if(ls.get(key))setSent({});
   ready();return{ready};
 }
@@ -583,7 +623,7 @@ function roundCard(r){
   const head=el("div","rhead");head.append(el("span","e",T.e),el("h3",null,T.name));
   const ck=el("span","check","✓");ck.setAttribute("aria-hidden","true");
   const inf=el("div","rinfo"),g=el("div"),a=el("div");g.append(el("b",null,"Guests send"),document.createTextNode(T.send));a.append(el("b",null,"The TV asks"),document.createTextNode(`“${T.ask}”`));inf.append(g,a);
-  const tags=el("div","tags");if(T.blur)tags.append(el("span",null,"🌫️ Starts blurry"));if(T.answer)tags.append(el("span",null,"🔐 Secret answer"));if(T.custom)tags.append(el("span",null,"✏️ Your round"));
+  const tags=el("div","tags");if(T.blur)tags.append(el("span",null,"🌫️ Starts blurry"));if(T.answer)tags.append(el("span",null,"🔐 Secret answer"));if(T.zoom)tags.append(el("span",null,"🔍 Starts zoomed in"));if(T.custom)tags.append(el("span",null,"✏️ Your round"));
   b.append(head,inf);if(tags.childElementCount)b.append(tags);b.append(el("span","state",on?"✓ In the game":"Tap to add"));
   b.addEventListener("click",()=>{sel=sel.includes(r.id)?sel.filter(x=>x!==r.id):[...sel,r.id];saveLocal();tone(on?440:780,.09);drawRounds(r.id)});
   wrap.append(b,ck);
@@ -688,6 +728,8 @@ function demoSet(){
     {theme:"costume",name:"Amir",hint:"",url:pic("#e2cdfb","🦖")},
     {theme:"occasion",name:"Tia",hint:"Someone said I do",answer:"My cousin's wedding, 2019",url:pic("#ffe5a3","💒")},
     {theme:"occasion",name:"Grandpa Joe",hint:"Very loud",answer:"Taylor Swift concert",url:pic("#c9f2d1","🎤")},
+    {theme:"zoom",name:"Lena",hint:"My eyes",answer:"z:0.5000,0.5100,0.2200,0.2200",url:pic("#cde8ff","👀")},
+    {theme:"zoom",name:"Amir",hint:"",answer:"z:0.3000,0.4000,0.2500,0.2500",url:pic("#fff1c1","🖐️")},
     {theme:"item",name:"Mike",hint:"I've had this since college",url:pic("#fde2e4","🔑")},
     {theme:"item",name:"Sarah",hint:"",url:pic("#d8f3dc","🧸")}
     ,...[["Sarah","#f7c6d0","😄"],["Mike","#bde0fe","😎"],["Lena","#ffd6b0","😜"],["Amir","#e2cdfb","🤓"],["Tia","#ffe5a3","🥳"],["Grandpa Joe","#c9f2d1","👴"]].map(([name,bg,emo])=>({theme:"selfie",name,hint:"",url:pic(bg,emo)}))
@@ -712,16 +754,26 @@ async function start(){
   qi=0;show("play");step();renderLobby();
 }
 function step(){
-  const q=Q[qi],T=info(q.theme);S={blur:T.blur?0:BLUR.length-1,hint:false,revealed:false};
+  const q=Q[qi],T=info(q.theme);S={blur:T.blur?0:BLUR.length-1,zoom:0,hint:false,revealed:false};
   $("#pask").textContent=q.intro?"":T.ask;
   $("#pcount").textContent=q.intro?"":`${T.e} ${T.name} · ${q.n} of ${q.of}`;
   $("#pintro").classList.toggle("hide",!q.intro);$("#pframe").classList.toggle("hide",!!q.intro);$("#pside").classList.toggle("hide",!!q.intro);$("#phintbox").classList.add("hide");
   if(q.intro){$("#ie").textContent=T.e;$("#ih").textContent=(q.rounds>1?`Round ${q.round}: `:"")+T.name;
-    $("#ip").textContent=T.blur?`${q.count} photo${q.count>1?"s that start":" that starts"} blurry. ${T.ask} Shout it out!`:`${q.count} photo${q.count>1?"s":""}. ${T.ask} Shout it out!`;tone(523,.2)}
-  else{const im=$("#pimg");im.style.transition="none";im.src=q.url;paint();void im.offsetWidth;im.style.transition=""}
+    $("#ip").textContent=T.blur?`${q.count} photo${q.count>1?"s that start":" that starts"} blurry. ${T.ask} Shout it out!`:T.zoom?`${q.count} close-up${q.count>1?"s":""}. Nobody got it? Zoom out a little. ${T.ask}`:`${q.count} photo${q.count>1?"s":""}. ${T.ask} Shout it out!`;tone(523,.2)}
+  else{const im=$("#pimg");const jump=()=>{im.style.transition="none";paint();void im.offsetWidth;im.style.transition=""};im.onload=jump;im.src=q.url;jump()}
   draw();
 }
-function paint(){const q=Q[qi];if(q.intro)return;
+// Zoom In on the TV: start on the guest's close-up, one step halfway out, then the whole photo
+function placeZoom(){
+  const q=Q[qi],im=$("#pimg"),z=!q.intro&&info(q.theme).zoom&&im.naturalWidth;
+  if(!z){im.classList.remove("zm");["left","top","width","height","transform"].forEach(p=>im.style[p]="");return}
+  const win=im.parentElement,W=win.clientWidth,H=win.clientHeight,b=Math.min(W/im.naturalWidth,H/im.naturalHeight),dw=im.naturalWidth*b,dh=im.naturalHeight*b,ox=(W-dw)/2,oy=(H-dh)/2;
+  const [cx,cy,fw,fh]=zoomOf(q),close=Math.max(1,Math.min(W/(fw*dw),H/(fh*dh))),lvl=S.revealed?2:S.zoom,s=lvl>=2?1:lvl===1?Math.sqrt(close):close;
+  const axis=(c,V,o,d)=>s*d>=V?Math.min(-o,Math.max(V-o-s*d,V/2-o-s*c*d)):(V-s*d)/2-o;
+  im.classList.add("zm");Object.assign(im.style,{left:ox+"px",top:oy+"px",width:dw+"px",height:dh+"px",transform:`translate(${axis(cx,W,ox,dw)}px,${axis(cy,H,oy,dh)}px) scale(${s})`});
+}
+window.addEventListener("resize",()=>{if(view==="play"&&Q[qi])placeZoom()});
+function paint(){const q=Q[qi];if(q.intro)return;placeZoom();
   $("#pimg").style.filter=`blur(${S.revealed?0:BLUR[S.blur]}px)`;
   $("#phintbox").classList.toggle("hide",!(S.hint&&q.hint));$("#phint").textContent=q.hint||"";
   const w=$("#pwho");w.textContent="";w.className="who"+(S.revealed?" on":" mystery");
@@ -733,13 +785,14 @@ function paint(){const q=Q[qi];if(q.intro)return;
 function draw(){
   const q=Q[qi],T=info(q.theme),last=qi>=Q.length-1;
   $("#bprev").disabled=qi===0;
-  $("#bclear").classList.toggle("hide",q.intro||!T.blur||S.revealed||S.blur>=BLUR.length-1);
+  $("#bclear").classList.toggle("hide",q.intro||S.revealed||(T.zoom?S.zoom>=1:!T.blur||S.blur>=BLUR.length-1));
+  $("#bclear").textContent=T.zoom?"🔎 Zoom out":"🔍 Clearer";
   $("#bhint").classList.toggle("hide",q.intro||!q.hint||S.hint||S.revealed);
   $("#breveal").classList.toggle("hide",q.intro||S.revealed);
   $("#bnext").classList.toggle("hide",!q.intro&&!S.revealed);
   $("#bnext").textContent=q.intro?"Start round ▸":last?"Finish 🎉":"Next ▸";
 }
-$("#bclear").addEventListener("click",()=>{S.blur=Math.min(BLUR.length-1,S.blur+1);tone(700,.12);paint();draw()});
+$("#bclear").addEventListener("click",()=>{if(info(Q[qi].theme).zoom)S.zoom=1;else S.blur=Math.min(BLUR.length-1,S.blur+1);tone(700,.12);paint();draw()});
 $("#bhint").addEventListener("click",()=>{S.hint=true;tone(990,.15,"sine");paint();draw()});
 $("#breveal").addEventListener("click",()=>{S.revealed=true;fanfare();paint();draw();$("#bnext").focus()});
 $("#bnext").addEventListener("click",()=>{if(qi>=Q.length-1){finish();return}qi++;step()});
@@ -753,7 +806,7 @@ function finish(){
   const box=$("#egal");box.textContent="";
   chosen().forEach(r=>{const t=r.id,T=info(t),list=Q.filter(x=>!x.intro&&x.theme===t);if(!list.length)return;
     box.append(el("h2",null,`${T.e} ${T.name}`));box.lastChild.style.cssText="margin:26px 0 12px;font-size:28px";
-    const g=el("div","gallery");list.forEach(e=>{const f=el("figure"),im=el("img"),c=el("figcaption",null,e.name);im.src=e.url;im.alt=`${e.name}'s ${T.name} photo`;if(e.answer)c.append(el("small",null,e.answer));f.append(im,c);g.append(f)});box.append(g)});
+    const g=el("div","gallery");list.forEach(e=>{const f=el("figure"),im=el("img"),c=el("figcaption",null,e.name);im.src=e.url;im.alt=`${e.name}'s ${T.name} photo`;if(e.answer&&!T.zoom)c.append(el("small",null,e.answer));f.append(im,c);g.append(f)});box.append(g)});
   $("#wipe").classList.toggle("hide",demo);say($("#emsg"),"");show("end");fanfare();
 }
 let wipeArm=false;
