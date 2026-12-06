@@ -850,7 +850,7 @@ function step(){
   $("#pcount").textContent=q.intro?"":`${T.e} ${T.name} · ${q.n} of ${q.of}`;
   $("#pintro").classList.toggle("hide",!q.intro);$("#pframe").classList.toggle("hide",!!q.intro);$("#pside").classList.toggle("hide",!!q.intro);$("#phintbox").classList.add("hide");
   if(q.intro){$("#ie").textContent=T.e;$("#ih").textContent=(q.rounds>1?`Round ${q.round}: `:"")+T.name;
-    $("#ip").textContent=T.blur?`${q.count} photo${q.count>1?"s that start":" that starts"} blurry. ${T.ask} Shout it out!`:T.zoom?`${q.count} close-up${q.count>1?"s":""}. ${T.ask} Shout it out!`:`${q.count} photo${q.count>1?"s":""}. ${T.ask} Shout it out!`;tone(523,.2)}
+    $("#ip").textContent=(T.blur?"Photos start blurry. ":T.zoom?"Close-ups first. ":"")+`${T.ask} Shout it out!`;tone(523,.2)}
   else{const im=$("#pimg");const jump=()=>{im.style.transition="none";paint();void im.offsetWidth;im.style.transition=""};im.onload=jump;im.src=q.url;jump()}
   draw();
 }
