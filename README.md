@@ -1,4 +1,4 @@
-# Who's This? — party photo guessing game
+# Guess Me If You Can — party photo guessing game
 
 A just-for-fun party game for one phone mirrored to the TV. Before the party, guests send secret photos from their own phones through a link or QR code, with no app and no account. At the party, the host taps through each photo on the big screen while everyone shouts guesses.
 

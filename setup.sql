@@ -1,4 +1,4 @@
--- Who's This? : Supabase setup
+-- Guess Me If You Can : Supabase setup
 -- Paste all of this into Supabase > SQL Editor > New query, then press Run.
 -- Safe to run again: it only adds what's missing.
 

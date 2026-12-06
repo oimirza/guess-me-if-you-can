@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Who's This?</title>
+<title>Guess Me If You Can</title>
 <meta name="theme-color" content="#0d3326">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -229,7 +229,7 @@ label.file img{max-height:220px;max-width:100%;border-radius:10px}
 
 
 <section id="needcfg" class="wrap narrow hide">
-  <div class="biglogo"><img class="mark" src="logo.jpg" alt="Who's This? logo"><h1>Who's This?</h1></div>
+  <div class="biglogo"><img class="mark" src="logo.jpg" alt="Guess Me If You Can logo"><h1>Guess Me If You Can</h1></div>
   <div class="panel">
     <h3>One-time setup needed</h3>
     <p class="hint">This copy of the game isn't connected to a photo store yet. Follow README.md: create a free Supabase project, run <code>setup.sql</code>, and paste its URL and publishable key into <code>config.js</code>.</p>
@@ -239,7 +239,7 @@ label.file img{max-height:220px;max-width:100%;border-radius:10px}
 
 <!-- ================= GUEST ================= -->
 <section id="guest" class="wrap narrow hide">
-  <div class="ghero"><div class="biglogo"><img class="mark" src="logo.jpg" alt="Who's This? logo"><h1>Who's This?</h1></div><p id="gintro">Loading your invite…</p></div>
+  <div class="ghero"><div class="biglogo"><img class="mark" src="logo.jpg" alt="Guess Me If You Can logo"><h1>Guess Me If You Can</h1></div><p id="gintro">Loading your invite…</p></div>
   <div class="panel hide" id="gnamebox">
     <h3>First, you!</h3>
     <p class="hint">Your name and a selfie pop up on the TV when one of your photos is revealed.</p>
@@ -256,7 +256,7 @@ label.file img{max-height:220px;max-width:100%;border-radius:10px}
 <!-- ================= HOST ================= -->
 <header class="top hide" id="hosttop">
   <div class="in">
-    <a class="brand" href="./" aria-label="Who's This? home"><img class="mark" src="logo.jpg" alt=""><b>Who's This?</b></a>
+    <a class="brand" href="./" aria-label="Guess Me If You Can home"><img class="mark" src="logo.jpg" alt=""><b>Guess Me If You Can</b></a>
     <ol class="steps" aria-label="Setup steps">
       <li><button data-go="how"><span class="n">1</span><span class="lbl">How it works</span></button></li>
       <li><button data-go="rounds"><span class="n">2</span><span class="lbl">Rounds</span></button></li>
@@ -268,7 +268,7 @@ label.file img{max-height:220px;max-width:100%;border-radius:10px}
 <!-- Step 1: how it works -->
 <section id="how" class="hide">
   <div class="wrap">
-    <div class="biglogo" style="margin:4px 0 10px"><img class="mark" src="logo.jpg" alt="Who's This? logo"><h1>Who's This?</h1></div>
+    <div class="biglogo" style="margin:4px 0 10px"><img class="mark" src="logo.jpg" alt="Guess Me If You Can logo"><h1>Guess Me If You Can</h1></div>
     <div class="lead" style="margin:0 auto 18px"><p>Guests send secret photos. The TV shows them. Everyone guesses who it is.</p></div>
     <ol class="how">
       <li><span class="e">🎯</span><span>Pick the rounds</span></li>
@@ -628,7 +628,7 @@ $("#roundsGo").addEventListener("click",()=>{tone(660,.1);go("invite")});
 function drawInvite(){
   const link=guestLink(code);
   $("#code").textContent=code;$("#url").textContent=link;
-  $("#wa").href="sms:&body="+encodeURIComponent("You're invited to play Who's This? 🎉 Send your secret photos here before the party: "+link);
+  $("#wa").href="sms:&body="+encodeURIComponent("You're invited to play Guess Me If You Can 🎉 Send your secret photos here before the party: "+link);
   try{const q=qrcode(0,"M");q.addData(link);q.make();$("#qr").innerHTML=q.createSvgTag({cellSize:6,margin:0,scalable:true})}catch(e){$("#qr").textContent="QR unavailable"}
   const s=$("#rsum");s.textContent="";chosen().forEach(r=>{const T=info(r.id);s.append(el("span",null,T.e+" "+T.name))});
   const ed=el("button","link-btn","Edit rounds");ed.onclick=()=>go("rounds");s.append(ed);
