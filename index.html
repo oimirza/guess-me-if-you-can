@@ -754,21 +754,21 @@ async function start(){
   qi=0;show("play");step();renderLobby();
 }
 function step(){
-  const q=Q[qi],T=info(q.theme);S={blur:T.blur?0:BLUR.length-1,zoom:0,hint:false,revealed:false};
+  const q=Q[qi],T=info(q.theme);S={blur:T.blur?0:BLUR.length-1,hint:false,revealed:false};
   $("#pask").textContent=q.intro?"":T.ask;
   $("#pcount").textContent=q.intro?"":`${T.e} ${T.name} · ${q.n} of ${q.of}`;
   $("#pintro").classList.toggle("hide",!q.intro);$("#pframe").classList.toggle("hide",!!q.intro);$("#pside").classList.toggle("hide",!!q.intro);$("#phintbox").classList.add("hide");
   if(q.intro){$("#ie").textContent=T.e;$("#ih").textContent=(q.rounds>1?`Round ${q.round}: `:"")+T.name;
-    $("#ip").textContent=T.blur?`${q.count} photo${q.count>1?"s that start":" that starts"} blurry. ${T.ask} Shout it out!`:T.zoom?`${q.count} close-up${q.count>1?"s":""}. Nobody got it? Zoom out a little. ${T.ask}`:`${q.count} photo${q.count>1?"s":""}. ${T.ask} Shout it out!`;tone(523,.2)}
+    $("#ip").textContent=T.blur?`${q.count} photo${q.count>1?"s that start":" that starts"} blurry. ${T.ask} Shout it out!`:T.zoom?`${q.count} close-up${q.count>1?"s":""}. ${T.ask} Shout it out!`:`${q.count} photo${q.count>1?"s":""}. ${T.ask} Shout it out!`;tone(523,.2)}
   else{const im=$("#pimg");const jump=()=>{im.style.transition="none";paint();void im.offsetWidth;im.style.transition=""};im.onload=jump;im.src=q.url;jump()}
   draw();
 }
-// Zoom In on the TV: start on the guest's close-up, one step halfway out, then the whole photo
+// Zoom In on the TV: show the guest's close-up, then Reveal! zooms out to the whole photo
 function placeZoom(){
   const q=Q[qi],im=$("#pimg"),z=!q.intro&&info(q.theme).zoom&&im.naturalWidth;
   if(!z){im.classList.remove("zm");["left","top","width","height","transform"].forEach(p=>im.style[p]="");return}
   const win=im.parentElement,W=win.clientWidth,H=win.clientHeight,b=Math.min(W/im.naturalWidth,H/im.naturalHeight),dw=im.naturalWidth*b,dh=im.naturalHeight*b,ox=(W-dw)/2,oy=(H-dh)/2;
-  const [cx,cy,fw,fh]=zoomOf(q),close=Math.max(1,Math.min(W/(fw*dw),H/(fh*dh))),lvl=S.revealed?2:S.zoom,s=lvl>=2?1:lvl===1?Math.sqrt(close):close;
+  const [cx,cy,fw,fh]=zoomOf(q),close=Math.max(1,Math.min(W/(fw*dw),H/(fh*dh))),s=S.revealed?1:close;
   const axis=(c,V,o,d)=>s*d>=V?Math.min(-o,Math.max(V-o-s*d,V/2-o-s*c*d)):(V-s*d)/2-o;
   im.classList.add("zm");Object.assign(im.style,{left:ox+"px",top:oy+"px",width:dw+"px",height:dh+"px",transform:`translate(${axis(cx,W,ox,dw)}px,${axis(cy,H,oy,dh)}px) scale(${s})`});
 }
@@ -785,14 +785,13 @@ function paint(){const q=Q[qi];if(q.intro)return;placeZoom();
 function draw(){
   const q=Q[qi],T=info(q.theme),last=qi>=Q.length-1;
   $("#bprev").disabled=qi===0;
-  $("#bclear").classList.toggle("hide",q.intro||S.revealed||(T.zoom?S.zoom>=1:!T.blur||S.blur>=BLUR.length-1));
-  $("#bclear").textContent=T.zoom?"🔎 Zoom out":"🔍 Clearer";
+  $("#bclear").classList.toggle("hide",q.intro||!T.blur||S.revealed||S.blur>=BLUR.length-1);
   $("#bhint").classList.toggle("hide",q.intro||!q.hint||S.hint||S.revealed);
   $("#breveal").classList.toggle("hide",q.intro||S.revealed);
   $("#bnext").classList.toggle("hide",!q.intro&&!S.revealed);
   $("#bnext").textContent=q.intro?"Start round ▸":last?"Finish 🎉":"Next ▸";
 }
-$("#bclear").addEventListener("click",()=>{if(info(Q[qi].theme).zoom)S.zoom=1;else S.blur=Math.min(BLUR.length-1,S.blur+1);tone(700,.12);paint();draw()});
+$("#bclear").addEventListener("click",()=>{S.blur=Math.min(BLUR.length-1,S.blur+1);tone(700,.12);paint();draw()});
 $("#bhint").addEventListener("click",()=>{S.hint=true;tone(990,.15,"sine");paint();draw()});
 $("#breveal").addEventListener("click",()=>{S.revealed=true;fanfare();paint();draw();$("#bnext").focus()});
 $("#bnext").addEventListener("click",()=>{if(qi>=Q.length-1){finish();return}qi++;step()});
