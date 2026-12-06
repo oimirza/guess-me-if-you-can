@@ -127,7 +127,12 @@ button:active:not(:disabled),.btn:active{transform:translateY(2px);box-shadow:no
 .switch input:checked{background:var(--gold2)}
 .switch input:checked::after{transform:translateX(22px)}
 .switch span b{display:block}.switch span small{color:var(--mute);font-weight:700}
-.preview{background:#08241a;border-radius:14px;padding:14px;border:2px dashed #ffffff26}
+.bhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.bx{min-height:44px;width:44px;padding:0;flex:none}
+.bgrid{display:grid;gap:14px;align-items:start}
+@media(min-width:700px){.bgrid{grid-template-columns:1fr 1fr}}
+.pick1.bstyle{display:grid;grid-template-columns:repeat(3,1fr)}.pick1.bstyle button{padding:6px 4px;font-size:14px}
+.builder .ideas{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.builder .ideas button{flex:none}
 
 /* step 3: invite + who's sent */
 .cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:18px;align-items:start}
@@ -230,6 +235,45 @@ label.file img{max-height:220px;max-width:100%;border-radius:10px}
 .gallery figure{margin:0;background:var(--cream);color:#2a1a12;border-radius:10px;padding:8px;text-align:center;font-weight:900}
 .gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;background:#ddd}
 .gallery figcaption small{display:block;font-weight:700;color:#6b5a4a;font-size:13px}
+/* phone turned sideways: home and rounds fit on one screen */
+@media(orientation:landscape) and (max-height:520px){
+  .top{padding:calc(4px + env(safe-area-inset-top)) max(3vw,12px) 4px}
+  .wmsm{height:36px}
+  .steps button{min-height:34px;font-size:13px}.steps .n{width:24px;height:24px;font-size:12px}
+  #how:not(.hide),#rounds:not(.hide){display:flex;flex-direction:column;min-height:calc(100svh - 46px)}
+  #how .wrap,#rounds .wrap{flex:1;width:100%;padding:10px max(3vw,14px)}
+  .bar{margin-top:0;padding:6px max(3vw,14px) calc(6px + env(safe-area-inset-bottom))}
+  .bar .go{min-height:46px;font-size:18px}
+  #how .wrap{display:grid;grid-template-columns:1fr 1fr;align-items:center;align-content:center;column-gap:4vw}
+  #how .biglogo{grid-row:span 2;margin:0!important}
+  #how .biglogo h1.wm img{width:auto;max-width:100%;max-height:calc(100svh - 140px)}
+  #how .lead{margin:0 0 10px!important;text-align:left}
+  #how .lead p{font-size:15px;margin:0}
+  .how{gap:6px;margin:0;max-width:none}
+  .how li{padding:7px 12px;font-size:15px;border-radius:12px}
+  .how .e{font-size:22px}
+  #rounds .lead{margin:0 0 8px;text-align:left;max-width:none}
+  #rounds .lead h2{font-size:24px;text-shadow:0 2px 0 var(--red2)}
+  #rounds .lead p{display:none}
+  .rgrid{grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px}
+  .rcard{border-width:2px;border-radius:14px}
+  .rcard .tog{padding:10px}
+  .rhead{flex-direction:column;align-items:flex-start;gap:4px;padding-right:0}
+  .rhead .e{font-size:28px}.rhead h3{font-size:16px}
+  .rinfo,.tags,.state{display:none}
+  .check{top:8px;right:8px;width:26px;height:26px;font-size:14px;border-width:2px}
+  .rcard[data-on=true]{transform:none}
+  .rfoot{padding:0 6px 6px;margin:0;gap:4px}.rfoot button{min-height:30px;padding:2px 6px;font-size:12px;flex:1}
+  .addcard{min-height:0;border-width:2px;border-radius:14px;font-size:14px;padding:8px}
+  .addcard .e{font-size:26px}.addcard small{display:none}
+  .builder:not(.hide){position:fixed;inset:0;z-index:20;margin:0;border:0;border-radius:0;overflow:auto;padding:10px max(3vw,14px) calc(10px + env(safe-area-inset-bottom));background:var(--bg)}
+  .bgrid{grid-template-columns:1fr 1fr}
+  .bhead{margin-bottom:6px}
+  .emojis button{width:40px;min-height:40px;font-size:20px}
+  .builder .stack{gap:8px}
+  .ideas{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+  .ideas button{flex:none;min-height:36px;padding:4px 12px;font-size:14px}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -297,19 +341,18 @@ label.file img{max-height:220px;max-width:100%;border-radius:10px}
     <div class="rgrid" id="rgrid" role="group" aria-label="Rounds"></div>
 
     <div class="panel builder hide" id="builder" aria-labelledby="bTitle">
-      <h3 id="bTitle">Create your own round</h3>
-      <p class="hint">Make a round around anything: tell guests what photo to send, and what the TV should ask.</p>
-      <div class="stack">
-        <div class="field"><span class="lab">Need an idea?</span><div class="ideas" id="ideas"></div></div>
-        <div class="field"><span class="lab" id="emLab">Pick an icon</span><div class="emojis" id="emojis" role="radiogroup" aria-labelledby="emLab"></div></div>
-        <div class="field"><label for="bName">Round name</label><input type="text" id="bName" maxlength="24" placeholder="e.g. Ugly Sweater"></div>
-        <div class="field"><label for="bPrompt">What photo should guests send?</label><textarea id="bPrompt" maxlength="160" placeholder="e.g. A photo of you in your ugliest holiday sweater."></textarea><small>Guests see this on their phone.</small></div>
-        <div class="field"><label for="bAsk">What does the TV ask?</label><input type="text" id="bAsk" maxlength="40" placeholder="Who's this?"><small>Shown above every photo in this round.</small></div>
-        <label class="switch"><input type="checkbox" id="bBlur"><span><b>Start blurry</b><small>Photos start a little blurred. One tap on 🔍 Clearer sharpens them.</small></span></label>
-        <label class="switch"><input type="checkbox" id="bAns"><span><b>Guests add a secret answer</b><small>e.g. a place or event. It's shown on the TV with the reveal.</small></span></label>
-        <div class="preview" id="bPrev" aria-live="polite"></div>
-        <div class="row"><button class="ghost" id="bCancel">Cancel</button><button class="gold" id="bSave">Add this round ✓</button></div>
-        <p class="msg" id="bMsg"></p>
+      <div class="bhead"><h3 id="bTitle">Create your own round</h3><button class="ghost bx" id="bCancel" aria-label="Close">✕</button></div>
+      <div class="bgrid">
+        <div class="stack">
+          <div class="field"><label for="bName">Round title</label><input type="text" id="bName" maxlength="30" placeholder="e.g. Guess the Ugly Sweater"></div>
+          <div class="field"><span class="lab" id="stLab">Photos on the TV</span><div class="pick1 bstyle" id="bStyle" role="radiogroup" aria-labelledby="stLab"><button data-s="plain">📸 Normal</button><button data-s="blur">🌫️ Blurry</button><button data-s="zoom">🔍 Zoom in</button></div></div>
+          <div class="field"><span class="lab">Need an idea?</span><div class="ideas" id="ideas"></div></div>
+        </div>
+        <div class="stack">
+          <div class="field"><span class="lab" id="emLab">Pick an icon</span><div class="emojis" id="emojis" role="radiogroup" aria-labelledby="emLab"></div></div>
+          <button class="gold" id="bSave">Add this round ✓</button>
+          <p class="msg" id="bMsg"></p>
+        </div>
       </div>
     </div>
   </div>
@@ -405,19 +448,19 @@ const jget=(k,d)=>{try{const v=JSON.parse(ls.get(k));return v==null?d:v}catch(e)
 
 // ---- the built-in rounds
 const THEMES={
-  throwback:{e:"⏳",name:"Throwback",ask:"Who's this?",send:"An old photo of themselves as a baby, kid or teen.",
+  throwback:{e:"⏳",name:"Guess the Throwback",ask:"Who's this?",send:"An old photo of themselves as a baby, kid or teen.",
     prompt:"An old photo of yourself: baby, kid or teenager. The less it looks like you now, the better!",
     hint:'Hint (optional), e.g. "I was 7, at Disneyland"'},
-  costume:{e:"🎃",name:"Costume",ask:"Who's in the costume?",send:"A photo of themselves in a past Halloween costume.",
+  costume:{e:"🎃",name:"Guess the Costume",ask:"Who's in the costume?",send:"A photo of themselves in a past Halloween costume.",
     prompt:"A photo of you in a past Halloween costume.",
     hint:'Hint (optional), e.g. "Group costume with my sisters"'},
-  occasion:{e:"🎉",name:"Occasion",ask:"What's the occasion?",send:"A photo from an event (wedding, trip, concert) plus what it was.",
+  occasion:{e:"🎉",name:"Guess the Occasion",ask:"What's the occasion?",send:"A photo from an event (wedding, trip, concert) plus what it was.",
     prompt:"A photo from an event you went to: a wedding, trip, concert, graduation… It will start blurry on the TV.",
     hint:'Hint (optional), e.g. "Someone said I do"',answer:'The answer, e.g. "My cousin\'s wedding, 2019"',blur:true},
-  zoom:{e:"🔍",name:"Zoom In",ask:"Who's this up close?",send:"A photo of themselves, zoomed in on one detail: eyes, hands, smile, a tattoo…",
+  zoom:{e:"🔍",name:"Guess the Close-Up",ask:"Who's this up close?",send:"A photo of themselves, zoomed in on one detail: eyes, hands, smile, a tattoo…",
     prompt:"Pick a photo of yourself, then pinch to zoom in on one detail: your eyes, hands, smile, a tattoo… The TV shows only that close-up first, then zooms out to reveal you.",
     hint:'What is it? (optional), e.g. "My eyes"',zoom:true},
-  item:{e:"🎒",name:"Whose Item?",ask:"Whose is this?",send:"A photo of something they have on them at the party.",
+  item:{e:"🎒",name:"Guess Whose Item",ask:"Whose is this?",send:"A photo of something they have on them at the party.",
     prompt:"Take a photo of something you have with you right now: keys, wallet, phone wallpaper, the most random thing in your bag. Pick something nobody can see on you!",
     hint:'Hint (optional), e.g. "I\'ve had this since college"'}
 };
@@ -425,17 +468,19 @@ const BUILTIN=Object.keys(THEMES);
 const BLUR=[6,0];   // one light blur, one tap on Clearer makes it sharp
 const EMOJIS=["📸","🎄","🦃","🎁","⛄","🍪","🍽️","🏖️","✈️","🎓","💍","🎤","⚽","🎮","👟","❤️"];
 const IDEAS=[
-  {e:"🎄",name:"Ugly Sweater",prompt:"A photo of you in your ugliest holiday sweater (or the ugliest one you own).",ask:"Who's in the sweater?"},
-  {e:"🍽️",name:"Mystery Plate",prompt:"A close-up of a dish you cooked or loved eating this year. Food only, no faces!",ask:"Whose plate is this?"},
-  {e:"🏖️",name:"Where Was I?",prompt:"A vacation photo of the place, not your face. Add where it was as the answer.",ask:"Where was this?",blur:true,answer:true},
-  {e:"🎓",name:"School Days",prompt:"An old school photo: yearbook, class picture or graduation.",ask:"Who's this?"}
+  {e:"🎄",name:"Guess the Ugly Sweater"},
+  {e:"🍽️",name:"Guess the Plate"},
+  {e:"🏖️",name:"Guess the Place",blur:true},
+  {e:"👟",name:"Guess the Shoes",zoom:true},
+  {e:"🎓",name:"Guess the School Pic"}
 ];
 
 // a custom round, cleaned up wherever it comes from (host form, database)
-const asCustom=r=>{if(!r||typeof r!=="object"||!/^c-[a-z0-9]{6}$/.test(r.id||""))return null;const name=clip(r.name,24),prompt=clip(r.prompt,160);if(!name||!prompt)return null;
-  return {id:r.id,e:clip(r.e,8)||"📸",name,prompt,ask:clip(r.ask,40)||"Who's this?",blur:!!r.blur,answer:!!r.answer}};
+const asCustom=r=>{if(!r||typeof r!=="object"||!/^c-[a-z0-9]{6}$/.test(r.id||""))return null;const name=clip(r.name,30);if(!name)return null;const zoom=!!r.zoom;
+  return {id:r.id,e:clip(r.e,8)||"📸",name,prompt:clip(r.prompt,160),ask:clip(r.ask,40),blur:!!r.blur&&!zoom,zoom,answer:!!r.answer&&!zoom}};
 const roundInfo=r=>{if(THEMES[r.id])return THEMES[r.id];
-  return {...r,send:r.prompt,hint:"Hint (optional)",answer:r.answer?"The secret answer (shown at the reveal)":undefined,custom:true}};
+  const q="“"+r.name+"”",prompt=r.prompt||(r.zoom?`Pick a photo for ${q}, then pinch to zoom in on one detail. The TV shows only that close-up first.`:`Send a photo for ${q}.${r.blur?" It starts blurry on the TV.":""} Keep it secret!`);
+  return {...r,prompt,send:r.prompt||`A photo for ${q}${r.zoom?", zoomed in on one detail":""}.`,ask:r.ask||r.name,hint:"Hint (optional)",answer:r.answer?"The secret answer (shown at the reveal)":undefined,custom:true}};
 
 // ---- backend (Supabase)
 const BUCKET="baby-photos";
@@ -648,20 +693,19 @@ function drawRounds(focusId){
 }
 
 // ---- custom round builder
-let editing=null,bEmoji=EMOJIS[0];
+let editing=null,bEmoji=EMOJIS[0],bS="plain";
 function drawEmojis(){const box=$("#emojis");box.textContent="";
-  EMOJIS.forEach(e=>{const b=el("button",null,e);b.setAttribute("role","radio");b.setAttribute("aria-checked",e===bEmoji);b.setAttribute("aria-label","Icon "+e);b.onclick=()=>{bEmoji=e;drawEmojis();bPreview()};box.append(b)})}
+  EMOJIS.forEach(e=>{const b=el("button",null,e);b.setAttribute("role","radio");b.setAttribute("aria-checked",e===bEmoji);b.setAttribute("aria-label","Icon "+e);b.onclick=()=>{bEmoji=e;drawEmojis()};box.append(b)})}
+const drawStyle=()=>document.querySelectorAll("#bStyle button").forEach(b=>{b.setAttribute("role","radio");b.setAttribute("aria-checked",b.dataset.s===bS)});
+document.querySelectorAll("#bStyle button").forEach(b=>b.addEventListener("click",()=>{bS=b.dataset.s;drawStyle()}));
 IDEAS.forEach(x=>{const b=el("button",null,x.e+" "+x.name);b.onclick=()=>fillBuilder(x);$("#ideas").append(b)});
-function fillBuilder(x){bEmoji=EMOJIS.includes(x.e)?x.e:EMOJIS[0];$("#bName").value=x.name||"";$("#bPrompt").value=x.prompt||"";$("#bAsk").value=x.ask||"";$("#bBlur").checked=!!x.blur;$("#bAns").checked=!!x.answer;drawEmojis();bPreview()}
+function fillBuilder(x){bEmoji=EMOJIS.includes(x.e)?x.e:EMOJIS[0];$("#bName").value=x.name||"";bS=x.zoom?"zoom":x.blur?"blur":"plain";drawEmojis();drawStyle()}
 function openBuilder(r){editing=r?r.id:null;fillBuilder(r||{});$("#bTitle").textContent=r?"Edit your round":"Create your own round";$("#bSave").textContent=r?"Save changes ✓":"Add this round ✓";say($("#bMsg"),"");
   $("#builder").classList.remove("hide");$("#builder").scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>$("#bName").focus({preventScroll:true}),350)}
-function bPreview(){const p=$("#bPrev");p.textContent="";const name=$("#bName").value.trim()||"Your round",ask=$("#bAsk").value.trim()||"Who's this?";
-  const h=el("div","rhead");h.append(el("span","e",bEmoji),el("h3",null,name));p.append(el("div","hint","Preview"),h,el("p","hint",`On the TV: “${ask}”${$("#bBlur").checked?" · starts blurry":""}${$("#bAns").checked?" · reveals the secret answer":""}`))}
-["#bName","#bPrompt","#bAsk","#bBlur","#bAns"].forEach(s=>$(s).addEventListener("input",bPreview));
 $("#bCancel").addEventListener("click",()=>{$("#builder").classList.add("hide");editing=null});
 $("#bSave").addEventListener("click",()=>{
-  const r=asCustom({id:editing||newId(),e:bEmoji,name:$("#bName").value,prompt:$("#bPrompt").value,ask:$("#bAsk").value,blur:$("#bBlur").checked,answer:$("#bAns").checked});
-  if(!r){say($("#bMsg"),!$("#bName").value.trim()?"Give your round a name.":"Tell guests what photo to send.","err");return}
+  const r=asCustom({id:editing||newId(),e:bEmoji,name:$("#bName").value,blur:bS==="blur",zoom:bS==="zoom"});
+  if(!r){say($("#bMsg"),"Give your round a title.","err");return}
   if(editing)custom=custom.map(c=>c.id===editing?r:c);else{custom.push(r);sel.push(r.id)}
   saveLocal();$("#builder").classList.add("hide");editing=null;tone(880,.15);drawRounds(r.id);
   $("#rgrid").querySelector(`.rcard:nth-child(${allRounds().findIndex(x=>x.id===r.id)+1})`).scrollIntoView({behavior:"smooth",block:"center"})});

@@ -5,23 +5,21 @@ A just-for-fun party game for one phone mirrored to the TV. Before the party, gu
 ## Host setup: 3 steps
 
 1. **How it works**: a short explanation of the game.
-2. **Rounds**: tap round cards to add them. A gold ✓ marks the rounds in the game, and you can pick as many as you like. **＋ Create your own round** makes a custom round, with:
-   - an icon and a name
-   - what photo guests should send
-   - what the TV asks
-   - optionally, start blurry
-   - optionally, a secret answer
+2. **Rounds**: tap round cards to add them. A gold ✓ marks the rounds in the game, and you can pick as many as you like. **＋ Create your own round** makes a custom round: type a title (e.g. "Guess the Shoes"), pick an icon, and choose how photos appear on the TV: **Normal**, **Blurry** or **Zoom in**. Guests' instructions are written for you.
+
+On a phone turned sideways, the first two screens fit on one screen with no scrolling.
+
 3. **Invite & play**: QR code, party code, iMessage and copy-link buttons, and a live list of who has sent photos for each round. Then **Start the game**.
 
 ## The built-in rounds
 
 | Round | Guests send | On the TV |
 |---|---|---|
-| ⏳ **Throwback** | An old photo of themselves: baby, kid or teen | "Who's this?" |
-| 🎃 **Costume** | A past Halloween costume | "Who's in the costume?" |
-| 🎉 **Occasion** | A photo from an event, plus the secret answer | Starts blurry: "What's the occasion?" |
-| 🔍 **Zoom In** | A photo of themselves, zoomed in on one detail (eyes, hands, smile, a tattoo) by pinching on their phone | Starts on the close-up: "Who's this up close?" Reveal! zooms out to the whole photo |
-| 🎒 **Whose Item?** | Something they have with them right now | "Whose is this?" |
+| ⏳ **Guess the Throwback** | An old photo of themselves: baby, kid or teen | "Who's this?" |
+| 🎃 **Guess the Costume** | A past Halloween costume | "Who's in the costume?" |
+| 🎉 **Guess the Occasion** | A photo from an event, plus the secret answer | Starts blurry: "What's the occasion?" |
+| 🔍 **Guess the Close-Up** | A photo of themselves, zoomed in on one detail (eyes, hands, smile, a tattoo) by pinching on their phone | Starts on the close-up: "Who's this up close?" Reveal! zooms out to the whole photo |
+| 🎒 **Guess Whose Item** | Something they have with them right now | "Whose is this?" |
 
 Every photo can have an optional **hint**, such as "I was 7, at Disneyland".
 
