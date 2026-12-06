@@ -8,11 +8,11 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta property="og:image" content="logo.jpg">
-<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a holiday party on the big screen; warm, loud, readable from the couch. Just for fun, no scores.
    IDEA: a framed photo on the mantel; the host steps it from mystery to reveal with a tap.
-   COLOUR and TYPE: pine green ground, cranberry and gold, cream frame; Lilita One titles, Nunito body.
+   COLOUR and TYPE: pine plaid ground, cranberry and gold, gilded frame; Luckiest Guy titles (puffy, like the logo), Fredoka body; glossy candy buttons, stitched felt cards.
    LAYOUT: host setup is a 3-step wizard (How it works, Rounds, Invite) with a sticky action bar;
    guest page is one calm phone column; the game is a landscape TV stage. */
 :root{color-scheme:dark;--bg:#0d3326;--bg2:#145040;--card:#0b2c21;--deep:#08241a;--edge:#3d6b58;--line:#2c5a47;--ink:#fffaf0;--mute:#b9d2c4;--red:#c8243b;--red2:#8f1428;--gold:#f2c14e;--gold2:#c9932a;--cream:#fff6e4}
@@ -21,8 +21,8 @@ html[data-theme=blush]{--bg:#4a1636;--bg2:#7a2457;--card:#3a102a;--deep:#2e0c22;
 html[data-theme=ocean]{--bg:#0b3046;--bg2:#145276;--card:#0a2638;--deep:#071d2c;--edge:#3a7398;--line:#24577a;--mute:#bfdbea}
 *{box-sizing:border-box;min-width:0}
 html,body{min-height:100%}
-body{--sx:max(calc(env(safe-area-inset-left) + 10px),calc(env(safe-area-inset-right) + 10px),4vw,16px);--st:max(env(safe-area-inset-top),10px);--sb:max(env(safe-area-inset-bottom),8px);margin:0;background:radial-gradient(130% 70% at 50% 0%,var(--bg2),var(--bg) 70%) fixed;color:var(--ink);font:600 16px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-height:1.05;margin:0;letter-spacing:.01em}
+body{--sx:max(calc(env(safe-area-inset-left) + 10px),calc(env(safe-area-inset-right) + 10px),4vw,16px);--st:max(env(safe-area-inset-top),10px);--sb:max(env(safe-area-inset-bottom),8px);margin:0;background:radial-gradient(130% 70% at 50% 0%,var(--bg2),var(--bg) 70%) fixed;color:var(--ink);font:500 16px/1.45 Fredoka,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Luckiest Guy",Fredoka,sans-serif;font-weight:400;line-height:1.05;margin:0;letter-spacing:.01em}
 a{color:var(--gold)}
 button,.btn{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:10px 18px;color:inherit;font-weight:900;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;text-align:center}
 button:disabled{opacity:.4;cursor:not-allowed}
@@ -42,7 +42,7 @@ button:active:not(:disabled),.btn:active{transform:translateY(2px);box-shadow:no
 /* logo */
 .mark{width:56px;height:56px;flex:none;border-radius:22%;box-shadow:0 4px 0 #0005,0 0 0 2px #f2c14e55;object-fit:cover}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
-.brand b{font-family:"Lilita One";font-weight:400;font-size:28px;color:var(--gold);text-shadow:0 3px 0 var(--red2);white-space:nowrap}
+.brand b{font-family:"Luckiest Guy";font-weight:400;font-size:28px;color:var(--gold);text-shadow:0 3px 0 var(--red2);white-space:nowrap}
 .biglogo{display:grid;justify-items:center;gap:6px;text-align:center}
 .biglogo .mark{width:clamp(130px,32vw,190px);height:auto;aspect-ratio:1;animation:bob 3.2s ease-in-out infinite;box-shadow:0 8px 0 #0006,0 0 0 3px #f2c14e88,0 14px 40px #0008}
 .biglogo h1{font-size:clamp(52px,12vw,92px);color:var(--gold);text-shadow:0 5px 0 var(--red2),0 10px 24px #0006}
@@ -183,7 +183,7 @@ button:active:not(:disabled),.btn:active{transform:translateY(2px);box-shadow:no
 .invite{text-align:center}
 .qr{background:#fff;border-radius:18px;padding:14px;width:min(240px,70%);aspect-ratio:1;display:grid;place-items:center;margin:10px auto 14px;box-shadow:0 0 0 6px var(--gold2)}
 .qr svg{width:100%;height:100%}
-.code{font-family:"Lilita One";font-size:clamp(46px,8vw,62px);letter-spacing:.1em;color:var(--gold);line-height:1}
+.code{font-family:"Luckiest Guy";font-size:clamp(46px,8vw,62px);letter-spacing:.1em;color:var(--gold);line-height:1}
 .url{font-size:13px;color:var(--mute);overflow-wrap:anywhere;margin:6px 0 14px}
 .row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1 1 140px}
 .rsum{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 8px}
@@ -256,10 +256,10 @@ label.file img{max-height:220px;max-width:100%;border-radius:10px}
 .who{max-height:100%;overflow:hidden;background:var(--cream);color:#2a1a12;border-radius:18px;padding:clamp(12px,1.8vw,22px);text-align:center;box-shadow:0 8px 0 #00000055,0 0 0 4px var(--gold2) inset}
 .who[data-len=l] .nm{font-size:clamp(18px,2.4vw,32px)}
 .who.mystery{background:#ffffff10;box-shadow:none;border:3px dashed #ffffff40;color:var(--mute)}
-.face{width:clamp(80px,11vw,150px);aspect-ratio:1;border-radius:50%;margin:0 auto;display:grid;place-items:center;overflow:hidden;background:#ffffff14;border:4px solid var(--gold);font-family:"Lilita One";font-size:clamp(40px,6vw,80px);color:var(--gold)}
+.face{width:clamp(80px,11vw,150px);aspect-ratio:1;border-radius:50%;margin:0 auto;display:grid;place-items:center;overflow:hidden;background:#ffffff14;border:4px solid var(--gold);font-family:"Luckiest Guy";font-size:clamp(40px,6vw,80px);color:var(--gold)}
 .face img{width:100%;height:100%;object-fit:cover}
 .who.on .face{animation:popin .6s cubic-bezier(.2,.8,.2,1.5)}
-.who .nm{font-family:"Lilita One";font-size:clamp(24px,3.4vw,46px);color:var(--red);line-height:1.05;margin-top:10px;overflow-wrap:anywhere}
+.who .nm{font-family:"Luckiest Guy";font-size:clamp(24px,3.4vw,46px);color:var(--red);line-height:1.05;margin-top:10px;overflow-wrap:anywhere}
 .who .sub{font-weight:900;font-size:clamp(13px,1.5vw,19px);color:#6b5a4a;margin-top:4px;overflow-wrap:anywhere}
 .who.mystery .nm{color:var(--mute);font-size:clamp(18px,2.4vw,30px)}
 @keyframes popin{from{transform:scale(.2) rotate(-20deg);opacity:0}}
@@ -267,8 +267,8 @@ label.file img{max-height:220px;max-width:100%;border-radius:10px}
 .selfie label.file{width:110px;height:110px;min-height:0;border-radius:50%;padding:0;flex:none;font-size:13px;line-height:1.2}
 .selfie label.file img{width:100%;height:100%;max-height:none;object-fit:cover;border-radius:50%;position:absolute;inset:0}
 .selfie.saved label.file{border:4px solid var(--gold)}
-.reveal{position:absolute;left:50%;bottom:5%;transform:translateX(-50%);background:var(--red);color:#fff;padding:10px 28px;border-radius:18px;font-family:"Lilita One";font-size:clamp(30px,5.4vw,70px);box-shadow:0 6px 0 var(--red2);max-width:94%;text-align:center;line-height:1.05;animation:drop .6s cubic-bezier(.2,.8,.2,1.3)}
-.reveal small{display:block;font-family:Nunito;font-weight:900;font-size:.4em;opacity:.9;margin-top:4px}
+.reveal{position:absolute;left:50%;bottom:5%;transform:translateX(-50%);background:var(--red);color:#fff;padding:10px 28px;border-radius:18px;font-family:"Luckiest Guy";font-size:clamp(30px,5.4vw,70px);box-shadow:0 6px 0 var(--red2);max-width:94%;text-align:center;line-height:1.05;animation:drop .6s cubic-bezier(.2,.8,.2,1.3)}
+.reveal small{display:block;font-family:Fredoka;font-weight:900;font-size:.4em;opacity:.9;margin-top:4px}
 @keyframes drop{from{transform:translate(-50%,30px) scale(.7);opacity:0}}
 .intro{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:12px var(--sx)}
 .intro .e{font-size:clamp(44px,min(14vw,20vh),170px);line-height:1}
@@ -351,6 +351,80 @@ label.file img{max-height:220px;max-width:100%;border-radius:10px}
 #settings .switch{padding:4px 0;gap:12px}#settings .switch small{font-size:13px}
 #settings .themes button{min-height:44px;font-size:14px}
 @keyframes popmenu{from{opacity:0;transform:scale(.9) translateY(-6px)}}
+
+/* ===== look: a toy-box game show to match the glossy logo ===== */
+:root{--pop:0 .055em 0 var(--red2),.055em 0 0 var(--red2),-.055em 0 0 var(--red2),0 -.055em 0 var(--red2),.04em .04em 0 var(--red2),-.04em .04em 0 var(--red2),.04em -.04em 0 var(--red2),-.04em -.04em 0 var(--red2),0 .11em 0 var(--red2),0 .16em .2em #0008;--gloss:inset 0 2px 0 #ffffff2e,inset 0 0 0 2px color-mix(in srgb,var(--gold) 30%,transparent)}
+body{background:
+  radial-gradient(90% 60% at 50% -5%,color-mix(in srgb,var(--bg2) 90%,#fff 10%),transparent 70%),
+  repeating-linear-gradient(90deg,#ffffff06 0 3px,transparent 3px 44px,#00000022 44px 66px,transparent 66px 110px),
+  repeating-linear-gradient(0deg,#ffffff06 0 3px,transparent 3px 44px,#00000022 44px 66px,transparent 66px 110px),
+  radial-gradient(140% 100% at 50% 40%,var(--bg),color-mix(in srgb,var(--bg) 55%,#000) 100%) fixed;background-attachment:fixed}
+h1,h2,h3{letter-spacing:.02em}
+.phead h2,.lead h2,.ptop h2,.intro h2,.biglogo h1,.brand b,.code,.ghero h2{color:#ffd659;text-shadow:var(--pop);padding-bottom:.14em}
+.panel h3,.shead h3,.thead h3,.rhead h3,.bhead h3{color:#fff3d6;text-shadow:0 2px 0 #0007}
+/* chunky glossy buttons */
+.gold,.red,.wa{border:2px solid #0000004d;font-family:"Luckiest Guy",Fredoka,sans-serif;font-weight:400;letter-spacing:.04em;padding-top:12px}
+.gold{background:linear-gradient(#ffe896,#f6c64e 45%,#dc9d22);color:#3d1f00;text-shadow:0 1px 0 #fff7;box-shadow:inset 0 2px 0 #fffa,inset 0 -4px 0 #0002,0 5px 0 #8a5a0c,0 9px 16px #0006}
+.red{background:linear-gradient(#ff7184,var(--red) 50%,var(--red2));color:#fff;text-shadow:0 2px 0 #0005;box-shadow:inset 0 2px 0 #fff6,inset 0 -4px 0 #0002,0 5px 0 #4d0614,0 9px 16px #0006}
+.wa{box-shadow:inset 0 2px 0 #fff6,0 5px 0 #0b4f9e,0 9px 16px #0006}
+.ghost{background:linear-gradient(#ffffff1f,#ffffff0a);border:2px solid #ffffff30;box-shadow:inset 0 1px 0 #ffffff30,0 4px 0 #0005}
+.link-btn{color:#ffd659;text-decoration-thickness:2px;text-decoration-style:wavy;text-decoration-color:#ffd65980}
+button:active:not(:disabled),.btn:active{transform:translateY(4px);box-shadow:inset 0 2px 0 #fff4,0 1px 0 #0006}
+.homeb.home,.homeb.gear{border:2px solid #0000004d}
+.homeb.home{box-shadow:inset 0 2px 0 #fff7,0 0 0 3px var(--gold) inset,0 4px 0 #4d0614}
+.homeb.gear{background:linear-gradient(#ffe896,#f6c64e 45%,#dc9d22);box-shadow:inset 0 2px 0 #fffa,0 4px 0 #8a5a0c}
+.navg{background:linear-gradient(#0008,#0005);box-shadow:0 0 0 2px #ffd65980 inset,inset 0 2px 0 #ffffff1a,0 6px 14px #0005}
+/* cards: glossy felt with a gold stitch */
+.panel,.tcard,.how li,.rcard,#settings .sheetin,.who.mystery,.sheetin{background:linear-gradient(170deg,color-mix(in srgb,var(--bg2) 75%,transparent),color-mix(in srgb,var(--card) 94%,transparent) 60%);border:2px solid #0000005e;box-shadow:var(--gloss),0 6px 0 #00000059,0 14px 28px #0004}
+.panel,.tcard{position:relative;border-radius:26px}
+.panel::after,.tcard::after{content:"";position:absolute;inset:6px;border:2px dashed color-mix(in srgb,var(--gold) 28%,transparent);border-radius:20px;pointer-events:none}
+.tcard.sent{border-color:#0000005e;box-shadow:inset 0 0 0 3px var(--gold),0 6px 0 #00000059}
+.sheetin{border:0;border-top:3px solid var(--gold)}
+#settings .sheetin{border:2px solid var(--gold);background:linear-gradient(170deg,var(--bg2),var(--card) 60%)}
+#settings .sheetin::before{background:var(--bg2)}
+.how li{border-radius:18px}
+.how li::before{width:34px;height:34px;background:radial-gradient(circle at 35% 30%,#ff98a6,var(--red) 50%,var(--red2));color:#fff;border:2px solid var(--gold);font-family:"Luckiest Guy";font-weight:400;font-size:17px;padding-top:3px;box-shadow:0 3px 0 #0006}
+/* round picker: picked rounds turn into shiny red baubles */
+.rcard{border-radius:22px}
+.rcard[data-on=true]{border-color:var(--gold);background:radial-gradient(120% 90% at 25% 0%,#ff6f83,var(--red) 45%,var(--red2));box-shadow:inset 0 2px 0 #fff6,0 0 0 3px var(--gold),0 6px 0 #4d0614,0 14px 26px #0006}
+.rcard[data-on=true] .rinfo div{color:#ffe7ea}
+.check{background:#0003}
+.addcard{border-color:color-mix(in srgb,var(--gold) 45%,transparent);background:#0000001f}
+/* inputs */
+input[type=text],textarea{background:color-mix(in srgb,var(--deep) 90%,#000);border:2px solid #0006;box-shadow:inset 0 3px 6px #0006,0 0 0 2px color-mix(in srgb,var(--gold) 25%,transparent)}
+input[type=text]:focus,textarea:focus{outline:0;box-shadow:inset 0 3px 6px #0006,0 0 0 3px var(--gold)}
+/* guests: names on gift tags */
+.chip{background:linear-gradient(#fffaf0,#f3e3c4);color:#3a2414;box-shadow:0 3px 0 #0006;font-weight:700}
+.chip button{color:#9a7a5c}
+.chip .of{background:var(--red)!important;color:#fff!important;box-shadow:0 0 0 2px var(--gold)}
+.badge,.shead .cnt{background:#0006;border:2px solid #ffd65999;color:#ffd659}
+.qr{box-shadow:0 0 0 5px var(--gold2),0 0 0 9px var(--red),0 10px 20px #0007}
+.invite .qr{box-shadow:0 0 0 4px var(--gold2),0 0 0 7px var(--red),0 8px 16px #0007}
+/* candy-cane edge on the bottom bars */
+.bar,.strip{border-top:0}
+.strip{position:relative;background:linear-gradient(#0000,#0000004d),color-mix(in srgb,var(--deep) 93%,transparent)}
+.bar::before,.strip::before{content:"";position:absolute;left:0;right:0;top:-6px;height:7px;background:repeating-linear-gradient(-45deg,var(--red) 0 9px,#fff6e4 9px 18px);box-shadow:0 -2px 6px #0004}
+/* the TV: photo in a gilded frame */
+.frame{background:linear-gradient(145deg,#fff0b5,#d9a535 25%,#fbe08a 50%,#b07a18 75%,#f6d36e);box-shadow:0 10px 0 #0006,0 18px 36px #0007,inset 0 0 0 2px #7a4d05}
+.win{box-shadow:inset 0 0 0 3px #7a4d05,inset 0 4px 16px #000a}
+.who{border:2px solid #0000004d;box-shadow:inset 0 2px 0 #fff,0 0 0 4px var(--gold2) inset,0 8px 0 #0006}
+.who.mystery{border:3px dashed color-mix(in srgb,var(--gold) 45%,transparent)}
+.face{background:radial-gradient(circle at 35% 30%,#ffffff30,#0003);box-shadow:0 4px 0 #0005}
+.reveal{border:3px solid var(--gold);background:radial-gradient(120% 120% at 30% 0%,#ff6f83,var(--red) 50%,var(--red2));text-shadow:0 3px 0 #0006;box-shadow:inset 0 3px 0 #fff5,0 7px 0 #4d0614,0 16px 30px #0008}
+.side{border:2px solid #ffd65966}
+/* round title card: a spinning sunburst behind it */
+.intro{isolation:isolate;overflow:hidden}
+.intro::before,#how .biglogo::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:250vmax;height:250vmax;margin:-125vmax 0 0 -125vmax;background:repeating-conic-gradient(#ffd6590f 0 9deg,transparent 9deg 18deg);-webkit-mask:radial-gradient(circle,#000 8%,transparent 32%);mask:radial-gradient(circle,#000 8%,transparent 32%);animation:spin 60s linear infinite;pointer-events:none}
+#how .biglogo{position:relative;isolation:isolate}
+@keyframes spin{to{transform:rotate(1turn)}}
+.intro .e{filter:drop-shadow(0 8px 0 #0005)}
+/* finale: photos as tilted polaroids */
+.shgrid figure{background:#fffdf7;border-radius:4px;padding:6px 6px 4px;box-shadow:0 6px 14px #0008;transform:rotate(-1.6deg)}
+.shgrid figure:nth-child(even){transform:rotate(1.4deg)}
+.shgrid figure:nth-child(3n){transform:rotate(-.6deg)}
+.shgrid img{border-radius:2px}
+.shdots button[aria-current=true]{background:var(--gold);box-shadow:0 0 0 2px var(--red)}
+.sharr{border-radius:50%!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
