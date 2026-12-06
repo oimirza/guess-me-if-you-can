@@ -7,6 +7,8 @@ A just-for-fun party game for one phone mirrored to the TV. Before the party, gu
 1. **How it works**: a short explanation of the game.
 2. **Rounds**: tap round cards to add them. A gold ✓ marks the rounds in the game, and you can pick as many as you like. **＋ Create your own round** makes a custom round: type a title (e.g. "Guess the Shoes"), pick an icon, and choose how photos appear on the TV: **Normal**, **Blurry** or **Zoom in**. Guests' instructions are written for you.
 
+Christmas look with falling snow by default. The ⚙️ Settings button turns sound and snow on or off and switches the colour theme (Christmas, Midnight, Blush, Ocean); it is saved on the host phone.
+
 Every host screen fits a phone held upright or sideways, and keeps clear of the notch and Dynamic Island. The invite screen fits on one page with no scrolling.
 
 3. **Invite & play**: QR code, party code, iMessage and copy-link buttons, and a live list of who has sent photos for each round. Then **Start the game**.

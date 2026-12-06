@@ -15,7 +15,10 @@
    COLOUR and TYPE: pine green ground, cranberry and gold, cream frame; Lilita One titles, Nunito body.
    LAYOUT: host setup is a 3-step wizard (How it works, Rounds, Invite) with a sticky action bar;
    guest page is one calm phone column; the game is a landscape TV stage. */
-:root{color-scheme:dark;--bg:#0d3326;--bg2:#145040;--card:#0b2c21;--line:#2c5a47;--ink:#fffaf0;--mute:#b9d2c4;--red:#c8243b;--red2:#8f1428;--gold:#f2c14e;--gold2:#c9932a;--cream:#fff6e4}
+:root{color-scheme:dark;--bg:#0d3326;--bg2:#145040;--card:#0b2c21;--deep:#08241a;--edge:#3d6b58;--line:#2c5a47;--ink:#fffaf0;--mute:#b9d2c4;--red:#c8243b;--red2:#8f1428;--gold:#f2c14e;--gold2:#c9932a;--cream:#fff6e4}
+html[data-theme=midnight]{--bg:#141a3a;--bg2:#26336e;--card:#10163a;--deep:#0b1030;--edge:#46559a;--line:#2f3d7a;--mute:#c2c8ea}
+html[data-theme=blush]{--bg:#4a1636;--bg2:#7a2457;--card:#3a102a;--deep:#2e0c22;--edge:#94447a;--line:#7a3460;--mute:#efc3da}
+html[data-theme=ocean]{--bg:#0b3046;--bg2:#145276;--card:#0a2638;--deep:#071d2c;--edge:#3a7398;--line:#24577a;--mute:#bfdbea}
 *{box-sizing:border-box;min-width:0}
 html,body{min-height:100%}
 body{--sx:max(calc(env(safe-area-inset-left) + 10px),calc(env(safe-area-inset-right) + 10px),4vw,16px);--st:max(env(safe-area-inset-top),10px);--sb:max(env(safe-area-inset-bottom),8px);margin:0;background:radial-gradient(130% 70% at 50% 0%,var(--bg2),var(--bg) 70%) fixed;color:var(--ink);font:600 16px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip}
@@ -24,7 +27,7 @@ a{color:var(--gold)}
 button,.btn{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:10px 18px;color:inherit;font-weight:900;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;text-align:center}
 button:disabled{opacity:.4;cursor:not-allowed}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-input[type=text],textarea{font:inherit;font-size:17px;min-height:50px;border-radius:12px;border:2px solid #3d6b58;background:#08241a;color:var(--ink);padding:10px 14px;width:100%}
+input[type=text],textarea{font:inherit;font-size:17px;min-height:50px;border-radius:12px;border:2px solid var(--edge);background:var(--deep);color:var(--ink);padding:10px 14px;width:100%}
 textarea{resize:vertical;min-height:76px}
 input::placeholder,textarea::placeholder{color:#7fa293}
 .gold{background:linear-gradient(#f7cf6a,var(--gold2));color:#2b1a05;box-shadow:0 4px 0 #8a6114}
@@ -56,18 +59,21 @@ button:active:not(:disabled),.btn:active{transform:translateY(2px);box-shadow:no
 .phead h2{flex:1;min-width:0;font-size:clamp(24px,6.4vw,46px);color:var(--gold);text-shadow:0 3px 0 var(--red2)}
 .homeb{flex:none;width:48px;min-height:48px;padding:0;border-radius:14px}
 .homeb svg{display:block}
+.homeb.home{background:linear-gradient(#ee4a60,var(--red) 55%,var(--red2));color:#fff;box-shadow:0 4px 0 #5e0a19,0 0 0 3px var(--gold) inset}
+.homeb.gear{background:linear-gradient(#f7cf6a,var(--gold2));color:#2b1a05;box-shadow:0 4px 0 #8a6114}
+#how{position:relative}#how>.gear{position:absolute;z-index:3;top:var(--st);right:var(--sx)}
 .wrap{max-width:1040px;margin:0 auto;padding:max(var(--st),clamp(14px,3vw,30px)) var(--sx) 30px}
 .narrow{max-width:560px}
 .lead{text-align:center;margin:0 auto 22px;max-width:640px}
 .lead h2{font-size:clamp(34px,6vw,52px);color:var(--gold);text-shadow:0 4px 0 var(--red2)}
 .lead p{color:var(--mute);font-size:18px;margin:10px 0 0}
-.panel{background:#0b2c21d9;border:2px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,28px);margin-top:18px}
+.panel{background:color-mix(in srgb,var(--card) 85%,transparent);border:2px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,28px);margin-top:18px}
 .panel h3{font-size:24px;margin-bottom:6px}
 .hint{font-size:14px;color:var(--mute);margin:4px 0 12px}
 .stack{display:grid;gap:12px}
 .msg{min-height:22px;margin-top:8px;font-weight:800;text-align:center}
 .msg.err{color:#ff9aa8}.msg.ok{color:var(--gold)}
-.bar{position:sticky;bottom:0;z-index:4;margin-top:24px;padding:10px var(--sx) calc(2px + var(--sb));background:#0b2c21f5;backdrop-filter:blur(8px);border-top:2px solid var(--line)}
+.bar{position:sticky;bottom:0;z-index:4;margin-top:24px;padding:10px var(--sx) calc(2px + var(--sb));background:color-mix(in srgb,var(--card) 96%,transparent);backdrop-filter:blur(8px);border-top:2px solid var(--line)}
 @media(max-width:560px){.bar .in{gap:6px}.bar .link-btn{flex:1 1 100%;min-height:36px}}
 .bar .in{max-width:1040px;margin:0 auto;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .bar .note{color:var(--mute);font-weight:800}
@@ -160,6 +166,12 @@ button:active:not(:disabled),.btn:active{transform:translateY(2px);box-shadow:no
   .invite .url{display:block;margin:0}
 }
 #hpick{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}#hpick button{flex:none}
+#snow{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.setgrid{display:grid;gap:14px}
+@media(min-width:640px){.setgrid{grid-template-columns:1fr 1fr;align-items:start}}
+.themes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.themes button{min-height:52px;padding:6px 10px;font-size:15px;border:2px solid #ffffff26;background:linear-gradient(135deg,var(--a) 62%,var(--b) 62%);color:#fff;text-shadow:0 1px 3px #000c,0 0 8px #0008}
+.themes button[aria-checked=true]{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold)}
 .sheet{position:fixed;inset:0;z-index:20;background:#000a;display:grid;place-items:end center}
 .sheetin{width:min(760px,100%);max-height:100svh;overflow:auto;background:var(--bg);border-top:3px solid var(--gold);border-radius:22px 22px 0 0;padding:14px var(--sx) calc(10px + var(--sb))}
 @media(orientation:landscape) and (max-height:520px){.sheetin{width:100%;height:100svh;border-radius:0;border:0}.sheet .bgrid{grid-template-columns:1fr 1fr}.sheet .warn{padding:6px 10px;font-size:14px}}
@@ -192,7 +204,7 @@ details summary{cursor:pointer;font-weight:900;padding:10px 0;min-height:44px;co
 .pick1{display:flex;flex-wrap:wrap;gap:6px}
 .pick1 button{min-height:44px;padding:6px 12px;background:#ffffff10;border:2px solid #ffffff26;font-size:15px}
 .pick1 button[aria-checked=true]{background:var(--red);border-color:var(--gold)}
-label.file{display:grid;place-items:center;gap:6px;border:3px dashed #3d6b58;border-radius:16px;min-height:150px;padding:14px;text-align:center;cursor:pointer;background:#ffffff08;overflow:hidden;position:relative;font-weight:900}
+label.file{display:grid;place-items:center;gap:6px;border:3px dashed var(--edge);border-radius:16px;min-height:150px;padding:14px;text-align:center;cursor:pointer;background:#ffffff08;overflow:hidden;position:relative;font-weight:900}
 label.file.small{min-height:64px}
 label.file:focus-within{outline:3px solid var(--gold);outline-offset:2px}
 label.file input{position:absolute;opacity:0;width:1px;height:1px}
@@ -215,7 +227,7 @@ label.file img{max-height:220px;max-width:100%;border-radius:10px}
 .sentrow b{color:var(--gold)}
 
 /* play: built for a mirrored landscape TV */
-#play{position:fixed;inset:0;display:grid;grid-template-rows:auto 1fr auto;background:radial-gradient(120% 90% at 40% 30%,var(--bg2),var(--bg) 75%)}
+#play{position:fixed;inset:0;display:grid;grid-template-rows:auto 1fr auto}
 .ptop{display:flex;align-items:center;gap:clamp(8px,1.6vw,18px);padding:max(var(--st),clamp(6px,1.6vh,18px)) var(--sx) 0}.ptop h2{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-bottom:4px}
 .ptop h2{font-size:clamp(22px,min(4.4vw,8.5vh),60px);color:var(--gold);text-shadow:0 3px 0 var(--red2)}
 .ptop .mark{width:clamp(36px,5vw,60px);height:auto}
@@ -260,7 +272,7 @@ label.file img{max-height:220px;max-width:100%;border-radius:10px}
 .intro .e{font-size:clamp(44px,min(14vw,20vh),170px);line-height:1}
 .intro h2{font-size:clamp(26px,min(7vw,11vh),90px);color:var(--gold);text-shadow:0 4px 0 var(--red2);margin:min(10px,2vh) 0}
 .intro p{font-size:clamp(14px,min(2.4vw,5vh),28px);color:var(--mute);max-width:820px;margin:0 auto}
-.strip{display:flex;gap:8px;padding:clamp(5px,1.2vh,8px) var(--sx) var(--sb);background:#071f17ee;border-top:2px solid var(--line);justify-content:center;flex-wrap:wrap}
+.strip{display:flex;gap:8px;padding:clamp(5px,1.2vh,8px) var(--sx) var(--sb);background:color-mix(in srgb,var(--deep) 93%,transparent);border-top:2px solid var(--line);justify-content:center;flex-wrap:wrap}
 .strip button{flex:1 1 130px;max-width:240px;min-height:clamp(40px,10vh,48px);padding:6px 12px}
 #play .homeb{width:40px;min-height:40px;font-size:18px}
 @media(orientation:portrait){
@@ -275,7 +287,7 @@ label.file img{max-height:220px;max-width:100%;border-radius:10px}
   .reveal{font-size:28px}
   .strip button{flex:1 1 40%;max-width:none}
 }
-#end:not(.hide){position:fixed;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto auto;background:radial-gradient(120% 90% at 40% 30%,var(--bg2),var(--bg) 75%)}
+#end:not(.hide){position:fixed;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto auto}
 #end .ptop h2{text-align:center}
 .shstage{display:flex;align-items:center;gap:clamp(6px,1.4vw,16px);padding:clamp(6px,1.6vh,16px) var(--sx);min-height:0}
 .sharr{flex:none;width:clamp(40px,5vw,60px);min-height:clamp(40px,5vw,60px);padding:0;border-radius:50%;font-size:clamp(18px,2.4vw,28px)}
@@ -362,6 +374,7 @@ label.file img{max-height:220px;max-width:100%;border-radius:10px}
 
 <!-- Step 1: how it works -->
 <section id="how" class="hide">
+  <button class="homeb gear" data-set aria-label="Settings"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   <div class="wrap">
     <div class="biglogo" style="margin:4px 0 10px"><h1 class="wm"><img src="wordmark.webp" width="1000" height="558" alt="Guess Me If You Can"></h1></div>
     <div class="lead" style="margin:0 auto 18px"><p>Guests send secret photos. The TV shows them. Everyone guesses who it is.</p></div>
@@ -380,7 +393,7 @@ label.file img{max-height:220px;max-width:100%;border-radius:10px}
 <!-- Step 2: rounds -->
 <section id="rounds" class="hide">
   <div class="wrap">
-    <div class="phead"><button class="gold homeb" data-home aria-label="Home"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.2 12 3.8l9 7.4"/><path d="M5.6 9.6V20h4.6v-5.6h3.6V20h4.6V9.6"/></svg></button><h2>Pick your rounds</h2></div>
+    <div class="phead"><button class="homeb home" data-home aria-label="Home"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.2 12 3.8l9 7.4"/><path d="M5.6 9.6V20h4.6v-5.6h3.6V20h4.6V9.6"/></svg></button><h2>Pick your rounds</h2><button class="homeb gear" data-set aria-label="Settings"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
     <div class="lead"><p>Tap a round to add it ✓. Pick as many as you like. Each guest sends one photo per round.</p></div>
     <div class="rgrid" id="rgrid" role="group" aria-label="Rounds"></div>
 
@@ -409,7 +422,7 @@ label.file img{max-height:220px;max-width:100%;border-radius:10px}
 <!-- Step 3: invite + who's sent: one screen, upright or sideways -->
 <section id="invite" class="hide">
   <div class="iv">
-    <div class="phead"><button class="gold homeb" data-home aria-label="Home"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.2 12 3.8l9 7.4"/><path d="M5.6 9.6V20h4.6v-5.6h3.6V20h4.6V9.6"/></svg></button><h2>Invite your guests</h2><button class="link-btn" id="edrounds">Rounds</button></div>
+    <div class="phead"><button class="homeb home" data-home aria-label="Home"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.2 12 3.8l9 7.4"/><path d="M5.6 9.6V20h4.6v-5.6h3.6V20h4.6V9.6"/></svg></button><h2>Invite your guests</h2><button class="link-btn" id="edrounds">Rounds</button><button class="homeb gear" data-set aria-label="Settings"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
     <div class="ivgrid">
       <div class="panel invite">
         <div class="qr" id="qr" role="img" aria-label="QR code for the guest link"></div>
@@ -451,6 +464,27 @@ label.file img{max-height:220px;max-width:100%;border-radius:10px}
   </div>
 </section>
 
+
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="sheet hide" id="settings" role="dialog" aria-labelledby="setTitle">
+  <div class="sheetin">
+    <div class="bhead"><h3 id="setTitle">Settings</h3><button class="ghost bx" id="setClose" aria-label="Close">✕</button></div>
+    <div class="setgrid">
+      <div class="stack">
+        <label class="switch"><input type="checkbox" id="setSound"><span><b>🔊 Sound effects</b><small>Chimes and the reveal fanfare</small></span></label>
+        <label class="switch"><input type="checkbox" id="setSnow"><span><b>❄️ Falling snow</b><small>Snowflakes in the background</small></span></label>
+      </div>
+      <div class="field"><span class="lab" id="thLab">Colour theme</span>
+        <div class="themes" id="setTheme" role="radiogroup" aria-labelledby="thLab">
+          <button data-t="christmas" style="--a:#145040;--b:#c8243b">🎄 Christmas</button>
+          <button data-t="midnight" style="--a:#26336e;--b:#f2c14e">🌙 Midnight</button>
+          <button data-t="blush" style="--a:#7a2457;--b:#f7a8cb">💗 Blush</button>
+          <button data-t="ocean" style="--a:#145276;--b:#5fd0e0">🌊 Ocean</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 
 <section id="play" class="hide">
   <div class="ptop"><button class="ghost homeb" id="pexit" aria-label="Leave the game">✕</button><h2 id="pask"></h2><span class="badge" id="pcount"></span></div>
@@ -566,7 +600,37 @@ function shrink(file,max=1400){return new Promise((res,rej)=>{const u=URL.create
 const errText=e=>{const m=String(e&&(e.message||e.error||e)||"");return /payload too large|exceeded/i.test(m)?"That photo is too big. Try another one.":/fetch|network/i.test(m)?"No connection. Check your internet and try again.":"Something went wrong. Please try again."};
 
 let ac=null;
-function tone(f,d,type="triangle",g=.16){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime;o.type=type;o.frequency.setValueAtTime(f,t);v.gain.setValueAtTime(g,t);v.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
+function tone(f,d,type="triangle",g=.16){if(!prefs.sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime;o.type=type;o.frequency.setValueAtTime(f,t);v.gain.setValueAtTime(g,t);v.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
+// ---- settings (saved on this phone): sound, snow, colour theme
+const prefs={sound:true,snow:true,theme:"christmas",...jget("wts-prefs",{})};
+const THEME_BG={christmas:"#0d3326",midnight:"#141a3a",blush:"#4a1636",ocean:"#0b3046"};
+function applyPrefs(){if(!THEME_BG[prefs.theme])prefs.theme="christmas";
+  document.documentElement.dataset.theme=prefs.theme;document.querySelector('meta[name=theme-color]').content=THEME_BG[prefs.theme];
+  $("#setSound").checked=prefs.sound;$("#setSnow").checked=prefs.snow;
+  document.querySelectorAll("#setTheme button").forEach(b=>{b.setAttribute("role","radio");b.setAttribute("aria-checked",b.dataset.t===prefs.theme)});
+  snow(prefs.snow)}
+const savePrefs=()=>{ls.set("wts-prefs",JSON.stringify(prefs));applyPrefs()};
+$("#setSound").addEventListener("change",e=>{prefs.sound=e.target.checked;savePrefs();tone(880,.12)});
+$("#setSnow").addEventListener("change",e=>{prefs.snow=e.target.checked;savePrefs()});
+document.querySelectorAll("#setTheme button").forEach(b=>b.addEventListener("click",()=>{prefs.theme=b.dataset.t;savePrefs()}));
+document.querySelectorAll("[data-set]").forEach(b=>b.addEventListener("click",()=>$("#settings").classList.remove("hide")));
+$("#setClose").addEventListener("click",()=>$("#settings").classList.add("hide"));
+$("#settings").addEventListener("click",e=>{if(e.target.id==="settings")$("#settings").classList.add("hide")});
+// ---- falling snow: a light canvas behind everything
+let snowRaf=0;
+function snow(on){const cv=$("#snow");cancelAnimationFrame(snowRaf);snowRaf=0;
+  const still=matchMedia("(prefers-reduced-motion: reduce)").matches;cv.style.display=on&&!still?"":"none";if(!on||still)return;
+  const x=cv.getContext("2d");let W,H,flakes=[];
+  const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);
+    const n=Math.round(Math.min(150,W*H/4500));while(flakes.length<n)flakes.push(mk(true));flakes.length=n};
+  const mk=any=>({x:Math.random()*W,y:any?Math.random()*H:-8,r:1.2+Math.random()*3,s:.4+Math.random()*1,w:Math.random()*6.28,o:.45+Math.random()*.5});
+  size();cv._size=size;
+  const tick=()=>{if(!document.hidden){x.clearRect(0,0,W,H);
+    for(const f of flakes){f.y+=f.s;f.w+=.012;f.x+=Math.sin(f.w)*.35;if(f.y>H+8){Object.assign(f,mk(false))}if(f.x<-8)f.x=W+8;else if(f.x>W+8)f.x=-8;
+      x.globalAlpha=f.o;x.fillStyle="#fff";x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fill()}}
+    snowRaf=requestAnimationFrame(tick)};
+  tick()}
+window.addEventListener("resize",()=>{const cv=$("#snow");cv._size&&snowRaf&&cv._size()});
 const fanfare=()=>[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,.35,"square",.09),i*130));
 
 // ================= GUEST =================
@@ -930,6 +994,7 @@ $("#lstart").addEventListener("click",()=>{tone(660,.15);start()});
 $("#again").addEventListener("click",()=>{tone(660,.15);start()});
 $("#back").addEventListener("click",()=>{if(demo&&realSel){demo=false;sel=realSel;realSel=null;entries=[];show("how");return}go("invite")});
 
+applyPrefs();
 if(room)guestInit();else hostInit();
 }
 </script>
