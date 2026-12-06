@@ -61,7 +61,9 @@ button:active:not(:disabled),.btn:active{transform:translateY(2px);box-shadow:no
 .homeb svg{display:block}
 .homeb.home{background:linear-gradient(#ee4a60,var(--red) 55%,var(--red2));color:#fff;box-shadow:0 4px 0 #5e0a19,0 0 0 3px var(--gold) inset}
 .homeb.gear{background:linear-gradient(#f7cf6a,var(--gold2));color:#2b1a05;box-shadow:0 4px 0 #8a6114}
-#how{position:relative}#how>.gear{position:absolute;z-index:3;top:var(--st);right:var(--sx)}
+.navg{flex:none;display:flex;gap:5px;padding:4px;border-radius:17px;background:#00000059;box-shadow:0 0 0 2px #f2c14e66 inset,0 4px 12px #0004}
+.navg .homeb{width:42px;min-height:42px;border-radius:13px}
+#how{position:relative}#how>.navg{position:absolute;z-index:3;top:var(--st);right:var(--sx)}
 .wrap{max-width:1040px;margin:0 auto;padding:max(var(--st),clamp(14px,3vw,30px)) var(--sx) 30px}
 .narrow{max-width:560px}
 .lead{text-align:center;margin:0 auto 22px;max-width:640px}
@@ -274,7 +276,7 @@ label.file img{max-height:220px;max-width:100%;border-radius:10px}
 .intro p{font-size:clamp(14px,min(2.4vw,5vh),28px);color:var(--mute);max-width:820px;margin:0 auto}
 .strip{display:flex;gap:8px;padding:clamp(5px,1.2vh,8px) var(--sx) var(--sb);background:color-mix(in srgb,var(--deep) 93%,transparent);border-top:2px solid var(--line);justify-content:center;flex-wrap:wrap}
 .strip button{flex:1 1 130px;max-width:240px;min-height:clamp(40px,10vh,48px);padding:6px 12px}
-#play .homeb{width:40px;min-height:40px;font-size:18px}
+#play .navg .homeb,#end .navg .homeb{width:38px;min-height:38px}
 @media(orientation:portrait){
   .ptop{flex-wrap:wrap}.ptop h2{order:3;flex:1 1 100%;font-size:clamp(26px,8vw,40px)}.ptop .badge{margin-left:auto;font-size:13px}
   .stage{flex-direction:column}
@@ -317,7 +319,7 @@ label.file img{max-height:220px;max-width:100%;border-radius:10px}
   .how .e{font-size:22px}
   #rounds .lead{display:none}
   .phead{margin-bottom:8px}.phead h2{font-size:24px;text-shadow:0 2px 0 var(--red2)}
-  .homeb{width:42px;min-height:42px}
+  .navg .homeb{width:38px;min-height:38px}
   .iv .panel{padding:10px}
   .invite .row>*{min-height:40px}
   .rgrid{grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px}
@@ -374,7 +376,7 @@ label.file img{max-height:220px;max-width:100%;border-radius:10px}
 
 <!-- Step 1: how it works -->
 <section id="how" class="hide">
-  <button class="homeb gear" data-set aria-label="Settings"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  <div class="navg" role="group" aria-label="Menu"><button class="homeb home" data-home aria-label="Home"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.2 12 3.8l9 7.4"/><path d="M5.6 9.6V20h4.6v-5.6h3.6V20h4.6V9.6"/></svg></button><button class="homeb gear" data-set aria-label="Settings"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
   <div class="wrap">
     <div class="biglogo" style="margin:4px 0 10px"><h1 class="wm"><img src="wordmark.webp" width="1000" height="558" alt="Guess Me If You Can"></h1></div>
     <div class="lead" style="margin:0 auto 18px"><p>Guests send secret photos. The TV shows them. Everyone guesses who it is.</p></div>
@@ -393,7 +395,7 @@ label.file img{max-height:220px;max-width:100%;border-radius:10px}
 <!-- Step 2: rounds -->
 <section id="rounds" class="hide">
   <div class="wrap">
-    <div class="phead"><button class="homeb home" data-home aria-label="Home"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.2 12 3.8l9 7.4"/><path d="M5.6 9.6V20h4.6v-5.6h3.6V20h4.6V9.6"/></svg></button><h2>Pick your rounds</h2><button class="homeb gear" data-set aria-label="Settings"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
+    <div class="phead"><h2>Pick your rounds</h2><div class="navg" role="group" aria-label="Menu"><button class="homeb home" data-home aria-label="Home"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.2 12 3.8l9 7.4"/><path d="M5.6 9.6V20h4.6v-5.6h3.6V20h4.6V9.6"/></svg></button><button class="homeb gear" data-set aria-label="Settings"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></div>
     <div class="lead"><p>Tap a round to add it ✓. Pick as many as you like. Each guest sends one photo per round.</p></div>
     <div class="rgrid" id="rgrid" role="group" aria-label="Rounds"></div>
 
@@ -422,7 +424,7 @@ label.file img{max-height:220px;max-width:100%;border-radius:10px}
 <!-- Step 3: invite + who's sent: one screen, upright or sideways -->
 <section id="invite" class="hide">
   <div class="iv">
-    <div class="phead"><button class="homeb home" data-home aria-label="Home"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.2 12 3.8l9 7.4"/><path d="M5.6 9.6V20h4.6v-5.6h3.6V20h4.6V9.6"/></svg></button><h2>Invite your guests</h2><button class="link-btn" id="edrounds">Rounds</button><button class="homeb gear" data-set aria-label="Settings"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
+    <div class="phead"><h2>Invite your guests</h2><button class="link-btn" id="edrounds">Rounds</button><div class="navg" role="group" aria-label="Menu"><button class="homeb home" data-home aria-label="Home"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.2 12 3.8l9 7.4"/><path d="M5.6 9.6V20h4.6v-5.6h3.6V20h4.6V9.6"/></svg></button><button class="homeb gear" data-set aria-label="Settings"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></div>
     <div class="ivgrid">
       <div class="panel invite">
         <div class="qr" id="qr" role="img" aria-label="QR code for the guest link"></div>
@@ -487,7 +489,7 @@ label.file img{max-height:220px;max-width:100%;border-radius:10px}
 </div>
 
 <section id="play" class="hide">
-  <div class="ptop"><button class="ghost homeb" id="pexit" aria-label="Leave the game">✕</button><h2 id="pask"></h2><span class="badge" id="pcount"></span></div>
+  <div class="ptop"><h2 id="pask"></h2><span class="badge" id="pcount"></span><div class="navg" role="group" aria-label="Menu"><button class="homeb home" data-home aria-label="Home"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.2 12 3.8l9 7.4"/><path d="M5.6 9.6V20h4.6v-5.6h3.6V20h4.6V9.6"/></svg></button><button class="homeb gear" data-set aria-label="Settings"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></div>
   <div class="stage">
     <div class="pmain" id="pframe">
       <div class="frame"><div class="win"><img id="pimg" alt="Mystery photo"><aside class="side hide" id="phintbox" aria-live="polite"><span class="lbl" id="phintlbl">💡 Hint</span><p id="phint"></p></aside></div></div>
@@ -505,7 +507,7 @@ label.file img{max-height:220px;max-width:100%;border-radius:10px}
 </section>
 
 <section id="end" class="hide">
-  <div class="ptop"><h2 id="shtitle"></h2><span class="badge" id="shcount"></span></div>
+  <div class="ptop"><h2 id="shtitle"></h2><span class="badge" id="shcount"></span><div class="navg" role="group" aria-label="Menu"><button class="homeb home" data-home aria-label="Home"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.2 12 3.8l9 7.4"/><path d="M5.6 9.6V20h4.6v-5.6h3.6V20h4.6V9.6"/></svg></button><button class="homeb gear" data-set aria-label="Settings"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></div>
   <div class="shstage">
     <button class="ghost sharr" id="shprev" aria-label="Previous round">◂</button>
     <div class="shgrid" id="egal" aria-live="polite"></div>
@@ -750,7 +752,7 @@ const info=id=>roundInfo(THEMES[id]?{id}:(custom.find(c=>c.id===id)||{id,e:"📸
 const saveLocal=()=>{ls.set("wts-sel",JSON.stringify(sel));ls.set("wts-custom",JSON.stringify(custom))};
 let savedRounds=null;   // what the guests currently see (JSON), to skip needless saves
 
-document.querySelectorAll("[data-home]").forEach(b=>b.addEventListener("click",()=>{$("#builder").classList.add("hide");$("#hostsheet").classList.add("hide");go("how")}));
+document.querySelectorAll("[data-home]").forEach(b=>b.addEventListener("click",()=>{try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}$("#builder").classList.add("hide");$("#hostsheet").classList.add("hide");go("how")}));
 async function go(step){
   if(step==="invite"){if(!sel.length){show("rounds");say($("#bMsg"),"");return}
     if(!demo){const x=JSON.stringify(chosen());if(x!==savedRounds){
@@ -953,7 +955,7 @@ $("#bhint").addEventListener("click",()=>{S.hint=true;tone(990,.15,"sine");paint
 $("#breveal").addEventListener("click",()=>{S.revealed=true;fanfare();paint();draw();$("#bnext").focus()});
 $("#bnext").addEventListener("click",()=>{if(qi>=Q.length-1){finish();return}qi++;step()});
 $("#bprev").addEventListener("click",()=>{if(qi>0){qi--;step()}});
-$("#pexit").addEventListener("click",()=>{try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}go("invite")});
+
 document.addEventListener("keydown",e=>{if($("#play").classList.contains("hide")||e.target.tagName==="INPUT")return;
   const vis=id=>!$(id).classList.contains("hide");
   if(e.key==="ArrowRight"||e.key===" "){e.preventDefault();if(vis("#bnext"))$("#bnext").click();else if(vis("#bclear"))$("#bclear").click();else if(vis("#bhint"))$("#bhint").click();else $("#breveal").click()}
