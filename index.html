@@ -426,6 +426,15 @@ html,body{overflow-x:clip}#how{overflow:clip}
 .shgrid img{border-radius:2px}
 .shdots button[aria-current=true]{background:var(--gold);box-shadow:0 0 0 2px var(--red)}
 .sharr{border-radius:50%!important}
+
+/* game controls: two fixed slots at the bottom, tools on the photo */
+.strip{display:grid;grid-template-columns:repeat(2,minmax(0,240px));justify-content:center;gap:10px}
+.strip button{grid-row:1;width:100%;max-width:none;min-height:clamp(42px,10vh,50px)}
+#bprev{grid-column:1}#breveal,#bnext{grid-column:2}
+.ptools{position:absolute;z-index:3;top:clamp(6px,1.4vh,12px);left:clamp(6px,1vw,12px);right:clamp(6px,1vw,12px);display:flex;gap:6px;pointer-events:none}.ptools button{pointer-events:auto}#bclear{margin-left:auto}
+.ptools button{min-height:34px;padding:4px 12px;border-radius:999px;font-size:clamp(13px,1.4vw,16px);font-weight:700;background:#000000b3;color:#fff;border:2px solid #ffd65999;box-shadow:0 3px 10px #0006;backdrop-filter:blur(4px)}
+.ptools button:hover{background:#000d}
+@media(orientation:portrait){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -577,15 +586,13 @@ html,body{overflow-x:clip}#how{overflow:clip}
   <div class="ptop"><h2 id="pask"></h2><span class="badge" id="pcount"></span><div class="navg" role="group" aria-label="Menu"><button class="homeb home" data-home aria-label="Home"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.2 12 3.8l9 7.4"/><path d="M5.6 9.6V20h4.6v-5.6h3.6V20h4.6V9.6"/></svg></button><button class="homeb gear" data-set aria-label="Settings"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></div>
   <div class="stage">
     <div class="pmain" id="pframe">
-      <div class="frame"><div class="win"><img id="pimg" alt="Mystery photo"><aside class="side hide" id="phintbox" aria-live="polite"><span class="lbl" id="phintlbl">💡 Hint</span><p id="phint"></p></aside></div></div>
+      <div class="frame"><div class="win"><img id="pimg" alt="Mystery photo"><aside class="side hide" id="phintbox" aria-live="polite"><span class="lbl" id="phintlbl">💡 Hint</span><p id="phint"></p></aside><div class="ptools"><button id="bhint" aria-label="Show hint">💡 Hint</button><button id="bclear" aria-label="Make it clearer">🔍 Clearer</button></div></div></div>
     </div>
     <div class="sidecol" id="pside"><div class="who mystery" id="pwho" aria-live="polite"></div></div>
     <div class="intro hide" id="pintro"><div><div class="e" id="ie"></div><h2 id="ih"></h2><p id="ip"></p></div></div>
   </div>
   <div class="strip">
     <button class="ghost" id="bprev">◂ Back</button>
-    <button class="ghost" id="bclear">🔍 Clearer</button>
-    <button class="ghost" id="bhint">💡 Show hint</button>
     <button class="red" id="breveal">Reveal!</button>
     <button class="gold" id="bnext">Next ▸</button>
   </div>
