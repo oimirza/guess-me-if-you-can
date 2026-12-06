@@ -18,7 +18,7 @@
 :root{color-scheme:dark;--bg:#0d3326;--bg2:#145040;--card:#0b2c21;--line:#2c5a47;--ink:#fffaf0;--mute:#b9d2c4;--red:#c8243b;--red2:#8f1428;--gold:#f2c14e;--gold2:#c9932a;--cream:#fff6e4}
 *{box-sizing:border-box;min-width:0}
 html,body{min-height:100%}
-body{margin:0;background:radial-gradient(130% 70% at 50% 0%,var(--bg2),var(--bg) 70%) fixed;color:var(--ink);font:600 16px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+body{--sx:max(env(safe-area-inset-left),env(safe-area-inset-right),3.5vw,16px);--st:max(env(safe-area-inset-top),10px);--sb:max(env(safe-area-inset-bottom),8px);margin:0;background:radial-gradient(130% 70% at 50% 0%,var(--bg2),var(--bg) 70%) fixed;color:var(--ink);font:600 16px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-height:1.05;margin:0;letter-spacing:.01em}
 a{color:var(--gold)}
 button,.btn{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:10px 18px;color:inherit;font-weight:900;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;text-align:center}
@@ -49,17 +49,13 @@ button:active:not(:disabled),.btn:active{transform:translateY(2px);box-shadow:no
 @keyframes bob{50%{transform:translateY(-6px) rotate(2deg)}}
 
 /* host shell */
-.top{position:sticky;top:0;z-index:5;background:#0b2c21f0;backdrop-filter:blur(8px);border-bottom:2px solid var(--line);padding:calc(8px + env(safe-area-inset-top)) max(4vw,14px) 8px}
-.top .in{max-width:1040px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.top .mark{width:40px;height:40px}.top .brand b{font-size:24px}
-.steps{display:flex;gap:4px;list-style:none;margin:0;padding:0}
-.steps button{min-height:40px;padding:6px 12px 6px 6px;border-radius:999px;background:none;color:var(--mute);font-size:14px;gap:8px}
-.steps .n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:2px solid #ffffff40;font-size:14px}
-.steps [aria-current=step]{background:#ffffff14;color:var(--ink)}
-.steps [aria-current=step] .n{background:var(--gold);border-color:var(--gold);color:#2b1a05}
-.steps .done .n{background:#2f7a5c;border-color:#2f7a5c;color:#fff}
-@media(max-width:560px){.steps .lbl{display:none}.steps [aria-current=step] .lbl{display:inline}}
-.wrap{max-width:1040px;margin:0 auto;padding:clamp(18px,3vw,34px) max(4vw,16px) 30px}
+#how:not(.hide),#rounds:not(.hide){display:flex;flex-direction:column;min-height:100svh}
+#how .wrap,#rounds .wrap{flex:1;width:100%}
+#how .wrap{display:flex;flex-direction:column;justify-content:center}
+.phead{display:flex;align-items:center;gap:12px;margin:0 0 16px}
+.phead h2{flex:1;min-width:0;font-size:clamp(24px,6.4vw,46px);color:var(--gold);text-shadow:0 3px 0 var(--red2)}
+.homeb{flex:none;width:48px;min-height:48px;padding:0;border-radius:50%;font-size:22px}
+.wrap{max-width:1040px;margin:0 auto;padding:max(var(--st),clamp(14px,3vw,30px)) var(--sx) 30px}
 .narrow{max-width:560px}
 .lead{text-align:center;margin:0 auto 22px;max-width:640px}
 .lead h2{font-size:clamp(34px,6vw,52px);color:var(--gold);text-shadow:0 4px 0 var(--red2)}
@@ -70,7 +66,7 @@ button:active:not(:disabled),.btn:active{transform:translateY(2px);box-shadow:no
 .stack{display:grid;gap:12px}
 .msg{min-height:22px;margin-top:8px;font-weight:800;text-align:center}
 .msg.err{color:#ff9aa8}.msg.ok{color:var(--gold)}
-.bar{position:sticky;bottom:0;z-index:4;margin-top:24px;padding:10px max(4vw,14px) calc(10px + env(safe-area-inset-bottom));background:#0b2c21f5;backdrop-filter:blur(8px);border-top:2px solid var(--line)}
+.bar{position:sticky;bottom:0;z-index:4;margin-top:24px;padding:10px var(--sx) calc(2px + var(--sb));background:#0b2c21f5;backdrop-filter:blur(8px);border-top:2px solid var(--line)}
 @media(max-width:560px){.bar .in{gap:6px}.bar .link-btn{flex:1 1 100%;min-height:36px}}
 .bar .in{max-width:1040px;margin:0 auto;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .bar .note{color:var(--mute);font-weight:800}
@@ -134,7 +130,37 @@ button:active:not(:disabled),.btn:active{transform:translateY(2px);box-shadow:no
 .pick1.bstyle{display:grid;grid-template-columns:repeat(3,1fr)}.pick1.bstyle button{padding:6px 4px;font-size:14px}
 .builder .ideas{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.builder .ideas button{flex:none}
 
-/* step 3: invite + who's sent */
+/* step 3: invite + who's sent, all on one screen */
+#invite:not(.hide){display:flex;flex-direction:column;height:100svh;overflow:hidden}
+.iv{flex:1;min-height:0;display:flex;flex-direction:column;width:100%;max-width:1040px;margin:0 auto;padding:var(--st) var(--sx) 10px}
+.iv .phead{margin-bottom:10px}
+.ivgrid{flex:1;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);gap:12px}
+.ivgrid>.panel{margin:0;min-height:0;padding:14px}
+.invite{align-content:center}
+#invite .bar{margin-top:0}
+.invite{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"qr code" "qr row";gap:6px 14px;align-items:center;text-align:left}
+.invite .qr{grid-area:qr;width:clamp(96px,30vw,150px);margin:0;padding:8px;box-shadow:0 0 0 4px var(--gold2)}
+.invite .ivcode{grid-area:code}.invite .row{grid-area:row}.invite .url{display:none}
+.invite .row>*{flex:1 1 100px;min-height:44px;padding:6px 10px;font-size:15px}
+.invite .code{font-size:clamp(34px,9vw,52px)}
+.sent{display:flex;flex-direction:column}
+.shead{display:flex;align-items:center;gap:10px}.shead h3{margin:0;font-size:20px}
+.glist{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;margin-top:4px}
+.sent .msg{min-height:0;margin:4px 0 0}
+.sfoot{display:flex;justify-content:space-between;flex-wrap:wrap;border-top:2px solid #ffffff12;padding-top:4px}
+.sfoot .link-btn{font-size:14px;min-height:40px}
+@media(orientation:landscape){
+  .ivgrid{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+}
+@media(orientation:landscape) and (min-height:521px){
+  .invite{grid-template-columns:1fr;grid-template-areas:"qr" "code" "row";justify-items:center;text-align:center;align-content:center}
+  .invite .qr{width:min(220px,calc(100svh - 300px),80%)}
+  .invite .url{display:block;margin:0}
+}
+#hpick{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}#hpick button{flex:none}
+.sheet{position:fixed;inset:0;z-index:20;background:#000a;display:grid;place-items:end center}
+.sheetin{width:min(760px,100%);max-height:100svh;overflow:auto;background:var(--bg);border-top:3px solid var(--gold);border-radius:22px 22px 0 0;padding:14px var(--sx) calc(10px + var(--sb))}
+@media(orientation:landscape) and (max-height:520px){.sheetin{width:100%;height:100svh;border-radius:0;border:0}.sheet .bgrid{grid-template-columns:1fr 1fr}.sheet .warn{padding:6px 10px;font-size:14px}}
 .cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:18px;align-items:start}
 .cols>.panel{margin-top:0}
 @media(max-width:820px){.cols{grid-template-columns:1fr}}
@@ -146,14 +172,14 @@ button:active:not(:disabled),.btn:active{transform:translateY(2px);box-shadow:no
 .row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1 1 140px}
 .rsum{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 8px}
 .rsum span{background:#ffffff12;border-radius:999px;padding:4px 12px;font-weight:800;font-size:14px}
-.group{padding:12px 0;border-top:2px solid #ffffff12}
+.group{padding:8px 0;border-top:2px solid #ffffff12}
 .group:first-of-type{border-top:0}
-.group h4{margin:0;font-size:18px;display:flex;align-items:center;gap:8px;font-weight:900}
+.group h4{margin:0;font-size:16px;display:flex;align-items:center;gap:8px;font-weight:900}
 .group h4 .cnt{margin-left:auto;background:#ffffff14;border-radius:999px;padding:2px 12px;font-size:14px}
 .group h4 .cnt.has{background:var(--gold);color:#2b1a05}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
-.chip{display:inline-flex;align-items:center;gap:2px;background:#ffffff16;border-radius:999px;padding:0 4px 0 14px;min-height:40px;font-weight:800;animation:pop .4s ease}
-.chip button{min-height:36px;width:36px;padding:0;border-radius:50%;background:none;color:var(--mute);font-size:20px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
+.chip{display:inline-flex;align-items:center;gap:2px;background:#ffffff16;border-radius:999px;padding:0 2px 0 12px;min-height:36px;font-weight:800;animation:pop .4s ease}
+.chip button{min-height:34px;width:34px;padding:0;border-radius:50%;background:none;color:var(--mute);font-size:20px}
 .empty{color:#ffffff66;font-size:14px}
 .live{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);font-weight:800}
 .live::before{content:"";width:8px;height:8px;border-radius:50%;background:#3ddc84;animation:blink 1.6s infinite}
@@ -188,11 +214,11 @@ label.file img{max-height:220px;max-width:100%;border-radius:10px}
 
 /* play: built for a mirrored landscape TV */
 #play{position:fixed;inset:0;display:grid;grid-template-rows:auto 1fr auto;background:radial-gradient(120% 90% at 40% 30%,var(--bg2),var(--bg) 75%)}
-.ptop{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:clamp(8px,2vh,20px) clamp(14px,3vw,40px) 0}
+.ptop{display:flex;align-items:center;gap:clamp(10px,2vw,20px);padding:max(var(--st),clamp(8px,2vh,20px)) var(--sx) 0}.ptop h2{flex:1;min-width:0}
 .ptop h2{font-size:clamp(28px,5vw,60px);color:var(--gold);text-shadow:0 4px 0 var(--red2)}
 .ptop .mark{width:clamp(36px,5vw,60px);height:auto}
 .badge{background:#ffffff14;border-radius:999px;padding:6px 16px;font-weight:900;font-size:clamp(14px,1.8vw,20px);white-space:nowrap}
-.stage{position:relative;padding:clamp(8px,2vh,20px) clamp(14px,3vw,40px);min-height:0;display:flex}
+.stage{position:relative;padding:clamp(8px,2vh,20px) var(--sx);min-height:0;display:flex}
 .frame{position:relative;flex:1;background:var(--cream);border-radius:14px;padding:clamp(8px,1.4vw,18px);box-shadow:0 14px 0 #00000040,0 0 0 6px var(--gold2) inset;display:flex;min-height:0}
 .win{position:relative;flex:1;overflow:hidden;border-radius:6px;background:#1a1410}
 .win img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:filter .8s ease}
@@ -227,22 +253,30 @@ label.file img{max-height:220px;max-width:100%;border-radius:10px}
 .intro .e{font-size:clamp(80px,14vw,170px);line-height:1}
 .intro h2{font-size:clamp(40px,7vw,90px);color:var(--gold);text-shadow:0 5px 0 var(--red2);margin:10px 0}
 .intro p{font-size:clamp(17px,2.4vw,28px);color:var(--mute);max-width:820px;margin:0 auto}
-.strip{display:flex;gap:8px;padding:8px clamp(10px,2vw,24px) calc(8px + env(safe-area-inset-bottom));background:#071f17ee;border-top:2px solid var(--line);justify-content:center;flex-wrap:wrap}
+.strip{display:flex;gap:8px;padding:8px var(--sx) var(--sb);background:#071f17ee;border-top:2px solid var(--line);justify-content:center;flex-wrap:wrap}
 .strip button{flex:1 1 130px;max-width:240px;min-height:46px;padding:8px 12px}
-.turn{position:fixed;inset:0;z-index:9;background:var(--bg);display:none;place-items:center;text-align:center;padding:24px}
-@media(orientation:portrait) and (max-width:700px){#play .turn{display:grid}}
+#play .homeb{width:40px;min-height:40px;font-size:18px}
+@media(orientation:portrait){
+  .ptop{flex-wrap:wrap}.ptop h2{order:3;flex:1 1 100%;font-size:clamp(26px,8vw,40px)}.ptop .badge{margin-left:auto;font-size:13px}
+  .stage{flex-direction:column}
+  .sidecol{flex:none;flex-direction:row;align-items:stretch}
+  .sidecol>*{flex:1;min-width:0}
+  .who{display:flex;align-items:center;gap:10px;text-align:left;padding:10px 14px}
+  .who .face{width:56px;margin:0;border-width:3px;font-size:30px;flex:none}
+  .who .nm{margin:0;font-size:22px}.who .sub{font-size:13px}
+  .side p{font-size:18px}
+  .reveal{font-size:28px}
+  .strip button{flex:1 1 40%;max-width:none}
+}
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
 .gallery figure{margin:0;background:var(--cream);color:#2a1a12;border-radius:10px;padding:8px;text-align:center;font-weight:900}
 .gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;background:#ddd}
 .gallery figcaption small{display:block;font-weight:700;color:#6b5a4a;font-size:13px}
 /* phone turned sideways: home and rounds fit on one screen */
 @media(orientation:landscape) and (max-height:520px){
-  .top{padding:calc(4px + env(safe-area-inset-top)) max(3vw,12px) 4px}
-  .wmsm{height:36px}
-  .steps button{min-height:34px;font-size:13px}.steps .n{width:24px;height:24px;font-size:12px}
-  #how:not(.hide),#rounds:not(.hide){display:flex;flex-direction:column;min-height:calc(100svh - 46px)}
-  #how .wrap,#rounds .wrap{flex:1;width:100%;padding:10px max(3vw,14px)}
-  .bar{margin-top:0;padding:6px max(3vw,14px) calc(6px + env(safe-area-inset-bottom))}
+  #how:not(.hide),#rounds:not(.hide){display:flex;flex-direction:column;min-height:100svh}
+  #how .wrap,#rounds .wrap{flex:1;width:100%;padding:var(--st) var(--sx) 8px}
+  .bar{margin-top:0;padding:6px var(--sx) var(--sb)}
   .bar .go{min-height:46px;font-size:18px}
   #how .wrap{display:grid;grid-template-columns:1fr 1fr;align-items:center;align-content:center;column-gap:4vw}
   #how .biglogo{grid-row:span 2;margin:0!important}
@@ -252,9 +286,12 @@ label.file img{max-height:220px;max-width:100%;border-radius:10px}
   .how{gap:6px;margin:0;max-width:none}
   .how li{padding:7px 12px;font-size:15px;border-radius:12px}
   .how .e{font-size:22px}
-  #rounds .lead{margin:0 0 8px;text-align:left;max-width:none}
-  #rounds .lead h2{font-size:24px;text-shadow:0 2px 0 var(--red2)}
-  #rounds .lead p{display:none}
+  #rounds .lead{display:none}
+  .phead{margin-bottom:8px}.phead h2{font-size:24px;text-shadow:0 2px 0 var(--red2)}
+  .homeb{width:40px;min-height:40px;font-size:18px}
+  .iv .panel{padding:10px}
+  .invite .code{font-size:clamp(28px,4.6vw,40px)}
+  .invite .row>*{min-height:40px}
   .rgrid{grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px}
   .rcard{border-width:2px;border-radius:14px}
   .rcard .tog{padding:10px}
@@ -266,7 +303,7 @@ label.file img{max-height:220px;max-width:100%;border-radius:10px}
   .rfoot{padding:0 6px 6px;margin:0;gap:4px}.rfoot button{min-height:30px;padding:2px 6px;font-size:12px;flex:1}
   .addcard{min-height:0;border-width:2px;border-radius:14px;font-size:14px;padding:8px}
   .addcard .e{font-size:26px}.addcard small{display:none}
-  .builder:not(.hide){position:fixed;inset:0;z-index:20;margin:0;border:0;border-radius:0;overflow:auto;padding:10px max(3vw,14px) calc(10px + env(safe-area-inset-bottom));background:var(--bg)}
+  .builder:not(.hide){position:fixed;inset:0;z-index:20;margin:0;border:0;border-radius:0;overflow:auto;padding:var(--st) var(--sx) var(--sb);background:var(--bg)}
   .bgrid{grid-template-columns:1fr 1fr}
   .bhead{margin-bottom:6px}
   .emojis button{width:40px;min-height:40px;font-size:20px}
@@ -306,16 +343,6 @@ label.file img{max-height:220px;max-width:100%;border-radius:10px}
 </section>
 
 <!-- ================= HOST ================= -->
-<header class="top hide" id="hosttop">
-  <div class="in">
-    <a class="brand" href="./" aria-label="Guess Me If You Can home"><img class="wmsm" src="wordmark-sm.webp" width="360" height="201" alt="Guess Me If You Can"></a>
-    <ol class="steps" aria-label="Setup steps">
-      <li><button data-go="how"><span class="n">1</span><span class="lbl">How it works</span></button></li>
-      <li><button data-go="rounds"><span class="n">2</span><span class="lbl">Rounds</span></button></li>
-      <li><button data-go="invite"><span class="n">3</span><span class="lbl">Invite &amp; play</span></button></li>
-    </ol>
-  </div>
-</header>
 
 <!-- Step 1: how it works -->
 <section id="how" class="hide">
@@ -337,7 +364,8 @@ label.file img{max-height:220px;max-width:100%;border-radius:10px}
 <!-- Step 2: rounds -->
 <section id="rounds" class="hide">
   <div class="wrap">
-    <div class="lead"><h2>Pick your rounds</h2><p>Tap a round to add it ✓. Pick as many as you like. Each guest sends one photo per round.</p></div>
+    <div class="phead"><button class="ghost homeb" data-home aria-label="Home">🏠</button><h2>Pick your rounds</h2></div>
+    <div class="lead"><p>Tap a round to add it ✓. Pick as many as you like. Each guest sends one photo per round.</p></div>
     <div class="rgrid" id="rgrid" role="group" aria-label="Rounds"></div>
 
     <div class="panel builder hide" id="builder" aria-labelledby="bTitle">
@@ -362,50 +390,54 @@ label.file img{max-height:220px;max-width:100%;border-radius:10px}
   </div></div>
 </section>
 
-<!-- Step 3: invite + who's sent -->
+<!-- Step 3: invite + who's sent: one screen, upright or sideways -->
 <section id="invite" class="hide">
-  <div class="wrap">
-    <div class="lead"><h2>Invite your guests</h2><p>Share the code with everyone. Their names pop up under “Who's sent photos” as photos come in.</p></div>
-    <div class="cols">
+  <div class="iv">
+    <div class="phead"><button class="ghost homeb" data-home aria-label="Home">🏠</button><h2>Invite your guests</h2><button class="link-btn" id="edrounds">Rounds</button></div>
+    <div class="ivgrid">
       <div class="panel invite">
-        <h3>Scan to join</h3>
         <div class="qr" id="qr" role="img" aria-label="QR code for the guest link"></div>
-        <p class="hint" style="margin:0">Party code</p>
-        <div class="code" id="code"></div>
+        <div class="ivcode"><p class="hint" style="margin:0">Scan or use code</p><div class="code" id="code"></div></div>
         <div class="url" id="url"></div>
         <div class="row"><a class="btn wa" id="wa">💬 iMessage</a><button class="ghost" id="copy">Copy link</button></div>
       </div>
-      <div class="panel">
-        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h3 style="margin:0">Who's sent photos</h3><span class="live" id="live">Live</span></div>
-        <div class="rsum" id="rsum"></div>
-        <p class="hint">Photos stay hidden here, so nobody gets a head start.</p>
-        <div id="groups"></div>
-        <details id="hostup"><summary>📷 Host: add your own photo too</summary>
-          <div class="stack">
-            <div class="warn" role="note"><span aria-hidden="true">📺</span><span><b>Stop AirPlay / screen mirroring first</b>, so nobody sees your photo on the TV. You can also use this to add a photo someone sent you.</span></div>
-            <div class="pick1" id="hpick" role="radiogroup" aria-label="Round"></div>
-            <input type="text" id="hname" maxlength="20" placeholder="Your name (or whose photo it is)" aria-label="Name shown at the reveal">
-            <label class="file small"><input type="file" id="hfile" accept="image/*"><span id="htxt">📷 Choose the photo</span></label>
-            <input type="text" id="hhint" maxlength="80" placeholder="Hint (optional)" aria-label="Hint">
-            <label class="file small"><input type="file" id="hface" accept="image/*" capture="user"><span id="hfacetxt">🤳 Selfie for the reveal (optional)</span></label>
-            <input type="text" id="hanswer" class="hide" maxlength="80" placeholder="The secret answer" aria-label="Secret answer">
-            <button class="gold" id="hsend" disabled>Add photo</button>
-          </div>
-        </details>
+      <div class="panel sent">
+        <div class="shead"><h3>Who's sent photos</h3><span class="live" id="live">Live</span></div>
+        <div id="groups" class="glist"></div>
         <p class="msg" id="lmsg"></p>
+        <div class="sfoot"><button class="link-btn" id="hostopen">📷 Add a photo yourself</button><button class="link-btn" id="newgame">New party code</button></div>
       </div>
     </div>
-    <div class="foot"><button class="ghost" id="newgame">Start a new party (new code)</button></div>
   </div>
   <div class="bar"><div class="in">
-    <span class="note">Mirror to the TV, turn sideways, then start.</span>
+    <span class="note">Mirror to the TV, then start.</span>
     <button class="gold go" id="lstart" disabled>Waiting for photos</button>
   </div></div>
+  <div class="sheet hide" id="hostsheet" role="dialog" aria-labelledby="hsTitle">
+    <div class="sheetin">
+      <div class="bhead"><h3 id="hsTitle">📷 Add a photo yourself</h3><button class="ghost bx" id="hostclose" aria-label="Close">✕</button></div>
+      <div class="warn" role="note"><span aria-hidden="true">📺</span><span><b>Stop AirPlay / screen mirroring first</b>, so nobody sees the photo on the TV. You can also add a photo someone sent you.</span></div>
+      <div class="bgrid" style="margin-top:12px">
+        <div class="stack">
+          <div class="pick1" id="hpick" role="radiogroup" aria-label="Round"></div>
+          <input type="text" id="hname" maxlength="20" placeholder="Your name (or whose photo it is)" aria-label="Name shown at the reveal">
+          <input type="text" id="hhint" maxlength="80" placeholder="Hint (optional)" aria-label="Hint">
+          <input type="text" id="hanswer" class="hide" maxlength="80" placeholder="The secret answer" aria-label="Secret answer">
+        </div>
+        <div class="stack">
+          <label class="file small"><input type="file" id="hfile" accept="image/*"><span id="htxt">📷 Choose the photo</span></label>
+          <label class="file small"><input type="file" id="hface" accept="image/*" capture="user"><span id="hfacetxt">🤳 Selfie for the reveal (optional)</span></label>
+          <button class="gold" id="hsend" disabled>Add photo</button>
+          <p class="msg" id="hmsg"></p>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<!-- ================= GAME on the TV ================= -->
+
 <section id="play" class="hide">
-  <div class="ptop"><h2 id="pask"></h2><span class="badge" id="pcount"></span></div>
+  <div class="ptop"><button class="ghost homeb" id="pexit" aria-label="Leave the game">✕</button><h2 id="pask"></h2><span class="badge" id="pcount"></span></div>
   <div class="stage">
     <div class="frame" id="pframe"><div class="win"><img id="pimg" alt="Mystery photo"></div></div>
     <div class="sidecol" id="pside">
@@ -421,7 +453,6 @@ label.file img{max-height:220px;max-width:100%;border-radius:10px}
     <button class="red" id="breveal">Reveal!</button>
     <button class="gold" id="bnext">Next ▸</button>
   </div>
-  <div class="turn"><div><h2 style="font-size:40px;color:var(--gold)">Turn your phone sideways</h2><p class="hint" style="font-size:17px">The game fills the TV best in landscape.</p></div></div>
 </section>
 
 <section id="end" class="wrap hide">
@@ -440,7 +471,7 @@ const $=s=>document.querySelector(s);
 const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
 const VIEWS=["needcfg","guest","how","rounds","invite","play","end"],HOST=["how","rounds","invite"];
 let view=null;
-const show=id=>{view=id;for(const v of VIEWS)$("#"+v).classList.toggle("hide",v!==id);$("#hosttop").classList.toggle("hide",!HOST.includes(id));drawSteps();window.scrollTo(0,0);if(id==="invite")startPoll();else stopPoll()};
+const show=id=>{view=id;for(const v of VIEWS)$("#"+v).classList.toggle("hide",v!==id);window.scrollTo(0,0);if(id==="invite")startPoll();else stopPoll()};
 const say=(n,t,k="")=>{n.textContent=t;n.className="msg "+k};
 const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
 const clip=(s,n)=>String(s||"").trim().slice(0,n);
@@ -635,14 +666,7 @@ const info=id=>roundInfo(THEMES[id]?{id}:(custom.find(c=>c.id===id)||{id,e:"📸
 const saveLocal=()=>{ls.set("wts-sel",JSON.stringify(sel));ls.set("wts-custom",JSON.stringify(custom))};
 let savedRounds=null;   // what the guests currently see (JSON), to skip needless saves
 
-function drawSteps(){
-  const order=HOST.indexOf(view);
-  document.querySelectorAll(".steps button").forEach((b,i)=>{
-    b.toggleAttribute("aria-current",i===order);if(i===order)b.setAttribute("aria-current","step");
-    b.classList.toggle("done",i<order);b.querySelector(".n").textContent=i<order?"✓":i+1;
-    b.disabled=i===2&&!sel.length});
-}
-document.querySelectorAll(".steps button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
+document.querySelectorAll("[data-home]").forEach(b=>b.addEventListener("click",()=>{$("#builder").classList.add("hide");$("#hostsheet").classList.add("hide");go("how")}));
 async function go(step){
   if(step==="invite"){if(!sel.length){show("rounds");say($("#bMsg"),"");return}
     if(!demo){const x=JSON.stringify(chosen());if(x!==savedRounds){
@@ -689,7 +713,6 @@ function drawRounds(focusId){
   $("#rnote").innerHTML="";
   if(n){const b=el("b",null,`${n} round${n>1?"s":""}`);$("#rnote").append(b," picked: "+chosen().map(r=>info(r.id).e).join(" "))}else $("#rnote").textContent="Pick at least one round";
   $("#roundsGo").disabled=!n;$("#roundsGo").textContent=n?`Continue to invite ▸`:"Pick a round first";
-  drawSteps();
 }
 
 // ---- custom round builder
@@ -717,8 +740,6 @@ function drawInvite(){
   $("#code").textContent=code;$("#url").textContent=link;
   $("#wa").href="sms:&body="+encodeURIComponent("You're invited to play Guess Me If You Can 🎉 Send your secret photos here before the party: "+link);
   try{const q=qrcode(0,"M");q.addData(link);q.make();$("#qr").innerHTML=q.createSvgTag({cellSize:6,margin:0,scalable:true})}catch(e){$("#qr").textContent="QR unavailable"}
-  const s=$("#rsum");s.textContent="";chosen().forEach(r=>{const T=info(r.id);s.append(el("span",null,T.e+" "+T.name))});
-  const ed=el("button","link-btn","Edit rounds");ed.onclick=()=>go("rounds");s.append(ed);
   const hb=$("#hpick");hb.textContent="";
   chosen().forEach((r,i)=>{const T=info(r.id),b=el("button",null,T.e+" "+T.name);b.dataset.t=r.id;b.setAttribute("role","radio");b.setAttribute("aria-checked",i===0);
     b.onclick=()=>{hb.querySelectorAll("button").forEach(x=>x.setAttribute("aria-checked",x===b));$("#hanswer").classList.toggle("hide",!T.answer)};hb.append(b)});
@@ -750,11 +771,14 @@ $("#hface").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)
 $("#hfile").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{hblob=await shrink(f);$("#htxt").textContent="Photo ready ✓"}catch(err){hblob=null;$("#htxt").textContent=err.message}$("#hsend").disabled=!hblob});
 $("#hsend").addEventListener("click",async()=>{
   const t=($("#hpick [aria-checked=true]")||{}).dataset?.t||sel[0],T=info(t),n=clip($("#hname").value,20),a=clip($("#hanswer").value,80);
-  if(!n||!hblob||(T.answer&&!a)){say($("#lmsg"),T.answer?"Add a name, a photo and the secret answer first.":"Add a name and a photo first.","err");return}
-  if(demo){say($("#lmsg"),"Adding photos is off in demo mode.","err");return}
+  if(!n||!hblob||(T.answer&&!a)){say($("#hmsg"),T.answer?"Add a name, a photo and the secret answer first.":"Add a name and a photo first.","err");return}
+  if(demo){say($("#hmsg"),"Adding photos is off in demo mode.","err");return}
   $("#hsend").disabled=true;
-  try{await api.add(code,{theme:t,name:n,blob:hblob,hint:clip($("#hhint").value,80),answer:a});if(hface){await api.add(code,{theme:"selfie",name:n,blob:hface});hface=null;$("#hfacetxt").textContent="🤳 Selfie for the reveal (optional)"}hblob=null;["#hname","#hhint","#hanswer"].forEach(s=>$(s).value="");$("#htxt").textContent="📷 Choose the photo";await refresh();say($("#lmsg"),`${n}'s photo added.`,"ok")}
-  catch(e){say($("#lmsg"),errText(e),"err");$("#hsend").disabled=false}});
+  try{await api.add(code,{theme:t,name:n,blob:hblob,hint:clip($("#hhint").value,80),answer:a});if(hface){await api.add(code,{theme:"selfie",name:n,blob:hface});hface=null;$("#hfacetxt").textContent="🤳 Selfie for the reveal (optional)"}hblob=null;["#hname","#hhint","#hanswer"].forEach(s=>$(s).value="");$("#htxt").textContent="📷 Choose the photo";await refresh();$("#hostsheet").classList.add("hide");say($("#lmsg"),`${n}'s photo added.`,"ok")}
+  catch(e){say($("#hmsg"),errText(e),"err");$("#hsend").disabled=false}});
+$("#edrounds").addEventListener("click",()=>go("rounds"));
+$("#hostopen").addEventListener("click",()=>{say($("#hmsg"),"");$("#hostsheet").classList.remove("hide")});
+$("#hostclose").addEventListener("click",()=>$("#hostsheet").classList.add("hide"));
 $("#copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(guestLink(code));$("#copy").textContent="Copied ✓"}catch(e){$("#copy").textContent="Copy failed: select the link"}setTimeout(()=>$("#copy").textContent="Copy link",2500)});
 let newArm=false;
 $("#newgame").addEventListener("click",async()=>{if(!newArm){newArm=true;$("#newgame").textContent="Tap again: guests will need the new link";setTimeout(()=>{newArm=false;$("#newgame").textContent="Start a new party (new code)"},4000);return}
@@ -840,6 +864,7 @@ $("#bhint").addEventListener("click",()=>{S.hint=true;tone(990,.15,"sine");paint
 $("#breveal").addEventListener("click",()=>{S.revealed=true;fanfare();paint();draw();$("#bnext").focus()});
 $("#bnext").addEventListener("click",()=>{if(qi>=Q.length-1){finish();return}qi++;step()});
 $("#bprev").addEventListener("click",()=>{if(qi>0){qi--;step()}});
+$("#pexit").addEventListener("click",()=>{try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}go("invite")});
 document.addEventListener("keydown",e=>{if($("#play").classList.contains("hide")||e.target.tagName==="INPUT")return;
   const vis=id=>!$(id).classList.contains("hide");
   if(e.key==="ArrowRight"||e.key===" "){e.preventDefault();if(vis("#bnext"))$("#bnext").click();else if(vis("#bclear"))$("#bclear").click();else if(vis("#bhint"))$("#bhint").click();else $("#breveal").click()}
