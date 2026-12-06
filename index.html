@@ -314,6 +314,7 @@ label.file img{max-height:220px;max-width:100%;border-radius:10px}
   #how .biglogo h1.wm img{width:auto;max-width:100%;max-height:calc(100svh - 140px)}
   #how .lead{margin:0 0 10px!important;text-align:left}
   #how .lead p{font-size:15px;margin:0}
+  #how .lead{padding-right:110px}
   .how{gap:6px;margin:0;max-width:none}
   .how li{padding:7px 12px;font-size:15px;border-radius:12px}
   .how .e{font-size:22px}
@@ -414,8 +415,10 @@ input[type=text]:focus,textarea:focus{outline:0;box-shadow:inset 0 3px 6px #0006
 .side{border:2px solid #ffd65966}
 /* round title card: a spinning sunburst behind it */
 .intro{isolation:isolate;overflow:hidden}
-.intro::before,#how .biglogo::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:250vmax;height:250vmax;margin:-125vmax 0 0 -125vmax;background:repeating-conic-gradient(#ffd6590f 0 9deg,transparent 9deg 18deg);-webkit-mask:radial-gradient(circle,#000 8%,transparent 32%);mask:radial-gradient(circle,#000 8%,transparent 32%);animation:spin 60s linear infinite;pointer-events:none}
+.intro::before,#how .biglogo::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:170vmax;height:170vmax;margin:-85vmax 0 0 -85vmax;background:repeating-conic-gradient(#ffd6590f 0 9deg,transparent 9deg 18deg);-webkit-mask:radial-gradient(circle,#000 8%,transparent 32%);mask:radial-gradient(circle,#000 8%,transparent 32%);animation:spin 60s linear infinite;pointer-events:none}
 #how .biglogo{position:relative;isolation:isolate}
+html,body{overflow-x:clip}#how{overflow:clip}
+@media(orientation:portrait){#how .wrap{padding-top:calc(var(--st) + 60px)}}
 @keyframes spin{to{transform:rotate(1turn)}}
 .intro .e{filter:drop-shadow(0 8px 0 #0005)}
 /* finale: photos as tilted polaroids */
