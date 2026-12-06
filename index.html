@@ -228,12 +228,16 @@ label.file img{max-height:220px;max-width:100%;border-radius:10px}
 .zoomer .zh{position:absolute;left:8px;right:8px;bottom:8px;text-align:center;background:#000b;color:#fff;font-size:13px;font-weight:800;padding:5px 10px;border-radius:999px;pointer-events:none}
 .zrange{width:100%;accent-color:var(--gold)}
 .stage{gap:clamp(10px,2vw,24px)}
-.sidecol{flex:0 0 clamp(170px,22vw,300px);display:flex;flex-direction:column;justify-content:center;gap:clamp(10px,2vh,20px)}
-.side{background:var(--cream);color:#2a1a12;border-radius:18px;padding:clamp(14px,2vw,26px);box-shadow:0 8px 0 #00000055,0 0 0 4px var(--gold2) inset;animation:slide .5s cubic-bezier(.2,.8,.2,1.2)}
-.side .lbl{display:block;font-weight:900;font-size:clamp(14px,1.6vw,20px);color:var(--red);text-transform:uppercase;letter-spacing:.06em}
-.side p{margin:6px 0 0;font-weight:900;font-size:clamp(18px,2.6vw,36px);line-height:1.2;overflow-wrap:anywhere}
-@keyframes slide{from{transform:translateX(30px);opacity:0}}
-.who{background:var(--cream);color:#2a1a12;border-radius:18px;padding:clamp(12px,1.8vw,22px);text-align:center;box-shadow:0 8px 0 #00000055,0 0 0 4px var(--gold2) inset}
+.pmain{position:relative;flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:clamp(8px,1.6vh,16px)}
+.sidecol{flex:0 0 clamp(170px,22vw,300px);min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.side{flex:none;display:flex;align-items:center;gap:clamp(8px,1.4vw,16px);background:var(--cream);color:#2a1a12;border-radius:14px;padding:clamp(6px,1.4vh,14px) clamp(12px,2vw,24px);box-shadow:0 6px 0 #00000055,0 0 0 4px var(--gold2) inset;animation:slide .45s cubic-bezier(.2,.8,.2,1.2)}
+.side.ans{background:linear-gradient(#f7cf6a,var(--gold2));box-shadow:0 6px 0 #8a6114}
+.side .lbl{flex:none;font-weight:900;font-size:clamp(12px,1.4vw,18px);color:var(--red);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+.side p{margin:0;min-width:0;font-weight:900;font-size:clamp(17px,2.6vw,34px);line-height:1.15;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.side[data-len=m] p{font-size:clamp(15px,2.1vw,28px)}.side[data-len=l] p{font-size:clamp(14px,1.7vw,24px)}
+@keyframes slide{from{transform:translateY(14px);opacity:0}}
+.who{max-height:100%;overflow:hidden;background:var(--cream);color:#2a1a12;border-radius:18px;padding:clamp(12px,1.8vw,22px);text-align:center;box-shadow:0 8px 0 #00000055,0 0 0 4px var(--gold2) inset}
+.who[data-len=l] .nm{font-size:clamp(18px,2.4vw,32px)}
 .who.mystery{background:#ffffff10;box-shadow:none;border:3px dashed #ffffff40;color:var(--mute)}
 .face{width:clamp(80px,11vw,150px);aspect-ratio:1;border-radius:50%;margin:0 auto;display:grid;place-items:center;overflow:hidden;background:#ffffff14;border:4px solid var(--gold);font-family:"Lilita One";font-size:clamp(40px,6vw,80px);color:var(--gold)}
 .face img{width:100%;height:100%;object-fit:cover}
@@ -261,10 +265,11 @@ label.file img{max-height:220px;max-width:100%;border-radius:10px}
   .stage{flex-direction:column}
   .sidecol{flex:none;flex-direction:row;align-items:stretch}
   .sidecol>*{flex:1;min-width:0}
-  .who{display:flex;align-items:center;gap:10px;text-align:left;padding:10px 14px}
+  .who{display:grid;grid-template-columns:auto 1fr;align-items:center;align-content:center;column-gap:12px;text-align:left;padding:10px 14px}.who .face{grid-row:span 2}
   .who .face{width:56px;margin:0;border-width:3px;font-size:30px;flex:none}
   .who .nm{margin:0;font-size:22px}.who .sub{font-size:13px}
-  .side p{font-size:18px}
+  .side{flex-direction:column;align-items:flex-start;gap:2px}
+  .side p{font-size:20px}.side[data-len=m] p{font-size:18px}.side[data-len=l] p{font-size:16px;-webkit-line-clamp:3}
   .reveal{font-size:28px}
   .strip button{flex:1 1 40%;max-width:none}
 }
@@ -439,11 +444,11 @@ label.file img{max-height:220px;max-width:100%;border-radius:10px}
 <section id="play" class="hide">
   <div class="ptop"><button class="ghost homeb" id="pexit" aria-label="Leave the game">✕</button><h2 id="pask"></h2><span class="badge" id="pcount"></span></div>
   <div class="stage">
-    <div class="frame" id="pframe"><div class="win"><img id="pimg" alt="Mystery photo"></div></div>
-    <div class="sidecol" id="pside">
-      <aside class="side hide" id="phintbox"><span class="lbl">💡 Hint</span><p id="phint"></p></aside>
-      <div class="who mystery" id="pwho" aria-live="polite"></div>
+    <div class="pmain" id="pframe">
+      <div class="frame"><div class="win"><img id="pimg" alt="Mystery photo"></div></div>
+      <aside class="side hide" id="phintbox" aria-live="polite"><span class="lbl" id="phintlbl">💡 Hint</span><p id="phint"></p></aside>
     </div>
+    <div class="sidecol" id="pside"><div class="who mystery" id="pwho" aria-live="polite"></div></div>
     <div class="intro hide" id="pintro"><div><div class="e" id="ie"></div><h2 id="ih"></h2><p id="ip"></p></div></div>
   </div>
   <div class="strip">
@@ -843,12 +848,14 @@ function placeZoom(){
 window.addEventListener("resize",()=>{if(view==="play"&&Q[qi])placeZoom()});
 function paint(){const q=Q[qi];if(q.intro)return;placeZoom();
   $("#pimg").style.filter=`blur(${S.revealed?0:BLUR[S.blur]}px)`;
-  $("#phintbox").classList.toggle("hide",!(S.hint&&q.hint));$("#phint").textContent=q.hint||"";
+  const T=info(q.theme),ans=S.revealed&&T.answer&&q.answer,bt=ans?q.answer:S.hint&&q.hint?q.hint:"",box=$("#phintbox");
+  box.classList.toggle("hide",!bt);box.classList.toggle("ans",!!ans);box.dataset.len=bt.length>50?"l":bt.length>25?"m":"s";
+  $("#phintlbl").textContent=ans?"🔐 Answer":"💡 Hint";$("#phint").textContent=bt;
   const w=$("#pwho");w.textContent="";w.className="who"+(S.revealed?" on":" mystery");
   const face=el("div","face");
   if(S.revealed){const f=faceOf(q.name);if(f){const im=el("img");im.src=f;im.alt=q.name;face.append(im)}else face.textContent=(q.name||"?").slice(0,1).toUpperCase();
-    if(info(q.theme).answer){w.append(face,el("div","nm",q.answer||"Mystery!"),el("div","sub",`📸 ${q.name}'s photo`))}else w.append(face,el("div","nm",`It's ${q.name}!`))}
-  else{face.textContent="?";w.append(face,el("div","nm",info(q.theme).answer?"What is it?":"Who is it?"))}
+    w.dataset.len=q.name.length>12?"l":"s";if(T.answer)w.append(face,el("div","nm",q.name),el("div","sub","📸 sent this one"));else w.append(face,el("div","nm",`It's ${q.name}!`))}
+  else{w.dataset.len="s";face.textContent="?";w.append(face,el("div","nm",T.answer?"Who sent it?":"Who is it?"))}
 }
 function draw(){
   const q=Q[qi],T=info(q.theme),last=qi>=Q.length-1;
