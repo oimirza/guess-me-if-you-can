@@ -43,6 +43,9 @@ button:active:not(:disabled),.btn:active{transform:translateY(2px);box-shadow:no
 .biglogo{display:grid;justify-items:center;gap:6px;text-align:center}
 .biglogo .mark{width:clamp(130px,32vw,190px);height:auto;aspect-ratio:1;animation:bob 3.2s ease-in-out infinite;box-shadow:0 8px 0 #0006,0 0 0 3px #f2c14e88,0 14px 40px #0008}
 .biglogo h1{font-size:clamp(52px,12vw,92px);color:var(--gold);text-shadow:0 5px 0 var(--red2),0 10px 24px #0006}
+.biglogo h1.wm{line-height:0;margin:0}.biglogo h1.wm img{display:block;width:min(560px,90vw);height:auto;animation:bob 3.2s ease-in-out infinite;filter:drop-shadow(0 12px 18px #0008)}
+.ghero .biglogo h1.wm img{width:min(480px,86vw)}
+.wmsm{display:block;height:54px;width:auto;filter:drop-shadow(0 3px 6px #0007)}
 @keyframes bob{50%{transform:translateY(-6px) rotate(2deg)}}
 
 /* host shell */
@@ -229,7 +232,7 @@ label.file img{max-height:220px;max-width:100%;border-radius:10px}
 
 
 <section id="needcfg" class="wrap narrow hide">
-  <div class="biglogo"><img class="mark" src="logo.jpg" alt="Guess Me If You Can logo"><h1>Guess Me If You Can</h1></div>
+  <div class="biglogo"><h1 class="wm"><img src="wordmark.webp" width="1000" height="558" alt="Guess Me If You Can"></h1></div>
   <div class="panel">
     <h3>One-time setup needed</h3>
     <p class="hint">This copy of the game isn't connected to a photo store yet. Follow README.md: create a free Supabase project, run <code>setup.sql</code>, and paste its URL and publishable key into <code>config.js</code>.</p>
@@ -239,7 +242,7 @@ label.file img{max-height:220px;max-width:100%;border-radius:10px}
 
 <!-- ================= GUEST ================= -->
 <section id="guest" class="wrap narrow hide">
-  <div class="ghero"><div class="biglogo"><img class="mark" src="logo.jpg" alt="Guess Me If You Can logo"><h1>Guess Me If You Can</h1></div><p id="gintro">Loading your invite…</p></div>
+  <div class="ghero"><div class="biglogo"><h1 class="wm"><img src="wordmark.webp" width="1000" height="558" alt="Guess Me If You Can"></h1></div><p id="gintro">Loading your invite…</p></div>
   <div class="panel hide" id="gnamebox">
     <h3>First, you!</h3>
     <p class="hint">Your name and a selfie pop up on the TV when one of your photos is revealed.</p>
@@ -256,7 +259,7 @@ label.file img{max-height:220px;max-width:100%;border-radius:10px}
 <!-- ================= HOST ================= -->
 <header class="top hide" id="hosttop">
   <div class="in">
-    <a class="brand" href="./" aria-label="Guess Me If You Can home"><img class="mark" src="logo.jpg" alt=""><b>Guess Me If You Can</b></a>
+    <a class="brand" href="./" aria-label="Guess Me If You Can home"><img class="wmsm" src="wordmark-sm.webp" width="360" height="201" alt="Guess Me If You Can"></a>
     <ol class="steps" aria-label="Setup steps">
       <li><button data-go="how"><span class="n">1</span><span class="lbl">How it works</span></button></li>
       <li><button data-go="rounds"><span class="n">2</span><span class="lbl">Rounds</span></button></li>
@@ -268,7 +271,7 @@ label.file img{max-height:220px;max-width:100%;border-radius:10px}
 <!-- Step 1: how it works -->
 <section id="how" class="hide">
   <div class="wrap">
-    <div class="biglogo" style="margin:4px 0 10px"><img class="mark" src="logo.jpg" alt="Guess Me If You Can logo"><h1>Guess Me If You Can</h1></div>
+    <div class="biglogo" style="margin:4px 0 10px"><h1 class="wm"><img src="wordmark.webp" width="1000" height="558" alt="Guess Me If You Can"></h1></div>
     <div class="lead" style="margin:0 auto 18px"><p>Guests send secret photos. The TV shows them. Everyone guesses who it is.</p></div>
     <ol class="how">
       <li><span class="e">🎯</span><span>Pick the rounds</span></li>
